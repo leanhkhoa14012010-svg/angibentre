@@ -169,7 +169,7 @@ dialog.install-modal::backdrop{background:rgba(4,10,24,.55);backdrop-filter:blur
         <h1>Hôm nay ăn gì ở Bến Tre?</h1>
       </div>
     </div>
-    <p class="lead">45 món &amp; quán tại Bến Tre kèm ảnh món, địa chỉ cụ thể và lối mở video review thực tế trên TikTok, Facebook, YouTube.</p>
+    <p class="lead">100 món &amp; quán tại Bến Tre kèm ảnh món, địa chỉ cụ thể và lối mở video review thực tế trên TikTok, Facebook, YouTube.</p>
     <div class="stats">
       <div class="stat"><b id="statTotal">0</b> món &amp; quán</div>
       <div class="stat"><b id="statArea">0</b> khu vực</div>
@@ -249,6 +249,7 @@ const d=(name,shop,address,area,type,priceRange,tags,hate,meal,vibe,description,
 });
 
 const DATA=[
+ // 1–20
  d("Bún mắm","Bún mắm Cô Thắm","593B Nguyễn Thị Định, Phú Khương, Bến Tre","Phú Khương","man",45,["rau"],["haisan"],"s tr","vihe","Nước lèo đậm vị mắm cá linh, ăn kèm bún tươi và rau sống.",IMG.bun),
  d("Bún mắm chả cá","Bún Mắm Út Nghi","248D1 Hùng Vương (cầu Kiến Vàng), Bến Tre","Hùng Vương","man",40,["rau"],["haisan"],"s tr c","vihe","Nước dùng ngọt thanh, có chả cá thát lát, tôm và thịt ba chỉ.",IMG.bun),
  d("Lẩu mắm miền Tây","Lẩu mắm 130","22A1 Tổ 1 Trương Định, Phường 6, Bến Tre","Phường 6","man",120,["nhom","rau"],["haisan"],"c t","may","Nồi lẩu mắm sánh thơm, hợp nhóm từ 3 người trở lên.",IMG.lau),
@@ -257,43 +258,102 @@ const DATA=[
  d("Bánh xèo xứ Dừa","Bánh xèo Nguyễn Huệ","266B Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",55,["rau"],["haisan"],"tr c t","vihe","Bánh xèo nóng hổi ăn kèm rau sống đặc trưng miền Tây.",IMG.xeo),
  d("Bánh xèo lâu đời","Quán Hòa","6C Nguyễn Đình Chiểu, Phường 8, Bến Tre","Phường 8","man",50,["rau"],["haisan"],"tr c t","vihe","Quán bánh xèo lâu năm tại khu vực nội ô Bến Tre.",IMG.xeo),
  d("Bún riêu","Bún riêu Tú Điền","10F Nguyễn Huệ, Phú Khương, Bến Tre","Phú Khương","man",35,["rau","hanh"],["trung"],"c t","vihe","Tô bún riêu đầy đủ riêu, thịt, giò; thường đông khách chiều tối.",IMG.bun),
- d("Cơm dừa tép rang & đặc sản","Nhà hàng Nổi TTC","66D1 Hùng Vương, Phường 5, Bến Tre","Phường 5","man",150,["nhom","rau"],["haisan"],"tr t","song","Đặc sản miền Tây trên mặt sông, phù hợp gia đình và khách du lịch.",IMG.com),
- d("Cá lóc nướng trui & món vườn","Vườn ẩm thực Mai An Tiêm","108E Thuận An B, Mỹ Thạnh An, Bến Tre","Mỹ Thạnh An","man",140,["nhom","rau"],[],"tr t","song","Không gian sân vườn thoáng mát, phục vụ món đồng quê và tiệc nhóm.",IMG.ca),
- d("Hải sản & lẩu nướng nhóm","Nhà hàng Làng Chài","17A10 Đồng Văn Cống, Bình Khởi, Phường 6, Bến Tre","Phường 6","man",170,["nhom","cay"],["haisan"],"c t","may","Hải sản tươi sống, combo lẩu nướng cho nhóm bạn hoặc gia đình.",IMG.lau),
+ d("Cơm dừa tép rang","Nhà hàng Nổi TTC","66D1 Hùng Vương, Phường 5, Bến Tre","Phường 5","man",150,["nhom","rau"],["haisan"],"tr t","song","Đặc sản miền Tây trên mặt sông, phù hợp gia đình.",IMG.com),
+ d("Cá lóc nướng trui","Vườn ẩm thực Mai An Tiêm","108E Thuận An B, Mỹ Thạnh An, Bến Tre","Mỹ Thạnh An","man",140,["nhom","rau"],[],"tr t","song","Không gian sân vườn thoáng mát, phục vụ món đồng quê.",IMG.ca),
+ d("Hải sản & lẩu nướng","Nhà hàng Làng Chài","17A10 Đồng Văn Cống, Phường 6, Bến Tre","Phường 6","man",170,["nhom","cay"],["haisan"],"c t","may","Hải sản tươi sống, combo lẩu nướng cho nhóm bạn.",IMG.lau),
  d("Lẩu ếch","Lẩu ếch Cù Lao","206 Hùng Vương, Phường 3, Bến Tre","Hùng Vương","man",130,["nhom","cay"],[],"c t","vihe","Quán lẩu quen thuộc cho nhóm bạn buổi tối.",IMG.lau),
- d("Cháo lòng đêm/sáng","Cháo lòng Phú Hưng","Nguyễn Thị Định, Phú Hưng, Bến Tre","Phú Hưng","man",35,["hanh"],["noitang"],"s k","vihe","Cháo lòng nóng hổi phục vụ từ tối khuya đến sáng sớm.",IMG.bun),
- d("Chè dừa tráng miệng","Chè Dừa Ngọt","16 Đường Trường Chinh, Phường 4, Bến Tre","Phường 1","chay",25,["itdau"],[],"tr c t","vihe","Món tráng miệng ngọt mát vị dừa sau bữa chính.",IMG.che),
- d("Lẩu cá kèo lá giang","Quán Ven Sông Bến Tre","Đường Bến Tre, Phường 6, Bến Tre","Phường 6","man",150,["nhom","rau","cay"],["haisan"],"c t","song","Nước lẩu chua thanh lá giang, cá kèo ngọt thịt, hợp ngồi nhóm.",IMG.lau),
+ d("Cháo lòng đêm","Cháo lòng Phú Hưng","Nguyễn Thị Định, Phú Hưng, Bến Tre","Phú Hưng","man",35,["hanh"],["noitang"],"s k","vihe","Cháo lòng nóng hổi phục vụ tối khuya đến sáng sớm.",IMG.bun),
+ d("Chè dừa tráng miệng","Chè Dừa Ngọt","16 Đường Trường Chinh, Phường 4, Bến Tre","Phường 1","chay",25,["itdau"],[],"tr c t","vihe","Món tráng miệng ngọt mát vị dừa.",IMG.che),
+ d("Lẩu cá kèo lá giang","Quán Ven Sông Bến Tre","Đường Bến Tre, Phường 6, Bến Tre","Phường 6","man",150,["nhom","rau","cay"],["haisan"],"c t","song","Nước lẩu chua thanh lá giang, cá kèo ngọt thịt.",IMG.lau),
  d("Cơm tấm sườn bì chả","Cơm tấm Nội Ô","Đại lộ Đồng Khởi, Phường 1, Bến Tre","Phường 1","man",42,["hanh"],["trung"],"s tr t","vihe","Sườn nướng thơm, bì, chả trứng, mỡ hành và đồ chua.",IMG.com),
- d("Bánh mì ốp la","Bánh mì Sáng An Hội","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",25,[],["trung"],"s","vihe","Ổ bánh mì giòn nóng với trứng ốp la, dưa leo và rau thơm.",IMG.mi),
+ d("Bánh mì ốp la","Bánh mì Sáng An Hội","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",25,[],["trung"],"s","vihe","Ổ bánh mì giòn nóng với trứng ốp la và đồ chua.",IMG.mi),
  d("Gỏi cuốn tôm thịt","Gỏi cuốn Chợ Bến Tre","Khu chợ trung tâm, Phường 1, Bến Tre","Phường 1","man",30,["rau","itdau"],["haisan","dauphong"],"tr c","vihe","Cuốn tươi tôm thịt rau thơm, chấm tương đậu phộng.",IMG.cuon),
- d("Gỏi cuốn chay","Chay Thanh Tịnh","Đường Nguyễn Đình Chiểu, Phường 8, Bến Tre","Phường 8","chay",28,["rau","itdau"],["dauphong"],"tr c","may","Cuốn rau củ, đậu hũ thanh nhẹ, dễ ăn.",IMG.cuon),
- d("Cơm chay thập cẩm","Cơm chay An Lạc","Đường Hai Bà Trưng, Phường 1, Bến Tre","Phường 1","chay",30,["rau","itdau"],[],"tr","may","Cơm phần chay với đậu hũ, rau luộc, canh nấm.",IMG.com),
- d("Bún riêu chay","Bún chay Sen Vàng","Đường Hùng Vương, Phường 5, Bến Tre","Phường 5","chay",35,["rau","itdau"],[],"s tr","may","Nước dùng cà chua, nấm và đậu hũ chiên.",IMG.bun),
- d("Lẩu nấm chay","Lẩu chay Duyên Quê","Đường Nguyễn Thị Định, Phú Hưng, Bến Tre","Phú Hưng","chay",115,["nhom","rau","itdau"],[],"t","may","Nồi lẩu nấm thanh mát cho nhóm đi ăn chay.",IMG.lau),
- d("Cá lóc nướng trui Ba Tri","Quán Đồng Quê Ba Tri","Thị trấn Ba Tri, Ba Tri, Bến Tre","Ba Tri","man",135,["nhom","rau"],[],"tr t","song","Cá lóc nướng rơm cuốn bánh tráng, rau sống và chuối chát.",IMG.ca),
+ d("Gỏi cuốn chay","Chay Thanh Tịnh","Nguyễn Đình Chiểu, Phường 8, Bến Tre","Phường 8","chay",28,["rau","itdau"],["dauphong"],"tr c","may","Cuốn rau củ, đậu hũ thanh nhẹ, dễ ăn.",IMG.cuon),
+ d("Cơm chay thập cẩm","Cơm chay An Lạc","Hai Bà Trưng, Phường 1, Bến Tre","Phường 1","chay",30,["rau","itdau"],[],"tr","may","Cơm phần chay với đậu hũ, rau luộc, canh nấm.",IMG.com),
+ // 21–40
+ d("Bún riêu chay","Bún chay Sen Vàng","Hùng Vương, Phường 5, Bến Tre","Phường 5","chay",35,["rau","itdau"],[],"s tr","may","Nước dùng cà chua, nấm và đậu hũ chiên.",IMG.bun),
+ d("Lẩu nấm chay","Lẩu chay Duyên Quê","Nguyễn Thị Định, Phú Hưng, Bến Tre","Phú Hưng","chay",115,["nhom","rau","itdau"],[],"t","may","Nồi lẩu nấm thanh mát cho nhóm đi ăn chay.",IMG.lau),
+ d("Cá lóc nướng trui Ba Tri","Quán Đồng Quê Ba Tri","Thị trấn Ba Tri, Ba Tri, Bến Tre","Ba Tri","man",135,["nhom","rau"],[],"tr t","song","Cá lóc nướng rơm cuốn bánh tráng, rau sống.",IMG.ca),
  d("Nghêu hấp sả Bình Đại","Quán Hải Sản Bình Đại","Thị trấn Bình Đại, Bình Đại, Bến Tre","Bình Đại","man",95,["cay","nhom"],["haisan"],"c t","vihe","Nghêu hấp sả ớt nóng hổi, chấm muối tiêu chanh.",IMG.lau),
  d("Bò nướng lá lốt Châu Thành","Quán Nướng Châu Thành","Thị trấn Châu Thành, Châu Thành, Bến Tre","Châu Thành","man",75,["cay","nhom"],["bo"],"c t","vihe","Bò cuốn lá lốt nướng than, ăn kèm rau và bún.",IMG.ca),
  d("Cháo vịt Giồng Trôm","Quán Vịt Giồng Trôm","Thị trấn Giồng Trôm, Giồng Trôm, Bến Tre","Giồng Trôm","man",45,["hanh"],["vit"],"tr t","vihe","Cháo nóng với thịt vịt xé và gỏi bắp chuối.",IMG.bun),
- d("Bánh canh cua","Bánh canh Cua Nội Ô","Đường Nguyễn Đình Chiểu, Phường 1, Bến Tre","Phường 1","man",55,["hanh"],["haisan"],"s tr","vihe","Sợi bánh canh dai, nước dùng sánh nhẹ, chả cua ngọt thịt.",IMG.bun),
- d("Hủ tiếu gõ","Xe Hủ Tiếu Đêm An Hội","Đường Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",25,["hanh"],[],"t k","vihe","Tô hủ tiếu nóng về đêm, nước trong ngọt xương.",IMG.bun),
- d("Phá lấu bánh mì","Phá Lấu Chợ Bến Tre","Khu chợ trung tâm, Phường 1, Bến Tre","Phường 1","man",35,["hanh"],["noitang"],"t k","vihe","Phá lấu hầm nước dừa thơm ngũ vị, ăn kèm bánh mì giòn.",IMG.mi),
- d("Bánh tằm bì","Bánh Tằm Bì Châu Thành","Thị trấn Châu Thành, Châu Thành, Bến Tre","Châu Thành","man",30,["rau","itdau"],[],"s c","vihe","Sợi bánh tằm dẻo, bì, nước cốt dừa béo và rau thơm.",IMG.cuon),
- d("Bánh phồng Sơn Đốc","Lò Bánh Phồng Sơn Đốc","Xã Hưng Nhượng, Giồng Trôm, Bến Tre","Giồng Trôm","chay",28,["itdau"],[],"s c","vihe","Bánh nếp nướng than thơm lừng, ăn vặt kèm trà nóng.",IMG.che),
+ d("Bánh canh cua","Bánh canh Cua Nội Ô","Nguyễn Đình Chiểu, Phường 1, Bến Tre","Phường 1","man",55,["hanh"],["haisan"],"s tr","vihe","Sợi bánh canh dai, nước dùng sánh nhẹ, chả cua.",IMG.bun),
+ d("Hủ tiếu gõ","Xe Hủ Tiếu Đêm An Hội","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",25,["hanh"],[],"t k","vihe","Tô hủ tiếu nóng về đêm, nước trong ngọt xương.",IMG.bun),
+ d("Phá lấu bánh mì","Phá Lấu Chợ Bến Tre","Khu chợ trung tâm, Phường 1, Bến Tre","Phường 1","man",35,["hanh"],["noitang"],"t k","vihe","Phá lấu hầm nước dừa thơm ngũ vị.",IMG.mi),
+ d("Bánh tằm bì","Bánh Tằm Bì Châu Thành","Thị trấn Châu Thành, Châu Thành, Bến Tre","Châu Thành","man",30,["rau","itdau"],[],"s c","vihe","Sợi bánh tằm dẻo, bì, nước cốt dừa béo.",IMG.cuon),
+ d("Bánh phồng Sơn Đốc","Lò Bánh Phồng Sơn Đốc","Xã Hưng Nhượng, Giồng Trôm, Bến Tre","Giồng Trôm","chay",28,["itdau"],[],"s c","vihe","Bánh nếp nướng than thơm lừng, ăn kèm trà nóng.",IMG.che),
  d("Trái cây tô Chợ Lách","Vườn Trái Cây Chợ Lách","Thị trấn Chợ Lách, Chợ Lách, Bến Tre","Chợ Lách","chay",40,["rau","itdau"],[],"c","song","Trái cây vườn theo mùa: chôm chôm, sầu riêng, bưởi.",IMG.che),
- d("Ốc len xào dừa","Ốc Đêm Ven Sông","Đường Hùng Vương, Phường 6, Bến Tre","Phường 6","man",85,["cay","nhom"],["haisan"],"c t k","vihe","Ốc len béo ngậy nước cốt dừa, cay nhẹ, hợp lai rai.",IMG.lau),
- d("Tôm càng xanh nướng","Quán Sông Nước Mỏ Cày","Thị trấn Mỏ Cày, Mỏ Cày, Bến Tre","Mỏ Cày","man",175,["nhom"],["haisan"],"tr c t","song","Tôm càng xanh nướng muối ớt hoặc bơ tỏi cho nhóm.",IMG.ca),
- d("Lẩu gà lá giang","Lẩu Gà Lá Giang Sơn Đông","Xã Sơn Đông, Bến Tre","Sơn Đông","man",140,["nhom","rau","cay"],["vit"],"c t","song","Nước lẩu chua dịu lá giang, thịt gà dai ngọt, rau xanh.",IMG.lau),
- d("Cơm niêu miền Tây","Cơm Niêu Bến Tre","Đường Đại Lộ Đồng Khởi, Phường 8, Bến Tre","Phường 8","man",95,["nhom"],["trung"],"tr t","may","Cơm niêu cháy cạnh ăn kèm cá kho tộ và canh chua.",IMG.com),
- d("Bún thịt nướng","Bún Thịt Nướng An Hội","Đường Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",42,["rau","itdau"],["dauphong"],"s tr c","vihe","Thịt nướng than thơm, bún tươi, rau sống và đồ chua.",IMG.bun),
- d("Phở bò nóng","Phở Bò Hùng Vương","Đường Hùng Vương, Phường 5, Bến Tre","Phường 5","man",50,["hanh"],["bo"],"s tr","may","Nước dùng hầm xương trong, thịt bò tái nạm mềm.",IMG.bun),
- d("Bánh cuốn nóng","Bánh Cuốn Chợ Cũ","Đường Phan Ngọc Tòng, Phường 1, Bến Tre","Phường 1","man",35,["itdau"],["trung"],"s","vihe","Bánh cuốn tráng mỏng nóng hổi, chả lụa và giá trụng.",IMG.cuon),
- d("Xôi mặn thập cẩm","Xôi Mặn Sáng Bến Tre","Đường Nguyễn Đình Chiểu, Phường 1, Bến Tre","Phường 1","man",25,["hanh"],["trung"],"s","vihe","Xôi dẻo với chà bông, lạp xưởng, pate và hành phi.",IMG.com),
- d("Mì Quảng miền Tây","Mì Quảng Phú Khương","Đường Nguyễn Thị Định, Phú Khương, Bến Tre","Phú Khương","man",45,["rau"],["dauphong"],"s tr c","vihe","Sợi mì vàng dai, nước dùng đậm đà, rau sống giòn.",IMG.bun),
- d("Hủ tiếu chay","Hủ Tiếu Chay Thanh Tâm","Đường Cách Mạng Tháng 8, Phường 4, Bến Tre","Phường 1","chay",35,["rau","itdau"],[],"s tr","may","Nước dùng rau củ ngọt thanh, nấm và tàu hũ ky.",IMG.bun),
- d("Bánh xèo chay","Bánh Xèo Chay Bến Tre","Đường Nguyễn Đình Chiểu, Phường 8, Bến Tre","Phường 8","chay",45,["rau"],["dauphong"],"tr c t","vihe","Bánh xèo nhân nấm, giá, đậu hũ cuốn rau sống.",IMG.xeo),
- d("Chè bưởi nước cốt dừa","Chè Bưởi Xứ Dừa","Đường Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","chay",25,["itdau"],[],"c t","vihe","Cùi bưởi giòn sần sật, đậu xanh bùi, nước cốt dừa béo.",IMG.che),
- d("Rau câu dừa Thạnh Phú","Quán Ngọt Thạnh Phú","Thị trấn Thạnh Phú, Thạnh Phú, Bến Tre","Thạnh Phú","chay",22,["itdau"],[],"tr c","vihe","Rau câu làm từ nước dừa tươi mát lạnh, giải nhiệt nhanh.",IMG.che)
+ d("Ốc len xào dừa","Ốc Đêm Ven Sông","Hùng Vương, Phường 6, Bến Tre","Phường 6","man",85,["cay","nhom"],["haisan"],"c t k","vihe","Ốc len béo ngậy nước cốt dừa, cay nhẹ.",IMG.lau),
+ d("Tôm càng xanh nướng","Quán Sông Nước Mỏ Cày","Thị trấn Mỏ Cày, Mỏ Cày, Bến Tre","Mỏ Cày","man",175,["nhom"],["haisan"],"tr c t","song","Tôm càng xanh nướng muối ớt hoặc bơ tỏi.",IMG.ca),
+ d("Lẩu gà lá giang","Lẩu Gà Lá Giang Sơn Đông","Xã Sơn Đông, Bến Tre","Sơn Đông","man",140,["nhom","rau","cay"],["vit"],"c t","song","Nước lẩu chua dịu lá giang, thịt gà dai ngọt.",IMG.lau),
+ d("Cơm niêu miền Tây","Cơm Niêu Bến Tre","Đại lộ Đồng Khởi, Phường 8, Bến Tre","Phường 8","man",95,["nhom"],["trung"],"tr t","may","Cơm niêu cháy cạnh ăn kèm cá kho tộ.",IMG.com),
+ d("Bún thịt nướng","Bún Thịt Nướng An Hội","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",42,["rau","itdau"],["dauphong"],"s tr c","vihe","Thịt nướng than thơm, bún tươi và rau sống.",IMG.bun),
+ d("Phở bò nóng","Phở Bò Hùng Vương","Hùng Vương, Phường 5, Bến Tre","Phường 5","man",50,["hanh"],["bo"],"s tr","may","Nước dùng hầm xương trong, thịt bò tái nạm mềm.",IMG.bun),
+ d("Bánh cuốn nóng","Bánh Cuốn Chợ Cũ","Phan Ngọc Tòng, Phường 1, Bến Tre","Phường 1","man",35,["itdau"],["trung"],"s","vihe","Bánh cuốn tráng mỏng nóng hổi, chả lụa.",IMG.cuon),
+ d("Xôi mặn thập cẩm","Xôi Mặn Sáng Bến Tre","Nguyễn Đình Chiểu, Phường 1, Bến Tre","Phường 1","man",25,["hanh"],["trung"],"s","vihe","Xôi dẻo với chà bông, lạp xưởng, pate.",IMG.com),
+ // 41–60
+ d("Mì Quảng miền Tây","Mì Quảng Phú Khương","Nguyễn Thị Định, Phú Khương, Bến Tre","Phú Khương","man",45,["rau"],["dauphong"],"s tr c","vihe","Sợi mì vàng dai, nước dùng đậm đà.",IMG.bun),
+ d("Hủ tiếu chay","Hủ Tiếu Chay Thanh Tâm","Cách Mạng Tháng 8, Phường 4, Bến Tre","Phường 1","chay",35,["rau","itdau"],[],"s tr","may","Nước dùng rau củ ngọt thanh, nấm và tàu hũ ky.",IMG.bun),
+ d("Bánh xèo chay","Bánh Xèo Chay Bến Tre","Nguyễn Đình Chiểu, Phường 8, Bến Tre","Phường 8","chay",45,["rau"],["dauphong"],"tr c t","vihe","Bánh xèo nhân nấm, giá, đậu hũ cuốn rau sống.",IMG.xeo),
+ d("Chè bưởi nước cốt dừa","Chè Bưởi Xứ Dừa","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","chay",25,["itdau"],[],"c t","vihe","Cùi bưởi giòn, đậu xanh bùi, nước cốt dừa béo.",IMG.che),
+ d("Rau câu dừa Thạnh Phú","Quán Ngọt Thạnh Phú","Thị trấn Thạnh Phú, Thạnh Phú, Bến Tre","Thạnh Phú","chay",22,["itdau"],[],"tr c","vihe","Rau câu nước dừa tươi mát lạnh, giải nhiệt.",IMG.che),
+ d("Bún cá lóc","Bún Cá Miền Tây","Nguyễn Thị Định, Phú Khương, Bến Tre","Phú Khương","man",40,["rau","hanh"],[],"s tr","vihe","Bún cá lóc đồng ăn kèm rau đắng và bông điên điển.",IMG.bun),
+ d("Cháo cá lóc rau đắng","Cháo Cá Đồng","Phường 6, Bến Tre","Phường 6","man",42,["rau","hanh"],[],"c t k","vihe","Cháo nóng với cá lóc đồng, rau đắng tươi.",IMG.bun),
+ d("Bánh canh bột xắt","Bánh Canh Vịt Bột Xắt","Châu Thành, Bến Tre","Châu Thành","man",38,["hanh"],["vit"],"tr c t","vihe","Sợi bánh canh xắt tay dẻo, thịt vịt mềm.",IMG.bun),
+ d("Cơm gà xối mỡ","Cơm Gà Chiên Giòn","Hùng Vương, Phường 5, Bến Tre","Phường 5","man",45,["hanh"],[],"tr t","may","Gà chiên da giòn ăn kèm cơm đỏ nóng hổi.",IMG.com),
+ d("Bún bò Huế","Bún Bò Bến Tre","Đại lộ Đồng Khởi, Phú Khương, Bến Tre","Phú Khương","man",48,["cay","rau","hanh"],["bo"],"s tr","may","Nước dùng sả ớt thơm lừng, giò heo và chả cua.",IMG.bun),
+ d("Hủ tiếu Nam Vang","Hủ Tiếu Phố","Nguyễn Đình Chiểu, Phường 1, Bến Tre","Phường 1","man",45,["hanh"],["haisan"],"s tr","may","Tô hủ tiếu đầy tôm, thịt bằm, trứng cút.",IMG.bun),
+ d("Hủ tiếu khô sa tế","Hủ Tiếu Đêm","Trương Định, Phường 6, Bến Tre","Phường 6","man",40,["cay","hanh"],["dauphong"],"t k","vihe","Sợi hủ tiếu trộn sốt sa tế cay béo.",IMG.bun),
+ d("Bánh mì chảo","Bánh Mì Chảo Bến Tre","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",45,["hanh"],["trung"],"s c t","may","Chảo gang nóng gồm trứng, pate, xúc xích, xíu mại.",IMG.mi),
+ d("Bánh mì thịt nướng","Bánh Mì Than Hồng","Nguyễn Thị Định, Phú Hưng, Bến Tre","Phú Hưng","man",25,["rau"],[],"s c","vihe","Thịt nướng than thơm lừng kẹp bánh mì giòn.",IMG.mi),
+ d("Bánh mì bì xíu mại","Bánh Mì Chợ Lớn","Khu chợ trung tâm, Phường 1, Bến Tre","Phường 1","man",25,["itdau"],[],"s","vihe","Bánh mì kẹp bì, xíu mại sốt cà chua.",IMG.mi),
+ d("Ốc bươu nướng tiêu","Quán Ốc Bờ Kè","Ven sông Bến Tre, Phường 5, Bến Tre","Phường 5","man",75,["cay","nhom"],["haisan"],"c t k","song","Ốc bươu béo giòn, nước tiêu xanh cay nồng.",IMG.lau),
+ d("Sò huyết rang me","Hải Sản Phố Đêm","Đồng Văn Cống, Phường 6, Bến Tre","Phường 6","man",95,["cay","nhom"],["haisan"],"c t k","vihe","Sò huyết sốt me chua ngọt đậm vị.",IMG.lau),
+ d("Càng ghẹ rang muối","Ốc Biển Bình Đại","Bình Đại, Bến Tre","Bình Đại","man",120,["cay","nhom"],["haisan"],"c t","vihe","Càng ghẹ chắc thịt áo lớp muối ớt giòn.",IMG.ca),
+ d("Cá tai tượng chiên xù","Ẩm Thực Sân Vườn","Mỹ Thạnh An, Bến Tre","Mỹ Thạnh An","man",165,["nhom","rau"],[],"tr t","song","Cá tai tượng chiên xù cuốn bánh tráng rau sống.",IMG.ca),
+ d("Lẩu thái hải sản","Lẩu Thái 68","Hùng Vương, Phường 5, Bến Tre","Phường 5","man",140,["nhom","cay","rau"],["haisan"],"c t","may","Nước lẩu chua cay nồng, nhiều tôm mực nghêu.",IMG.lau),
+ // 61–80
+ d("Lẩu bò nhúng giấm","Quán Bò Tơ","Nguyễn Thị Định, Phú Hưng, Bến Tre","Phú Hưng","man",145,["nhom","rau"],["bo"],"c t","may","Thịt bò tươi nhúng giấm dừa thanh chua.",IMG.lau),
+ d("Lẩu dê tiềm thuốc bắc","Lẩu Dê Đêm","Sơn Đông, Bến Tre","Sơn Đông","man",160,["nhom"],[],"t k","vihe","Nồi lẩu dê nóng hổi bồi bổ buổi tối.",IMG.lau),
+ d("Nướng ngói bình dân","Nướng Ngói Ven Sông","Phường 6, Bến Tre","Phường 6","man",130,["nhom","cay"],["bo","haisan"],"c t","song","Thịt ướp đậm vị nướng trên viên ngói đỏ.",IMG.ca),
+ d("Gà nướng đất sét","Ẩm Thực Đồng Quê","Châu Thành, Bến Tre","Châu Thành","man",150,["nhom"],[],"tr t","song","Gà ta nướng nguyên con da giòn thịt ngọt.",IMG.ca),
+ d("Chuột đồng khìa nước dừa","Quán Miền Tây","Giồng Trôm, Bến Tre","Giồng Trôm","man",110,["nhom"],[],"c t","vihe","Món đặc sản dân dã khìa nước dừa béo thơm.",IMG.ca),
+ d("Củ hủ dừa xào tép","Quán Xứ Dừa","Phú Khương, Bến Tre","Phú Khương","man",85,["rau","itdau"],["haisan"],"tr t","may","Củ hủ dừa giòn ngọt xào tép đất Bến Tre.",IMG.com),
+ d("Gỏi củ hủ dừa tôm thịt","Nhà Hàng Sông Dừa","Mỹ Thạnh An, Bến Tre","Mỹ Thạnh An","man",95,["rau","itdau"],["haisan","dauphong"],"tr t","song","Gỏi củ hủ dừa trộn chua ngọt thanh mát.",IMG.cuon),
+ d("Canh chua cá linh bông điên điển","Cơm Quê Bến Tre","Phường 8, Bến Tre","Phường 8","man",80,["nhom","rau"],[],"tr t","may","Hương vị mùa nước nổi đặc trưng miền Tây.",IMG.lau),
+ d("Cá kho tộ","Cơm Gia Đình","Phường 1, Bến Tre","Phường 1","man",75,["nhom"],[],"tr t","may","Cá kèo/cá bống kho tộ đậm đà ăn cơm nóng.",IMG.com),
+ d("Bánh bèo chén","Quán Ăn Vặt An Hội","Phường 1, Bến Tre","Phường 1","man",25,["hanh"],[],"c","vihe","Bánh bèo mềm, tôm chấy, mỡ hành và da heo chiên.",IMG.cuon),
+ d("Bánh bột lọc","Ăn Vặt Chợ Đêm","Phường 1, Bến Tre","Phường 1","man",25,["cay"],["haisan"],"c t","vihe","Bánh bột lọc trong veo nhân tôm thịt chấm mắm ớt.",IMG.cuon),
+ d("Bánh ít trần","Bánh Quê Chiều","Phú Khương, Bến Tre","Phú Khương","man",20,["hanh"],[],"c","vihe","Vỏ nếp dẻo nhân đậu xanh thịt bằm.",IMG.cuon),
+ d("Bánh khọt miền Tây","Bánh Khọt Bến Tre","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",40,["rau"],["haisan"],"c t","vihe","Bánh khọt giòn rụm ăn kèm rau sống và đồ chua.",IMG.xeo),
+ d("Bánh cống","Bánh Cống Chiều","Trương Định, Phường 6, Bến Tre","Phường 6","man",35,["rau"],["haisan"],"c","vihe","Bánh cống chiên giòn nhân đậu xanh tôm thịt.",IMG.xeo),
+ d("Bì cuốn","Bì Cuốn Chợ Cũ","Phường 1, Bến Tre","Phường 1","man",28,["rau","itdau"],[],"tr c","vihe","Bì cuốn thính thơm chấm nước mắm chua ngọt.",IMG.cuon),
+ d("Bún đậu mắm tôm","Bún Đậu Phố Dừa","Đại lộ Đồng Khởi, Phú Khương, Bến Tre","Phú Khương","man",60,["nhom","rau"],[],"tr c t","may","Mẹt bún đậu đầy đủ chả cốm, thịt luộc, nem chua.",IMG.com),
+ d("Cơm chiên dương châu","Cơm Chiên Đêm","Hùng Vương, Phường 5, Bến Tre","Phường 5","man",40,["hanh"],["trung"],"t k","vihe","Cơm chiên tơi hạt với lạp xưởng, đậu hà lan, trứng.",IMG.com),
+ d("Mì xào bò","Quán Xào Khuya","Nguyễn Thị Định, Phú Hưng, Bến Tre","Phú Hưng","man",45,["hanh"],["bo"],"t k","vihe","Mì xào rau cải và thịt bò mềm thơm.",IMG.bun),
+ d("Nui xào bò","Ăn Khuya Bến Tre","Phường 1, Bến Tre","Phường 1","man",42,["hanh"],["bo"],"t k","vihe","Nui dai xào bò kèm trứng ốp la.",IMG.bun),
+ d("Hột vịt lộn xào me","Ăn Vặt Bờ Kè","Phường 5, Bến Tre","Phường 5","man",30,["cay","rau"],["trung","vit"],"c t k","vihe","Trứng vịt lộn xào me chua cay béo bùi.",IMG.che),
+ // 81–100
+ d("Cút lộn xào me","Ăn Vặt Phố Đêm","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",28,["cay","dauphong"],["trung","dauphong"],"c t k","vihe","Cút lộn xào me rắc đậu phộng và rau răm.",IMG.che),
+ d("Bắp xào bơ tép","Xe Ăn Vặt Công Viên","Phường 1, Bến Tre","Phường 1","man",20,["hanh"],["haisan"],"c t","vihe","Bắp Mỹ xào bơ thơm phức với tép khô.",IMG.com),
+ d("Bánh tráng trộn","Ăn Vặt Trường Học","Phường 8, Bến Tre","Phường 8","man",20,["cay","dauphong"],["dauphong","trung"],"c t","vihe","Bánh tráng trộn khô bò, xoài xanh, trứng cút.",IMG.cuon),
+ d("Bánh tráng nướng","Bánh Tráng Nướng Đêm","Phường 6, Bến Tre","Phường 6","man",22,["hanh"],["trung"],"c t k","vihe","Bánh tráng nướng giòn rụm kèm pate, trứng, hành.",IMG.xeo),
+ d("Súp cua nóng","Súp Cua Nội Ô","Phường 1, Bến Tre","Phường 1","man",30,["hanh"],["haisan","trung"],"c t","vihe","Súp cua sánh đặc với trứng bắc thảo và nấm.",IMG.bun),
+ d("Chè thái sầu riêng","Chè Thái Bến Tre","Nguyễn Đình Chiểu, Phường 1, Bến Tre","Phường 1","chay",35,["itdau"],[],"c t","may","Chè thái mát lạnh với nhiều trái cây và sầu riêng.",IMG.che),
+ d("Chè bà ba nước cốt dừa","Chè Quê Xứ Dừa","Phú Khương, Bến Tre","Phú Khương","chay",22,["itdau"],[],"c t","vihe","Khoai lang, bột báng, đậu xanh trong nước dừa béo.",IMG.che),
+ d("Chè đậu trắng","Chè Đậu Trắng Dừa","Phường 1, Bến Tre","Phường 1","chay",20,["itdau"],[],"c t","vihe","Đậu trắng nếp dẻo chan nước cốt dừa mặn ngọt.",IMG.che),
+ d("Tàu hũ đá nước dừa","Tàu Hũ Đêm","Hùng Vương, Phường 5, Bến Tre","Phường 5","chay",20,["itdau"],[],"c t k","vihe","Tàu hũ mềm mịn với trân châu và nước cốt dừa.",IMG.che),
+ d("Sữa chua mít","Ăn Vặt Mát Lạnh","Phường 8, Bến Tre","Phường 8","chay",25,["itdau"],[],"c t","may","Sữa chua dẻo mít tươi, thạch và trân châu.",IMG.che),
+ d("Sinh tố bơ dừa","Quán Sinh Tố Ven Sông","Phường 5, Bến Tre","Phường 5","chay",30,["itdau"],[],"c t","song","Sinh tố bơ sáp xay cùng cơm dừa non béo ngậy.",IMG.che),
+ d("Dừa dầm Hải Phòng vị Bến Tre","Dừa Dầm An Hội","Phường 1, Bến Tre","Phường 1","chay",30,["itdau"],[],"c t","may","Thạch dừa, cùi dừa non, trân châu trắng mát lạnh.",IMG.che),
+ d("Kem dừa non","Kem Dừa Xứ Dừa","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","chay",35,["itdau"],[],"c t","may","Kem dừa béo mịn đựng trong trái dừa tươi.",IMG.che),
+ d("Bánh flan cốt dừa","Flan Nhà Làm","Phú Hưng, Bến Tre","Phú Hưng","chay",20,["itdau"],["trung"],"c t","vihe","Bánh flan mềm mịn kèm đá bào cà phê cốt dừa.",IMG.che),
+ d("Mì cay 7 cấp độ","Mì Cay Bến Tre","Đại lộ Đồng Khởi, Phú Khương, Bến Tre","Phú Khương","man",55,["cay"],["haisan"],"tr c t","may","Mì cay Hàn Quốc nhiều topping hải sản, bò.",IMG.bun),
+ d("Cơm cuộn kimbap","Ăn Vặt Hàn Quốc","Phường 6, Bến Tre","Phường 6","man",40,["itdau"],["trung"],"tr c t","may","Cơm cuộn rong biển thanh đạm dễ ăn.",IMG.cuon),
+ d("Bún thái chay","Bún Thái Chay Thanh","Phường 1, Bến Tre","Phường 1","chay",35,["cay","rau","itdau"],[],"tr t","may","Nước dùng chua cay chay với nấm và đậu hũ.",IMG.bun),
+ d("Cơm chiên chay trái dừa","Chay An Nhiên","Phường 8, Bến Tre","Phường 8","chay",55,["rau","itdau"],[],"tr t","may","Cơm chiên thập cẩm chay trình bày trong trái dừa.",IMG.com),
+ d("Cháo nấm chay","Cháo Chay Đêm","Phường 1, Bến Tre","Phường 1","chay",25,["rau","itdau"],[],"s t k","vihe","Cháo nấm nóng hổi nhẹ bụng cho buổi sáng hoặc tối.",IMG.bun),
+ d("Chuối nướng nước cốt dừa","Quán Ngọt Bến Tre","Nguyễn Thị Định, Phú Khương, Bến Tre","Phú Khương","chay",20,["itdau"],[],"c t","vihe","Chuối bọc nếp nướng than chan nước cốt dừa béo.",IMG.che)
 ];
 
 const OPT={
@@ -378,7 +438,7 @@ function match(f){
  return out.sort((a,b)=>a.miss.length-b.miss.length);
 }
 
-const EMO=[["lẩu","🍲"],["bún","🍜"],["xèo","🥞"],["cơm","🍚"],["chè","🍧"],["hải sản","🦐"],["cháo","🥣"],["cuốn","🌯"],["mì","🥖"],["cá","🐟"],["nghêu","🐚"],["bò","🥩"],["ốc","🐚"],["tôm","🦐"],["phở","🍜"],["xôi","🍙"],["rau câu","🍮"],["trái cây","🍉"]];
+const EMO=[["lẩu","🍲"],["bún","🍜"],["xèo","🥞"],["cơm","🍚"],["chè","🍧"],["hải sản","🦐"],["cháo","🥣"],["cuốn","🌯"],["mì","🥖"],["cá","🐟"],["nghêu","🐚"],["bò","🥩"],["ốc","🐚"],["tôm","🦐"],["phở","🍜"],["xôi","🍙"],["rau câu","🍮"],["trái cây","🍉"],["flan","🍮"],["chuối","🍌"],["kem","🍨"],["sinh tố","🥤"]];
 const emo=n=>(EMO.find(([k])=>n.toLowerCase().includes(k))||[0,"🍽️"])[1];
 
 function card({it,miss}){
@@ -438,7 +498,7 @@ $("#f").addEventListener("submit",e=>{
  $("#t2").disabled=false;
  if(exact.length){shown=exact;$("#note").innerHTML=`<div class="note">Có <b>${exact.length}</b> món &amp; quán khớp hoàn toàn.</div>`;}
  else{
-  shown=all.slice(0,12);
+  shown=all.slice(0,15);
   const relaxed=[...new Set(shown.flatMap(r=>r.miss))];
   $("#note").innerHTML=`<div class="note"><b>Chưa có món nào khớp hoàn toàn.</b> Đã nới: ${relaxed.join(", ")}.</div>`;
  }
