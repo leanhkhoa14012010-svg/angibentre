@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ăn gì Bến Tre?</title>
+<meta name="claude:search" content="Web app tiếng Việt giúp chọn món ăn ở Bến Tre khi chưa biết ăn gì. Điền khảo sát ngân sách, chay hoặc mặn, khẩu vị, món kỵ, bữa ăn, số người và phong cách quán, rồi xem thẻ gợi ý hoặc quay vòng quay may mắn. Dữ liệu mẫu, có nút mở Google Maps, TikTok, Facebook, YouTube.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf2ec;--sf:#fff;--ink:#10302a;--mute:#4f6b64;--pri:#0e6b5c;--onpri:#fff;--sun:#f4b63f;--line:#c9dcd2;--bad:#a33a1d;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1f1b;--sf:#15302a;--ink:#e6f2ec;--mute:#9bb7ad;--pri:#5fd0b5;--onpri:#06201a;--sun:#f4b63f;--line:#2a4a42;--bad:#ff9a7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1f1b;--sf:#15302a;--ink:#e6f2ec;--mute:#9bb7ad;--pri:#5fd0b5;--onpri:#06201a;--sun:#f4b63f;--line:#2a4a42;--bad:#ff9a7a;color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:2rem;line-height:1.15;margin:8px 0 6px;font-weight:800}
+h2{font-size:1.15rem;margin:0 0 10px}
+.lead{color:var(--mute);margin:0 0 20px}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font-weight:600;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:block;padding:10px 14px;min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:var(--sf)}
+.chip input:checked+span{background:var(--pri);color:var(--onpri);border-color:var(--pri);font-weight:600}
+.chip input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+input[type=text]{width:100%;margin-top:10px;padding:12px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--sf);color:var(--ink);font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border-radius:12px;border:0;font:600 1rem/1.2 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;text-decoration:none;background:var(--pri);color:var(--onpri)}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.big{width:100%;min-height:54px;font-size:1.1rem;background:var(--sun);color:#10302a}
+.btn:focus-visible,.tab:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#res{margin-top:28px}
+.tabs{display:flex;gap:6px;margin:12px 0}
+.tab{flex:1;min-height:46px;border:1.5px solid var(--line);background:var(--sf);color:var(--ink);border-radius:12px;font:600 1rem/1.2 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.note{padding:12px 14px;border-left:5px solid var(--sun);background:var(--sf);border-radius:8px;margin:12px 0}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:1.15rem}
+.meta{color:var(--mute);font-size:.92rem;margin:0 0 8px}
+.miss{color:var(--bad);font-size:.9rem;margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.row .btn{min-height:44px;font-size:.95rem;flex:1 1 auto}
+.lbl{font-size:.9rem;color:var(--mute);margin:14px 0 0}
+#wheelBox{position:relative;width:min(86vw,340px);margin:16px auto}
+#wheel{width:100%;height:auto;display:block;border-radius:50%;transition:transform var(--dur,4.5s) cubic-bezier(.12,.7,.1,1)}
+#ptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border:12px solid transparent;border-top:26px solid var(--ink);border-bottom:0;z-index:2}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){:root{--dur:.4s}}
+</style>
+</head>
+<body>
+<main>
+<h1>Hôm nay ăn gì ở Bến Tre?</h1>
+<p class="lead">Chọn vài tiêu chí, app lọc món hợp ý rồi để bạn xem danh sách hoặc quay vòng quay cho đỡ phải nghĩ.</p>
+
+<form id="f">
+<fieldset><legend>Ngân sách mỗi người</legend><div class="chips" data-name="budget" data-type="radio"></div></fieldset>
+<fieldset><legend>Loại món</legend><div class="chips" data-name="type" data-type="radio"></div></fieldset>
+<fieldset><legend>Khẩu vị</legend><div class="chips" data-name="flags" data-type="checkbox"></div></fieldset>
+<fieldset><legend>Kỵ ăn gì</legend><div class="chips" data-name="hate" data-type="checkbox"></div>
+<input type="text" id="hateText" aria-label="Món hoặc nguyên liệu kỵ khác" placeholder="Kỵ gì khác? Ví dụ: cua, bún, nước dừa (cách nhau dấu phẩy)"></fieldset>
+<fieldset><legend>Bữa ăn</legend><div class="chips" data-name="meal" data-type="radio"></div></fieldset>
+<fieldset><legend>Đi mấy người</legend><div class="chips" data-name="group" data-type="radio"></div></fieldset>
+<fieldset><legend>Phong cách quán</legend><div class="chips" data-name="vibe" data-type="radio"></div></fieldset>
+<button class="btn big" type="submit">Tìm món cho tôi</button>
+</form>
+
+<section id="res" hidden aria-live="polite">
+<div id="note"></div>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" id="t1" aria-selected="true">Danh sách</button>
+<button class="tab" role="tab" id="t2" aria-selected="false">Vòng quay</button>
+</div>
+<div id="list"></div>
+<div id="wheelPane" hidden>
+<div id="wheelBox"><div id="ptr"></div><canvas id="wheel" width="680" height="680" aria-label="Vòng quay chọn món"></canvas></div>
+<button class="btn big" id="spin" type="button">Quay!</button>
+<div id="pick"></div>
+</div>
+</section>
+</main>
+
+<script>
+// ---- Dữ liệu mẫu: món ăn đặc trưng theo khu vực, KHÔNG phải quán có thật. Giá = trung bình nghìn đồng/người.
+// shortcut: toạ độ là điểm xấp xỉ của khu vực, khi có dữ liệu quán thật thì thay lat/lng bằng toạ độ chính xác.
+const AREA={
+ "TP. Bến Tre (P. An Hội)":[10.2415,106.3757],"TP. Bến Tre (khu chợ)":[10.2436,106.3768],"Ven sông Bến Tre":[10.2395,106.3835],
+ "Châu Thành":[10.3010,106.2750],"Chợ Lách":[10.2300,106.1370],"Mỏ Cày":[10.1330,106.3330],"Giồng Trôm":[10.1700,106.4930],
+ "Ba Tri":[10.0390,106.5990],"Bình Đại":[10.1850,106.6900],"Thạnh Phú":[9.9500,106.5300]};
+const M={s:"sang",tr:"trua",c:"chieu",t:"toi",k:"khuya"};
+let _id=0;
+const d=(name,type,priceRange,tags,hate,meal,vibe,area,description)=>({id:++_id,name,type,priceRange,tags,hateIngredients:hate,
+ mealTime:meal.split(" ").map(x=>M[x]),vibe,address:area+", Bến Tre",lat:AREA[area][0],lng:AREA[area][1],description,
+ mapQuery:`${name} ${area} Bến Tre`});
+const DATA=[
+ d("Bún nước lèo","man",35,["rau"],["haisan"],"s tr","vihe","TP. Bến Tre (khu chợ)","Nước lèo nấu mắm bò hóc đậm vị Khmer, ăn kèm thịt heo quay, tôm và rau sống."),
+ d("Hủ tiếu gõ","man",20,["hanh"],[],"t k","vihe","TP. Bến Tre (P. An Hội)","Tô hủ tiếu nóng bình dân bán xe đẩy về đêm, nước trong ngọt xương."),
+ d("Bánh xèo miền Tây","man",50,["rau"],["haisan"],"tr c t","vihe","TP. Bến Tre (P. An Hội)","Vỏ giòn vàng nhân tôm thịt giá, cuốn cải xanh và rau rừng chấm nước mắm chua ngọt."),
+ d("Cháo vịt","man",40,["hanh"],["vit"],"tr t","vihe","TP. Bến Tre (P. An Hội)","Cháo nóng với thịt vịt xé, ăn kèm gỏi vịt bắp chuối."),
+ d("Ốc nướng muối ớt","man",80,["cay","nhom"],["haisan"],"c t k","vihe","Ven sông Bến Tre","Ốc nướng, ốc len xào dừa, ngồi ghế nhựa nhâm nhi buổi tối."),
+ d("Gỏi cuốn tôm thịt","man",30,["rau","itdau"],["haisan","dauphong"],"tr c","vihe","TP. Bến Tre (khu chợ)","Cuốn tươi nhiều rau thơm, chấm tương đậu phộng."),
+ d("Lẩu mắm","man",120,["nhom","rau"],["haisan"],"t","may","TP. Bến Tre (P. An Hội)","Nồi lẩu mắm sệt thơm, nhúng đủ loại rau đồng và cá."),
+ d("Lẩu cua đồng rau muống","man",100,["nhom","rau"],["haisan"],"tr t","may","Mỏ Cày","Riêu cua béo ngọt, ăn với bún và rau muống non."),
+ d("Lẩu cá kèo lá giang","man",160,["nhom","rau","cay"],["haisan"],"c t","song","Ven sông Bến Tre","Nước lẩu chua nhẹ lá giang, cá kèo ngọt thịt, hợp ngồi cả nhóm bên sông."),
+ d("Bánh canh cua","man",55,["hanh"],["haisan"],"s tr","vihe","Bình Đại","Sợi bánh canh dai, nước sánh cua, thêm chả cua."),
+ d("Cơm tấm sườn bì chả","man",40,["hanh"],["trung"],"s tr t","may","TP. Bến Tre (khu chợ)","Sườn nướng thơm, bì, chả trứng, mỡ hành và nước mắm chua ngọt."),
+ d("Bánh mì ốp la","man",20,[],["trung"],"s","vihe","TP. Bến Tre (khu chợ)","Bữa sáng nhanh: ổ bánh mì nóng giòn, trứng ốp la, chả và đồ chua."),
+ d("Bún thịt nướng","man",40,["rau","itdau"],["dauphong"],"s tr c","vihe","TP. Bến Tre (P. An Hội)","Thịt nướng than, bún tươi, rau sống, đậu phộng rắc trên."),
+ d("Phá lấu bánh mì","man",35,["hanh"],["noitang"],"t k","vihe","TP. Bến Tre (khu chợ)","Lòng heo hầm nước dừa thơm ngũ vị, chấm mắm me."),
+ d("Cháo lòng","man",30,["hanh"],["noitang"],"s k","vihe","Giồng Trôm","Cháo nóng với lòng, huyết, gan, rắc hành ngò."),
+ d("Bò nướng lá lốt","man",70,["cay","nhom"],["bo"],"c t","vihe","Châu Thành","Bò cuốn lá lốt nướng thơm, cuốn bánh tráng rau sống."),
+ d("Cá lóc nướng trui","man",130,["nhom","rau"],[],"tr t","song","Ba Tri","Cá lóc nướng rơm, cuốn bánh tráng với rau và chuối chát."),
+ d("Nghêu hấp sả","man",90,["cay","nhom"],["haisan"],"c t","vihe","Bình Đại","Nghêu hấp sả ớt, chấm muối tiêu chanh."),
+ d("Nướng ngói bên sông","man",180,["nhom"],["bo","haisan"],"t","song","Ven sông Bến Tre","Thịt, hải sản nướng trên ngói, ngồi gió sông mát."),
+ d("Bánh tằm bì","man",25,["rau","itdau"],[],"s c","vihe","Châu Thành","Sợi bánh tằm dẻo, bì, nước cốt dừa béo và rau thơm."),
+ d("Cơm chay rau củ","chay",25,["rau","itdau"],[],"tr","vihe","TP. Bến Tre (khu chợ)","Cơm phần chay với đậu hũ, rau luộc, canh nấm."),
+ d("Bún riêu chay","chay",30,["rau","itdau"],[],"s tr","may","TP. Bến Tre (P. An Hội)","Nước dùng cà chua đậu hũ chiên, nấm, rau sống."),
+ d("Gỏi cuốn chay","chay",25,["rau","itdau"],["dauphong"],"tr c","vihe","TP. Bến Tre (khu chợ)","Cuốn rau củ, đậu hũ, chấm tương đậu phộng."),
+ d("Lẩu nấm chay","chay",110,["nhom","rau","itdau"],[],"t","may","TP. Bến Tre (P. An Hội)","Nồi lẩu nấm thanh nhẹ, nhúng rau và đậu hũ."),
+ d("Chè bưởi nước cốt dừa","chay",20,[],[],"c t","vihe","TP. Bến Tre (khu chợ)","Chè ngọt mát tráng miệng, dừa Bến Tre béo thơm."),
+ d("Trái cây tô Chợ Lách","chay",35,["rau","itdau"],[],"c","song","Chợ Lách","Tô trái cây vườn theo mùa: chôm chôm, sầu riêng, bưởi, ăn bên mé vườn."),
+ d("Bánh phồng Sơn Đốc","chay",25,["itdau"],[],"s c","vihe","Giồng Trôm","Bánh nếp nướng than, ăn vặt kèm trà."),
+];
+// kiểm tra nhanh dữ liệu
+console.assert(DATA.length>=26&&DATA.every(x=>x.mapQuery&&x.mealTime.every(Boolean)),"Dữ liệu mẫu lỗi");
+
+// ---- Tuỳ chọn form: [value,label]
+const OPT={
+ budget:[["any","Gì cũng được"],["0-30","Dưới 30k"],["30-70","30k–70k"],["70-150","70k–150k"],["150-9999","Trên 150k"]],
+ type:[["both","Cả hai"],["man","Món mặn"],["chay","Món chay"]],
+ flags:[["rau","Nhiều rau"],["itdau","Ít dầu mỡ"],["cay","Ăn cay được"],["nohanh","Không ăn hành/tỏi"]],
+ hate:[["haisan","Hải sản"],["bo","Thịt bò"],["noitang","Nội tạng"],["dauphong","Đậu phộng"],["trung","Trứng"],["vit","Thịt vịt"]],
+ meal:[["any","Bữa nào cũng được"],["sang","Sáng"],["trua","Trưa"],["chieu","Chiều"],["toi","Tối"],["khuya","Ăn khuya"]],
+ group:[["solo","1 mình"],["cap","Cặp đôi"],["ban","Nhóm bạn"],["gd","Gia đình"]],
+ vibe:[["any","Sao cũng được"],["vihe","Vỉa hè bình dân"],["may","Máy lạnh"],["song","Chill view sông"]]};
+const VIBE={vihe:"Vỉa hè bình dân",may:"Quán máy lạnh",song:"Chill view sông"};
+const MEAL={sang:"sáng",trua:"trưa",chieu:"chiều",toi:"tối",khuya:"khuya"};
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+
+document.querySelectorAll(".chips").forEach(box=>{
+ const {name,type}=box.dataset;
+ box.innerHTML=OPT[name].map(([v,l],i)=>`<label class="chip"><input type="${type}" name="${name}" value="${v}" ${type==="radio"&&i===0&&name!=="group"?"checked":""}><span>${l}</span></label>`).join("");
+});
+document.querySelector('[name=group][value=solo]').checked=true;
+
+function readForm(){
+ const g=n=>[...document.querySelectorAll(`[name=${n}]:checked`)].map(e=>e.value);
+ return {budget:g("budget")[0],type:g("type")[0],flags:g("flags"),hate:g("hate"),meal:g("meal")[0],group:g("group")[0],vibe:g("vibe")[0],
+  text:$("#hateText").value.split(",").map(norm).map(s=>s.trim()).filter(Boolean)};
+}
+
+// Lọc 2 tầng: điều kiện cứng (an toàn/kỵ) luôn giữ; điều kiện mềm có thể nới và được báo lại.
+function match(f){
+ const out=[];
+ for(const it of DATA){
+  if(f.type!=="both"&&it.type!==f.type)continue;
+  if(f.flags.includes("nohanh")&&it.tags.includes("hanh"))continue;
+  if(it.tags.includes("cay")&&!f.flags.includes("cay"))continue;
+  if(f.hate.some(h=>it.hateIngredients.includes(h)))continue;
+  const hay=norm(it.name+" "+it.description);
+  if(f.text.some(t=>hay.includes(t)))continue;
+  const miss=[];
+  if(f.budget!=="any"){const [a,b]=f.budget.split("-").map(Number);if(it.priceRange<a||it.priceRange>=b)miss.push("ngân sách");}
+  if(f.meal!=="any"&&!it.mealTime.includes(f.meal))miss.push("bữa ăn");
+  if(f.vibe!=="any"&&it.vibe!==f.vibe)miss.push("phong cách quán");
+  if(f.group==="solo"&&it.tags.includes("nhom"))miss.push("số người");
+  if(f.flags.includes("rau")&&!it.tags.includes("rau"))miss.push("nhiều rau");
+  if(f.flags.includes("itdau")&&!it.tags.includes("itdau"))miss.push("ít dầu mỡ");
+  out.push({it,miss});
+ }
+ return out.sort((a,b)=>a.miss.length-b.miss.length);
+}
+
+const q=s=>encodeURIComponent(s);
+function card({it,miss}){
+ const k=`${it.name} ${it.address}`;
+ return `<article class="card"><h3>${it.name}</h3>
+ <p class="meta">~${it.priceRange}.000đ/người · ${it.type==="chay"?"Chay":"Mặn"} · ${VIBE[it.vibe]} · ${it.mealTime.map(m=>MEAL[m]).join(", ")}</p>
+ <p class="meta">📍 ${it.address}</p><p style="margin:0">${it.description}</p>
+ ${miss.length?`<p class="miss">Chưa khớp: ${miss.join(", ")}</p>`:""}
+ <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q(it.mapQuery)}">Chỉ đường trên Google Maps</a></div>
+ <p class="lbl">Xem đánh giá &amp; video thực tế</p>
+ <div class="row">
+ <a class="btn alt" target="_blank" rel="noopener" href="https://www.tiktok.com/search?q=${q(k)}">TikTok</a>
+ <a class="btn alt" target="_blank" rel="noopener" href="https://www.facebook.com/search/top?q=${q(k)}">Facebook</a>
+ <a class="btn alt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q(k)}">YouTube</a></div></article>`;
+}
+
+let shown=[],rot=0,spinning=false;
+$("#f").addEventListener("submit",e=>{
+ e.preventDefault();
+ const all=match(readForm()),exact=all.filter(r=>!r.miss.length);
+ $("#res").hidden=false;
+ if(!all.length){
+  shown=[];$("#note").innerHTML=`<div class="note"><b>Không còn món nào.</b> Các mục kỵ, chay/mặn, cay hoặc hành/tỏi đang loại hết. Thử bớt một mục kỵ hoặc chọn "Cả hai" ở Loại món.</div>`;
+  $("#list").innerHTML="";$("#t2").disabled=true;$("#res").scrollIntoView({behavior:"smooth"});return;
+ }
+ $("#t2").disabled=false;
+ if(exact.length){shown=exact;$("#note").innerHTML=`<div class="note">Có <b>${exact.length}</b> món khớp hoàn toàn.</div>`;}
+ else{
+  shown=all.slice(0,8);
+  const relaxed=[...new Set(shown.flatMap(r=>r.miss))];
+  $("#note").innerHTML=`<div class="note"><b>Chưa có món nào khớp hoàn toàn.</b> Mình đã nới: ${relaxed.join(", ")}. Các món dưới đây gần với yêu cầu nhất, vẫn giữ nguyên mục kỵ của bạn.</div>`;
+ }
+ $("#list").innerHTML=shown.map(card).join("");
+ drawWheel();tab(1);$("#res").scrollIntoView({behavior:"smooth"});
+});
+
+function tab(n){
+ $("#t1").setAttribute("aria-selected",n===1);$("#t2").setAttribute("aria-selected",n===2);
+ $("#list").hidden=n!==1;$("#wheelPane").hidden=n!==2;
+}
+$("#t1").onclick=()=>tab(1);$("#t2").onclick=()=>tab(2);
+
+// ---- Vòng quay: tối đa 10 món, canvas vẽ tĩnh rồi xoay bằng CSS transition
+const COL=["#0e6b5c","#f4b63f","#2f9e8a","#e58a3a","#16473f","#8fc9a9","#c9572e","#5b8c3a","#1d8a99","#d9a017"];
+let wheelItems=[];
+function drawWheel(){
+ wheelItems=shown.slice(0,10).map(r=>r.it);
+ const c=$("#wheel"),x=c.getContext("2d"),R=c.width/2,n=wheelItems.length,seg=2*Math.PI/n;
+ x.clearRect(0,0,c.width,c.height);
+ wheelItems.forEach((it,i)=>{
+  const a=-Math.PI/2+i*seg;
+  x.beginPath();x.moveTo(R,R);x.arc(R,R,R-4,a,a+seg);x.closePath();
+  x.fillStyle=COL[i%COL.length];x.fill();x.strokeStyle="#fff";x.lineWidth=3;x.stroke();
+  x.save();x.translate(R,R);x.rotate(a+seg/2);x.textAlign="right";x.fillStyle=(i%COL.length===1||i%COL.length===5||i%COL.length===9)?"#10302a":"#fff";
+  x.font="600 30px 'Be Vietnam Pro',system-ui,sans-serif";
+  x.fillText(it.name.length>16?it.name.slice(0,15)+"…":it.name,R-24,10);x.restore();
+ });
+ $("#pick").innerHTML="";
+}
+$("#spin").onclick=()=>{
+ if(spinning||!wheelItems.length)return;
+ spinning=true;$("#pick").innerHTML="";
+ const n=wheelItems.length,i=Math.floor(Math.random()*n),seg=360/n;
+ const target=(360-(i+.5)*seg)%360;
+ rot+=360*5+((target-rot%360)+360)%360;
+ const w=$("#wheel");w.style.transform=`rotate(${rot}deg)`;
+ const done=()=>{spinning=false;
+  const r=shown.find(r=>r.it===wheelItems[i]);
+  $("#pick").innerHTML=`<div class="note">Hôm nay ăn món này nhé!</div>`+card(r);};
+ w.addEventListener("transitionend",done,{once:true});
+};
+</script>
+</body>
+</html>
