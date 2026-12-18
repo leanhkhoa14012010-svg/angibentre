@@ -10,151 +10,278 @@
 <meta name="apple-mobile-web-app-title" content="Ăn gì Bến Tre">
 <link rel="icon" type="image/png" href="images/avatar.png">
 <link rel="apple-touch-icon" href="images/avatar.png">
-<meta name="claude:search" content="Web app tiếng Việt giúp chọn món ăn ở Bến Tre khi chưa biết ăn gì. Điền khảo sát ngân sách, chay hoặc mặn, khẩu vị, món kỵ, bữa ăn, số người và phong cách quán, dịp (sinh nhật, hẹn hò, họp mặt), rồi xem thẻ gợi ý hoặc quay vòng quay may mắn. Giao diện xanh navy, có chế độ sáng và tối. Dữ liệu mẫu, có nút mở Google Maps, TikTok, Facebook, YouTube.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2fa;--sf:#fff;--ink:#0f1f3d;--mute:#4a5a7a;--pri:#14284b;--onpri:#fff;--sun:#f4b63f;--line:#c8d3ea;--bad:#a33a1d;--love:#e11d48;
- box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1428;--sf:#12213f;--ink:#e8eefc;--mute:#9fb0d3;--pri:#7aa2ff;--onpri:#071330;--sun:#f4b63f;--line:#263a63;--bad:#ff9a7a;--love:#fb7185;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0a1428;--sf:#12213f;--ink:#e8eefc;--mute:#9fb0d3;--pri:#7aa2ff;--onpri:#071330;--sun:#f4b63f;--line:#263a63;--bad:#ff9a7a;--love:#fb7185;color-scheme:dark}
+:root{
+  --bg:#e9effa;--bg2:#dce6f8;--sf:rgba(255,255,255,.82);--sf-solid:#fff;
+  --ink:#0f1f3d;--mute:#4d5f82;--pri:#14284b;--pri2:#2753a6;--onpri:#fff;
+  --sun:#f4b63f;--line:rgba(20,40,75,.14);--bad:#a33a1d;--love:#e11d48;
+  --shadow:0 14px 36px rgba(15,31,61,.1);
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#071124;--bg2:#0e2042;--sf:rgba(18,33,63,.78);--sf-solid:#12213f;
+    --ink:#eaf0ff;--mute:#9eb0d6;--pri:#7aa2ff;--pri2:#4e7ef5;--onpri:#071330;
+    --sun:#f4b63f;--line:rgba(158,176,214,.18);--bad:#ff9a7a;--love:#fb7185;
+    --shadow:0 18px 44px rgba(0,0,0,.38);color-scheme:dark
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#071124;--bg2:#0e2042;--sf:rgba(18,33,63,.78);--sf-solid:#12213f;
+  --ink:#eaf0ff;--mute:#9eb0d6;--pri:#7aa2ff;--pri2:#4e7ef5;--onpri:#071330;
+  --sun:#f4b63f;--line:rgba(158,176,214,.18);--bad:#ff9a7a;--love:#fb7185;
+  --shadow:0 18px 44px rgba(0,0,0,.38);color-scheme:dark
+}
 *{box-sizing:border-box}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
-.brand{display:flex;align-items:center;gap:14px;margin:6px 0 8px}
-.app-avatar{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--pri),#2f5bb7);border:2px solid var(--sun);display:grid;place-items:center;font-size:2rem;overflow:hidden;flex-shrink:0;box-shadow:0 6px 18px rgba(20,40,75,.18)}
+body{
+  margin:0;min-height:100%;color:var(--ink);
+  font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(900px 460px at 10% -5%, color-mix(in srgb,var(--pri2) 22%,transparent), transparent 65%),
+    radial-gradient(760px 420px at 95% 0%, color-mix(in srgb,var(--sun) 18%,transparent), transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg2));
+  background-attachment:fixed
+}
+main{max-width:760px;margin:0 auto;padding:18px 16px 64px}
+
+/* Top bar & Theme Switch */
+.topbar{
+  position:sticky;top:10px;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 10px;border-radius:999px;
+  background:var(--sf);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:18px
+}
+.topbar-left,.topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.theme-switch{
+  display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;
+  background:color-mix(in srgb,var(--ink) 7%,transparent);border:1px solid var(--line)
+}
+.theme-switch button{
+  border:0;background:transparent;color:var(--mute);cursor:pointer;
+  padding:6px 11px;border-radius:999px;font:600 .84rem/1 inherit;transition:.15s ease
+}
+.theme-switch button[aria-pressed="true"]{
+  background:var(--pri);color:var(--onpri);box-shadow:0 2px 10px rgba(0,0,0,.15)
+}
+
+/* Hero Glass Card */
+.hero{
+  background:var(--sf);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px
+}
+.brand{display:flex;align-items:center;gap:16px}
+.app-avatar{
+  position:relative;width:72px;height:72px;border-radius:22px;flex-shrink:0;
+  background:linear-gradient(135deg,#14284b,#2f5bb7);
+  border:2px solid var(--sun);display:grid;place-items:center;font-size:2.2rem;overflow:hidden;
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--sun) 18%,transparent)
+}
 .app-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-h1{font-size:1.85rem;line-height:1.15;margin:0;font-weight:800}
-h2{font-size:1.15rem;margin:0 0 10px}
-.lead{color:var(--mute);margin:0 0 14px}
-.stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.stat{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.88rem;color:var(--mute)}
-.stat b{color:var(--ink);font-weight:800}
-.quick-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-fieldset{border:0;padding:0;margin:0 0 20px}
-legend{font-weight:600;margin-bottom:8px;padding:0}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;
+  letter-spacing:.02em;padding:4px 10px;border-radius:999px;
+  background:color-mix(in srgb,var(--sun) 20%,transparent);color:var(--ink);margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.05rem);line-height:1.15;margin:0;font-weight:800}
+.lead{color:var(--mute);margin:10px 0 14px}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stat{background:var(--sf-solid);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.86rem;color:var(--mute)}
+.stat b{color:var(--ink)}
+
+.quick-bar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;padding:0 16px;border-radius:14px;border:0;
+  font:600 .95rem/1.2 inherit;cursor:pointer;text-decoration:none;
+  background:var(--pri);color:var(--onpri);transition:transform .14s ease,box-shadow .15s ease
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn.alt{background:var(--sf);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.btn.big{width:100%;min-height:54px;font-size:1.06rem;background:var(--sun);color:#10302a;box-shadow:0 10px 24px color-mix(in srgb,var(--sun) 32%,transparent)}
+.btn:focus-visible,.tab:focus-visible,.theme-switch button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* Form */
+form.glass-form{
+  background:var(--sf);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow)
+}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:700;margin-bottom:8px;padding:0;font-size:.98rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative}
 .chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.chip span{display:block;padding:10px 14px;min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:var(--sf);transition:transform .12s ease,background-color .15s ease,border-color .15s ease}
-.chip:active span{transform:scale(.96)}
+.chip span{
+  display:block;padding:9px 14px;min-height:42px;border:1px solid var(--line);
+  border-radius:999px;background:var(--sf-solid);transition:.14s ease
+}
 .chip input:checked+span{background:var(--pri);color:var(--onpri);border-color:var(--pri);font-weight:600}
 .chip input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
-input[type=text]{width:100%;margin-top:10px;padding:12px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--sf);color:var(--ink);font:inherit}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 16px;border-radius:12px;border:0;font:600 .98rem/1.2 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;text-decoration:none;background:var(--pri);color:var(--onpri);transition:transform .12s ease,opacity .15s ease}
-.btn:active{transform:scale(.97)}
-.btn.alt{background:var(--sf);color:var(--ink);border:1.5px solid var(--line)}
-.btn.big{width:100%;min-height:54px;font-size:1.08rem;background:var(--sun);color:#10302a}
-.btn.fav-on{border-color:var(--love);color:var(--love)}
-.actions{display:flex;gap:10px;margin-top:6px}
-.actions .btn.big{flex:1}
-.btn:focus-visible,.tab:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-#res{margin-top:28px}
-.tabs{display:flex;gap:6px;margin:12px 0}
-.tab{flex:1;min-height:46px;border:1.5px solid var(--line);background:var(--sf);color:var(--ink);border-radius:12px;font:600 1rem/1.2 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
-.tab[aria-selected=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
-.note{padding:12px 14px;border-left:5px solid var(--sun);background:var(--sf);border-radius:8px;margin:12px 0}
-.card{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;transition:transform .15s ease,box-shadow .15s ease}
-.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,40,75,.08)}
+input[type=text]{
+  width:100%;margin-top:10px;padding:12px 14px;min-height:44px;
+  border:1px solid var(--line);border-radius:14px;background:var(--sf-solid);color:var(--ink);font:inherit
+}
+
+/* Results & Cards */
+#res{margin-top:26px}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tab{
+  flex:1;min-height:46px;border:1px solid var(--line);background:var(--sf);
+  color:var(--ink);border-radius:14px;font:700 .98rem/1.2 inherit;cursor:pointer;backdrop-filter:blur(10px)
+}
+.tab[aria-selected="true"]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.note{padding:12px 16px;border-left:5px solid var(--sun);background:var(--sf);border-radius:12px;margin:12px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.card{
+  background:var(--sf);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--line);border-radius:22px;padding:16px;margin:14px 0;box-shadow:var(--shadow)
+}
+.media-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;margin-bottom:14px}
+@media (max-width:600px){.media-grid{grid-template-columns:1fr}}
+.pic{
+  position:relative;min-height:175px;border-radius:16px;overflow:hidden;
+  display:grid;place-items:center;background:linear-gradient(135deg,#14284b,#2f5bb7);border:1px solid var(--line)
+}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic-emoji{font-size:3.2rem;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+.pic-tag{
+  position:absolute;left:10px;bottom:10px;padding:4px 9px;border-radius:999px;
+  font-size:.76rem;font-weight:700;background:rgba(10,20,40,.72);color:#fff;backdrop-filter:blur(6px)
+}
+.video-box{
+  position:relative;min-height:175px;border-radius:16px;overflow:hidden;
+  background:#091326;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between
+}
+.video-box iframe{width:100%;height:100%;min-height:175px;border:0;display:block}
+.video-ph{
+  padding:14px;color:#eaf0ff;display:flex;flex-direction:column;justify-content:center;gap:8px;height:100%;
+  background:radial-gradient(circle at 80% 20%,rgba(244,182,63,.22),transparent 55%),linear-gradient(145deg,#102344,#081224)
+}
+.video-ph small{color:#b6c6e8;font-size:.82rem}
 .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.card h3{margin:0 0 4px;font-size:1.15rem}
-.fav-btn{min-width:44px;min-height:44px;padding:0 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:1.1rem;flex-shrink:0}
-.fav-btn[aria-pressed=true]{border-color:var(--love);color:var(--love);background:color-mix(in srgb,var(--love) 10%,transparent)}
-.meta{color:var(--mute);font-size:.92rem;margin:0 0 8px}
+.card h3{margin:0 0 4px;font-size:1.18rem}
+.fav-btn{
+  min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--sf-solid);color:var(--ink);cursor:pointer;font-size:1.1rem;flex-shrink:0
+}
+.fav-btn[aria-pressed="true"]{border-color:var(--love);color:var(--love)}
+.meta{color:var(--mute);font-size:.9rem;margin:0 0 8px}
 .miss{color:var(--bad);font-size:.9rem;margin:6px 0}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.row .btn{min-height:44px;font-size:.95rem;flex:1 1 auto}
-.lbl{font-size:.9rem;color:var(--mute);margin:14px 0 0}
+.row .btn{min-height:42px;font-size:.9rem;flex:1 1 auto}
+.lbl{font-size:.86rem;color:var(--mute);margin:14px 0 0}
+
+/* Wheel */
 #wheelBox{position:relative;width:min(86vw,340px);margin:16px auto}
-#wheel{width:100%;height:auto;display:block;border-radius:50%;transition:transform var(--dur,4.5s) cubic-bezier(.12,.7,.1,1)}
+#wheel{width:100%;height:auto;display:block;border-radius:50%;transition:transform var(--dur,4.5s) cubic-bezier(.12,.7,.1,1);box-shadow:var(--shadow)}
 #ptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border:12px solid transparent;border-top:26px solid var(--ink);border-bottom:0;z-index:2}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:99}
-.pic{height:110px;border-radius:12px;display:grid;place-items:center;font-size:3.6rem;margin-bottom:10px;background:linear-gradient(135deg,var(--pri),#2f5bb7)}
-details{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 20px}
-summary{cursor:pointer;font-weight:600;min-height:24px}
-details p{margin:8px 0 0;color:var(--mute)}
+
+/* Install Modal */
+dialog.install-modal{
+  width:min(92vw,440px);border:1px solid var(--line);border-radius:22px;padding:20px;
+  background:var(--sf-solid);color:var(--ink);box-shadow:var(--shadow)
+}
+dialog.install-modal::backdrop{background:rgba(4,10,24,.55);backdrop-filter:blur(6px)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.modal-head h2{margin:0;font-size:1.15rem}
+.icon-x{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:1rem}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){:root{--dur:.4s}.card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){:root{--dur:.4s}.btn:hover{transform:none}}
 </style>
 </head>
 <body>
 <canvas id="confetti" hidden></canvas>
 <main>
-<div class="top">
-  <button id="showFav" class="btn alt" type="button">❤️ Đã lưu (<span id="favCount">0</span>)</button>
-  <button id="theme" class="btn alt" type="button">🌓 Sáng / Tối</button>
-</div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="showFav" class="btn alt" type="button">❤️ Đã lưu (<span id="favCount">0</span>)</button>
+      <button id="openInstall" class="btn alt" type="button">📲 Cài app</button>
+    </div>
+    <div class="topbar-right">
+      <div class="theme-switch" role="group" aria-label="Chế độ giao diện">
+        <button type="button" data-theme-mode="light" aria-pressed="false">☀️</button>
+        <button type="button" data-theme-mode="auto" aria-pressed="true">Tự động</button>
+        <button type="button" data-theme-mode="dark" aria-pressed="false">🌙</button>
+      </div>
+    </div>
+  </header>
 
-<div class="brand">
-  <!-- Đổi đường dẫn images/avatar.png thành tên file ảnh bạn upload lên GitHub -->
-  <div class="app-avatar" aria-hidden="true">
-    <img src="images/avatar.png" alt="Avatar Ăn gì Bến Tre" onerror="this.remove();this.parentElement.textContent='🥥'">
+  <section class="hero">
+    <div class="brand">
+      <div class="app-avatar" aria-hidden="true">
+        <img src="images/avatar.png" alt="Avatar Ăn gì Bến Tre" onerror="this.remove();this.parentElement.textContent='🥥'">
+      </div>
+      <div>
+        <span class="badge">🌴 Ẩm thực Bến Tre</span>
+        <h1>Hôm nay ăn gì ở Bến Tre?</h1>
+      </div>
+    </div>
+    <p class="lead">Lọc món theo khẩu vị, ngân sách &amp; món kỵ — xem ảnh kèm video review thực tế hoặc quay vòng quay cho đỡ phải nghĩ.</p>
+    <div class="stats" aria-label="Thống kê dữ liệu">
+      <div class="stat"><b id="statTotal">0</b> món đặc trưng</div>
+      <div class="stat"><b id="statArea">0</b> khu vực</div>
+      <div class="stat">Đã lưu: <b id="statFav">0</b> món</div>
+    </div>
+  </section>
+
+  <div class="quick-bar">
+    <button id="randBtn" class="btn" type="button">🎲 Chọn đại cho nhanh!</button>
+    <button id="resetBtn" class="btn alt" type="button">↺ Đặt lại bộ lọc</button>
   </div>
-  <div>
-    <h1>Hôm nay ăn gì ở Bến Tre?</h1>
-  </div>
-</div>
 
-<p class="lead">Chọn vài tiêu chí, app lọc món hợp ý rồi để bạn xem danh sách hoặc quay vòng quay cho đỡ phải nghĩ.</p>
+  <form id="f" class="glass-form">
+    <fieldset><legend>Ngân sách mỗi người</legend><div class="chips" data-name="budget" data-type="radio"></div></fieldset>
+    <fieldset><legend>Loại món</legend><div class="chips" data-name="type" data-type="radio"></div></fieldset>
+    <fieldset><legend>Khẩu vị</legend><div class="chips" data-name="flags" data-type="checkbox"></div></fieldset>
+    <fieldset><legend>Kỵ ăn gì</legend><div class="chips" data-name="hate" data-type="checkbox"></div>
+      <input type="text" id="hateText" aria-label="Món hoặc nguyên liệu kỵ khác" placeholder="Kỵ gì khác? Ví dụ: cua, bún, nước dừa (cách nhau dấu phẩy)"></fieldset>
+    <fieldset><legend>Bữa ăn</legend><div class="chips" data-name="meal" data-type="radio"></div></fieldset>
+    <fieldset><legend>Đi mấy người</legend><div class="chips" data-name="group" data-type="radio"></div></fieldset>
+    <fieldset><legend>Phong cách quán</legend><div class="chips" data-name="vibe" data-type="radio"></div></fieldset>
+    <fieldset><legend>Dịp ăn (có thể bỏ trống)</legend><div class="chips" data-name="occ" data-type="radio"></div></fieldset>
+    <button class="btn big" type="submit">Tìm món cho tôi</button>
+  </form>
 
-<div class="stats" aria-label="Thống kê dữ liệu">
-  <div class="stat"><b id="statTotal">0</b> món đặc trưng</div>
-  <div class="stat"><b id="statArea">0</b> khu vực</div>
-  <div class="stat">Đã lưu: <b id="statFav">0</b> món</div>
-</div>
+  <section id="res" hidden aria-live="polite">
+    <div id="note"></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t1" aria-selected="true">Danh sách</button>
+      <button class="tab" role="tab" id="t2" aria-selected="false">Vòng quay</button>
+    </div>
+    <div id="list"></div>
+    <div id="wheelPane" hidden>
+      <div id="wheelBox"><div id="ptr"></div><canvas id="wheel" width="680" height="680" aria-label="Vòng quay chọn món"></canvas></div>
+      <button class="btn big" id="spin" type="button">Quay!</button>
+      <div id="pick"></div>
+    </div>
+  </section>
 
-<div class="quick-bar">
-  <button id="randBtn" class="btn" type="button">🎲 Chọn đại cho nhanh!</button>
-  <button id="resetBtn" class="btn alt" type="button">↺ Đặt lại bộ lọc</button>
-</div>
-
-<details><summary>Cài về điện thoại</summary>
-<p><b>iPhone (Safari):</b> bấm nút Chia sẻ, chọn "Thêm vào Màn hình chính".</p>
-<p><b>Android (Chrome):</b> bấm menu ⋮, chọn "Thêm vào màn hình chính" hoặc "Cài đặt ứng dụng".</p></details>
-
-<form id="f">
-<fieldset><legend>Ngân sách mỗi người</legend><div class="chips" data-name="budget" data-type="radio"></div></fieldset>
-<fieldset><legend>Loại món</legend><div class="chips" data-name="type" data-type="radio"></div></fieldset>
-<fieldset><legend>Khẩu vị</legend><div class="chips" data-name="flags" data-type="checkbox"></div></fieldset>
-<fieldset><legend>Kỵ ăn gì</legend><div class="chips" data-name="hate" data-type="checkbox"></div>
-<input type="text" id="hateText" aria-label="Món hoặc nguyên liệu kỵ khác" placeholder="Kỵ gì khác? Ví dụ: cua, bún, nước dừa (cách nhau dấu phẩy)"></fieldset>
-<fieldset><legend>Bữa ăn</legend><div class="chips" data-name="meal" data-type="radio"></div></fieldset>
-<fieldset><legend>Đi mấy người</legend><div class="chips" data-name="group" data-type="radio"></div></fieldset>
-<fieldset><legend>Phong cách quán</legend><div class="chips" data-name="vibe" data-type="radio"></div></fieldset>
-<fieldset><legend>Dịp ăn (có thể bỏ trống)</legend><div class="chips" data-name="occ" data-type="radio"></div></fieldset>
-<div class="actions">
-  <button class="btn big" type="submit">Tìm món cho tôi</button>
-</div>
-</form>
-
-<section id="res" hidden aria-live="polite">
-<div id="note"></div>
-<div class="tabs" role="tablist">
-<button class="tab" role="tab" id="t1" aria-selected="true">Danh sách</button>
-<button class="tab" role="tab" id="t2" aria-selected="false">Vòng quay</button>
-</div>
-<div id="list"></div>
-<div id="wheelPane" hidden>
-<div id="wheelBox"><div id="ptr"></div><canvas id="wheel" width="680" height="680" aria-label="Vòng quay chọn món"></canvas></div>
-<button class="btn big" id="spin" type="button">Quay!</button>
-<div id="pick"></div>
-</div>
-</section>
+  <dialog id="installDialog" class="install-modal">
+    <div class="modal-head">
+      <h2>📲 Cài app về điện thoại</h2>
+      <button id="closeInstall" class="icon-x" type="button" aria-label="Đóng">✕</button>
+    </div>
+    <p id="pwaPromptWrap" hidden><button id="pwaInstallBtn" class="btn big" type="button">Cài đặt ngay trên thiết bị này</button></p>
+    <p><b>iPhone (Safari):</b> bấm nút <b>Chia sẻ</b> → chọn <b>Thêm vào Màn hình chính</b>.</p>
+    <p><b>Android (Chrome):</b> bấm menu <b>⋮</b> → chọn <b>Thêm vào màn hình chính</b> hoặc <b>Cài đặt ứng dụng</b>.</p>
+  </dialog>
 </main>
 
 <script>
-// ---- Dữ liệu mẫu: món ăn đặc trưng theo khu vực, KHÔNG phải quán có thật. Giá = trung bình nghìn đồng/người.
+// ---- Dữ liệu mẫu: món ăn đặc trưng theo khu vực. Có thể gắn thêm img & yt (YouTube video ID) cho từng món.
 const AREA={
  "TP. Bến Tre (P. An Hội)":[10.2415,106.3757],"TP. Bến Tre (khu chợ)":[10.2436,106.3768],"Ven sông Bến Tre":[10.2395,106.3835],
  "Châu Thành":[10.3010,106.2750],"Chợ Lách":[10.2300,106.1370],"Mỏ Cày":[10.1330,106.3330],"Giồng Trôm":[10.1700,106.4930],
  "Ba Tri":[10.0390,106.5990],"Bình Đại":[10.1850,106.6900],"Thạnh Phú":[9.9500,106.5300]};
 const M={s:"sang",tr:"trua",c:"chieu",t:"toi",k:"khuya"};
 let _id=0;
-const d=(name,type,priceRange,tags,hate,meal,vibe,area,description)=>({id:++_id,name,type,priceRange,tags,hateIngredients:hate,
- mealTime:meal.split(" ").map(x=>M[x]),vibe,address:area+", Bến Tre",lat:AREA[area][0],lng:AREA[area][1],description,
- mapQuery:`${name} ${area} Bến Tre`});
+const d=(name,type,priceRange,tags,hate,meal,vibe,area,description,img="",yt="")=>({
+ id:++_id,name,type,priceRange,tags,hateIngredients:hate,
+ mealTime:meal.split(" ").map(x=>M[x]),vibe,address:area+", Bến Tre",lat:AREA[area][0],lng:AREA[area][1],
+ description,img,yt,mapQuery:`${name} ${area} Bến Tre`
+});
 const DATA=[
  d("Bún nước lèo","man",35,["rau"],["haisan"],"s tr","vihe","TP. Bến Tre (khu chợ)","Nước lèo nấu mắm bò hóc đậm vị Khmer, ăn kèm thịt heo quay, tôm và rau sống."),
  d("Hủ tiếu gõ","man",20,["hanh"],[],"t k","vihe","TP. Bến Tre (P. An Hội)","Tô hủ tiếu nóng bình dân bán xe đẩy về đêm, nước trong ngọt xương."),
@@ -184,7 +311,6 @@ const DATA=[
  d("Trái cây tô Chợ Lách","chay",35,["rau","itdau"],[],"c","song","Chợ Lách","Tô trái cây vườn theo mùa: chôm chôm, sầu riêng, bưởi, ăn bên mé vườn."),
  d("Bánh phồng Sơn Đốc","chay",25,["itdau"],[],"s c","vihe","Giồng Trôm","Bánh nếp nướng than, ăn vặt kèm trà."),
 ];
-console.assert(DATA.length>=26&&DATA.every(x=>x.mapQuery&&x.mealTime.every(Boolean)),"Dữ liệu mẫu lỗi");
 
 const OPT={
  budget:[["any","Gì cũng được"],["0-30","Dưới 30k"],["30-70","30k–70k"],["70-150","70k–150k"],["150-9999","Trên 150k"]],
@@ -199,29 +325,43 @@ const VIBE={vihe:"Vỉa hè bình dân",may:"Quán máy lạnh",song:"Chill view
 const MEAL={sang:"sáng",trua:"trưa",chieu:"chiều",toi:"tối",khuya:"khuya"};
 const $=s=>document.querySelector(s);
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+const q=s=>encodeURIComponent(s);
 
-// ---- Quản lý món yêu thích (localStorage)
+// Favorites
 let favIds=[];
 try{favIds=JSON.parse(localStorage.getItem("bt_favs")||"[]");}catch(e){favIds=[];}
 function saveFavs(){
  try{localStorage.setItem("bt_favs",JSON.stringify(favIds));}catch(e){}
- $("#favCount").textContent=favIds.length;
- $("#statFav").textContent=favIds.length;
+ $("#favCount").textContent=favIds.length;$("#statFav").textContent=favIds.length;
 }
 function toggleFav(id){
- const idx=favIds.indexOf(id);
- if(idx>-1)favIds.splice(idx,1);else favIds.push(id);
+ const i=favIds.indexOf(id);
+ if(i>-1)favIds.splice(i,1);else favIds.push(id);
  saveFavs();
  document.querySelectorAll(`.fav-btn[data-id="${id}"]`).forEach(b=>{
-  const on=favIds.includes(id);
-  b.setAttribute("aria-pressed",on);
-  b.textContent=on?"❤️":"🤍";
+  const on=favIds.includes(id);b.setAttribute("aria-pressed",on);b.textContent=on?"❤️":"🤍";
  });
 }
-$("#statTotal").textContent=DATA.length;
-$("#statArea").textContent=Object.keys(AREA).length;
-saveFavs();
+$("#statTotal").textContent=DATA.length;$("#statArea").textContent=Object.keys(AREA).length;saveFavs();
 
+// Custom video review links saved per dish (optional)
+let customYt={};
+try{customYt=JSON.parse(localStorage.getItem("bt_yt")||"{}");}catch(e){customYt={};}
+function extractYtId(url){
+ const m=(url||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
+ return m?m[1]:"";
+}
+function setDishVideo(id){
+ const raw=prompt("Dán link YouTube review món này (để trống để xoá):",customYt[id]||"");
+ if(raw===null)return;
+ const vid=extractYtId(raw.trim());
+ if(raw.trim()&&!vid){alert("Link YouTube chưa hợp lệ.");return;}
+ if(vid)customYt[id]=vid;else delete customYt[id];
+ try{localStorage.setItem("bt_yt",JSON.stringify(customYt));}catch(e){}
+ $("#list").innerHTML=shown.map(card).join("");
+}
+
+// Form chips
 document.querySelectorAll(".chips").forEach(box=>{
  const {name,type}=box.dataset;
  box.innerHTML=OPT[name].map(([v,l],i)=>`<label class="chip"><input type="${type}" name="${name}" value="${v}" ${type==="radio"&&i===0&&name!=="group"?"checked":""}><span>${l}</span></label>`).join("");
@@ -259,22 +399,47 @@ function match(f){
 
 const EMO=[["phá lấu","🍲"],["lẩu","🍲"],["bún","🍜"],["hủ tiếu","🍜"],["bánh canh","🍜"],["cháo","🥣"],["ốc","🐚"],["nghêu","🐚"],["gỏi cuốn","🌯"],["xèo","🥞"],["cơm","🍚"],["bánh mì","🥖"],["chè","🍧"],["trái cây","🍉"],["bò","🥩"],["cá","🐟"],["nướng","🍖"],["bánh","🥮"]];
 const emo=n=>(EMO.find(([k])=>n.toLowerCase().includes(k))||[0,"🍽️"])[1];
-const q=s=>encodeURIComponent(s);
+
 function card({it,miss}){
- const k=`${it.name} ${it.address}`,isFav=favIds.includes(it.id);
- return `<article class="card"><div class="pic" role="img" aria-label="${it.name}">${emo(it.name)}</div>
- <div class="card-head"><h3>${it.name}</h3>
- <button type="button" class="fav-btn" data-id="${it.id}" aria-pressed="${isFav}" aria-label="Lưu món yêu thích" onclick="toggleFav(${it.id})">${isFav?"❤️":"🤍"}</button></div>
- <p class="meta">~${it.priceRange}.000đ/người · ${it.type==="chay"?"Chay":"Mặn"} · ${VIBE[it.vibe]} · ${it.mealTime.map(m=>MEAL[m]).join(", ")}</p>
- <p class="meta">📍 ${it.address}</p><p style="margin:0">${it.description}</p>
- ${miss.length?`<p class="miss">Chưa khớp: ${miss.join(", ")}</p>`:""}
- <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q(it.mapQuery)}">Chỉ đường trên Google Maps</a>
- <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${q(it.name+" Bến Tre")}">Xem hình thật</a></div>
- <p class="lbl">Xem đánh giá &amp; video thực tế</p>
- <div class="row">
- <a class="btn alt" target="_blank" rel="noopener" href="https://www.tiktok.com/search?q=${q(k)}">TikTok</a>
- <a class="btn alt" target="_blank" rel="noopener" href="https://www.facebook.com/search/top?q=${q(k)}">Facebook</a>
- <a class="btn alt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q(k)}">YouTube</a></div></article>`;
+ const k=`${it.name} ${it.address}`,isFav=favIds.includes(it.id),vid=customYt[it.id]||it.yt;
+ const picHtml=it.img
+  ? `<img src="${it.img}" alt="${it.name}" loading="lazy" onerror="this.remove()">`
+  : `<span class="pic-emoji" role="img" aria-label="${it.name}">${emo(it.name)}</span>`;
+ const videoHtml=vid
+  ? `<iframe src="https://www.youtube-nocookie.com/embed/${vid}" title="Video review ${it.name}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+  : `<div class="video-ph">
+       <strong>🎬 Video review cộng đồng</strong>
+       <small>Xem người khác ăn &amp; đánh giá ${it.name} tại Bến Tre.</small>
+       <div class="row" style="margin-top:4px">
+         <a class="btn alt" target="_blank" rel="noopener" href="https://www.tiktok.com/search?q=${q(k)}">TikTok</a>
+         <a class="btn alt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q(k+" review")}">YouTube</a>
+       </div>
+     </div>`;
+ return `<article class="card">
+  <div class="media-grid">
+    <div class="pic">${picHtml}<span class="pic-tag">📸 Hình món</span></div>
+    <div class="video-box">${videoHtml}</div>
+  </div>
+  <div class="card-head">
+    <h3>${it.name}</h3>
+    <button type="button" class="fav-btn" data-id="${it.id}" aria-pressed="${isFav}" aria-label="Lưu món yêu thích" onclick="toggleFav(${it.id})">${isFav?"❤️":"🤍"}</button>
+  </div>
+  <p class="meta">~${it.priceRange}.000đ/người · ${it.type==="chay"?"Chay":"Mặn"} · ${VIBE[it.vibe]} · ${it.mealTime.map(m=>MEAL[m]).join(", ")}</p>
+  <p class="meta">📍 ${it.address}</p>
+  <p style="margin:0">${it.description}</p>
+  ${miss.length?`<p class="miss">Chưa khớp: ${miss.join(", ")}</p>`:""}
+  <div class="row">
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q(it.mapQuery)}">Google Maps</a>
+    <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${q(it.name+" Bến Tre")}">Ảnh thực tế</a>
+    <button type="button" class="btn alt" onclick="setDishVideo(${it.id})">${vid?"✏️ Đổi video":"➕ Gắn video"}</button>
+  </div>
+  <p class="lbl">Xem thêm trên mạng xã hội</p>
+  <div class="row">
+    <a class="btn alt" target="_blank" rel="noopener" href="https://www.tiktok.com/search?q=${q(k)}">TikTok</a>
+    <a class="btn alt" target="_blank" rel="noopener" href="https://www.facebook.com/search/top?q=${q(k)}">Facebook</a>
+    <a class="btn alt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q(k)}">YouTube</a>
+  </div>
+ </article>`;
 }
 
 let shown=[],rot=0,spinning=false;
@@ -283,7 +448,7 @@ $("#f").addEventListener("submit",e=>{
  const all=match(readForm()),exact=all.filter(r=>!r.miss.length);
  $("#res").hidden=false;
  if(!all.length){
-  shown=[];$("#note").innerHTML=`<div class="note"><b>Không còn món nào.</b> Các mục kỵ, chay/mặn, cay hoặc hành/tỏi đang loại hết. Thử bớt một mục kỵ hoặc chọn "Cả hai" ở Loại món.</div>`;
+  shown=[];$("#note").innerHTML=`<div class="note"><b>Không còn món nào.</b> Thử bớt một mục kỵ hoặc chọn "Cả hai".</div>`;
   $("#list").innerHTML="";$("#t2").disabled=true;$("#res").scrollIntoView({behavior:"smooth"});return;
  }
  $("#t2").disabled=false;
@@ -291,42 +456,35 @@ $("#f").addEventListener("submit",e=>{
  else{
   shown=all.slice(0,8);
   const relaxed=[...new Set(shown.flatMap(r=>r.miss))];
-  $("#note").innerHTML=`<div class="note"><b>Chưa có món nào khớp hoàn toàn.</b> Mình đã nới: ${relaxed.join(", ")}. Các món dưới đây gần với yêu cầu nhất, vẫn giữ nguyên mục kỵ của bạn.</div>`;
+  $("#note").innerHTML=`<div class="note"><b>Chưa có món nào khớp hoàn toàn.</b> Đã nới: ${relaxed.join(", ")}.</div>`;
  }
  $("#list").innerHTML=shown.map(card).join("");
  drawWheel();tab(1);$("#res").scrollIntoView({behavior:"smooth"});
 });
 
-// ---- Chọn đại cho nhanh
 $("#randBtn").onclick=()=>{
  const it=DATA[Math.floor(Math.random()*DATA.length)];
- shown=[{it,miss:[]}];
- $("#res").hidden=false;$("#t2").disabled=false;
- $("#note").innerHTML=`<div class="note">🎲 <b>Chọn đại cho bạn:</b> khỏi suy nghĩ nhiều, triển ngay món này nhé!</div>`;
- $("#list").innerHTML=card({it,miss:[]});
- drawWheel();tab(1);$("#res").scrollIntoView({behavior:"smooth"});
+ shown=[{it,miss:[]}];$("#res").hidden=false;$("#t2").disabled=false;
+ $("#note").innerHTML=`<div class="note">🎲 <b>Chọn đại cho nhanh:</b> triển ngay món này nhé!</div>`;
+ $("#list").innerHTML=card({it,miss:[]});drawWheel();tab(1);$("#res").scrollIntoView({behavior:"smooth"});
 };
 
-// ---- Xem món đã lưu
 $("#showFav").onclick=()=>{
  const saved=DATA.filter(it=>favIds.includes(it.id)).map(it=>({it,miss:[]}));
  $("#res").hidden=false;
  if(!saved.length){
-  shown=[];$("#note").innerHTML=`<div class="note"><b>Chưa có món nào được lưu.</b> Bấm nút 🤍 trên thẻ món ăn để lưu lại nhé.</div>`;
+  shown=[];$("#note").innerHTML=`<div class="note"><b>Chưa có món nào được lưu.</b> Bấm 🤍 trên thẻ món ăn để lưu.</div>`;
   $("#list").innerHTML="";$("#t2").disabled=true;
  }else{
   shown=saved;$("#t2").disabled=false;
   $("#note").innerHTML=`<div class="note">❤️ Danh sách <b>${saved.length}</b> món bạn đã lưu.</div>`;
-  $("#list").innerHTML=saved.map(card).join("");
-  drawWheel();
+  $("#list").innerHTML=saved.map(card).join("");drawWheel();
  }
  tab(1);$("#res").scrollIntoView({behavior:"smooth"});
 };
 
-// ---- Đặt lại bộ lọc
 $("#resetBtn").onclick=()=>{
- $("#f").reset();
- $("#hateText").value="";
+ $("#f").reset();$("#hateText").value="";
  document.querySelectorAll(".chips").forEach(box=>{
   const {name,type}=box.dataset;
   if(type==="radio"){
@@ -343,7 +501,6 @@ function tab(n){
 }
 $("#t1").onclick=()=>tab(1);$("#t2").onclick=()=>tab(2);
 
-// ---- Hiệu ứng pháo giấy nhẹ khi trúng vòng quay
 function fireConfetti(){
  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
  const c=$("#confetti"),x=c.getContext("2d");
@@ -351,15 +508,13 @@ function fireConfetti(){
  const colors=["#f4b63f","#7aa2ff","#e11d48","#22c55e","#fff"];
  const parts=Array.from({length:60},()=>({x:c.width/2,y:c.height*0.4,vx:(Math.random()-.5)*12,vy:Math.random()*-10-4,r:Math.random()*6+3,col:colors[Math.floor(Math.random()*colors.length)],a:1}));
  let t=0;
- function tick(){
+ (function tick(){
   x.clearRect(0,0,c.width,c.height);
-  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.35;p.a-=0.015;x.globalAlpha=Math.max(0,p.a);x.fillStyle=p.col;x.fillRect(p.x,p.y,p.r,p.r);});
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a-=.015;x.globalAlpha=Math.max(0,p.a);x.fillStyle=p.col;x.fillRect(p.x,p.y,p.r,p.r);});
   if(++t<70)requestAnimationFrame(tick);else c.hidden=true;
- }
- tick();
+ })();
 }
 
-// ---- Vòng quay
 const COL=["#14284b","#f4b63f","#2f5bb7","#c9572e","#0a1f5c","#9db8f0","#1d4e89","#3a7bd5","#0f3a73","#f0d27a"];
 let wheelItems=[];
 function drawWheel(){
@@ -383,18 +538,43 @@ $("#spin").onclick=()=>{
  const target=(360-(i+.5)*seg)%360;
  rot+=360*5+((target-rot%360)+360)%360;
  const w=$("#wheel");w.style.transform=`rotate(${rot}deg)`;
- const done=()=>{spinning=false;fireConfetti();
+ w.addEventListener("transitionend",()=>{
+  spinning=false;fireConfetti();
   const r=shown.find(r=>r.it===wheelItems[i]);
-  $("#pick").innerHTML=`<div class="note">🎉 Hôm nay ăn <b>${r.it.name}</b> nhé!</div>`+card(r);};
- w.addEventListener("transitionend",done,{once:true});
+  $("#pick").innerHTML=`<div class="note">🎉 Hôm nay ăn <b>${r.it.name}</b> nhé!</div>`+card(r);
+ },{once:true});
 };
 
-// Sáng/tối
+// Theme switcher (light / auto / dark)
 const root=document.documentElement;
-function setTheme(t){root.dataset.theme=t;try{localStorage.setItem("th",t)}catch(e){}
- document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0a1428":"#14284b";}
-try{const s=localStorage.getItem("th");if(s)setTheme(s);}catch(e){}
-$("#theme").onclick=()=>setTheme((root.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))==="dark"?"light":"dark");
+function applyTheme(mode){
+ try{localStorage.setItem("th_mode",mode);}catch(e){}
+ if(mode==="auto"){delete root.dataset.theme;}else{root.dataset.theme=mode;}
+ const isDark=mode==="dark"||(mode==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches);
+ document.querySelector('meta[name=theme-color]').content=isDark?"#071124":"#14284b";
+ document.querySelectorAll("[data-theme-mode]").forEach(btn=>{
+  btn.setAttribute("aria-pressed",btn.dataset.themeMode===mode);
+ });
+}
+let savedMode="auto";
+try{savedMode=localStorage.getItem("th_mode")||"auto";}catch(e){}
+applyTheme(savedMode);
+document.querySelectorAll("[data-theme-mode]").forEach(btn=>{
+ btn.onclick=()=>applyTheme(btn.dataset.themeMode);
+});
+
+// Install dialog + PWA prompt
+const dlg=$("#installDialog");
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{
+ e.preventDefault();deferredPrompt=e;$("#pwaPromptWrap").hidden=false;
+});
+$("#openInstall").onclick=()=>dlg.showModal();
+$("#closeInstall").onclick=()=>dlg.close();
+$("#pwaInstallBtn").onclick=async()=>{
+ if(!deferredPrompt)return;
+ deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("#pwaPromptWrap").hidden=true;dlg.close();
+};
 </script>
 </body>
 </html>
