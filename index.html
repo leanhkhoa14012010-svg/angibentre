@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ăn gì Bến Tre?</title>
-<meta name="claude:search" content="Web app tiếng Việt giúp chọn món ăn ở Bến Tre khi chưa biết ăn gì. Điền khảo sát ngân sách, chay hoặc mặn, khẩu vị, món kỵ, bữa ăn, số người và phong cách quán, rồi xem thẻ gợi ý hoặc quay vòng quay may mắn. Dữ liệu mẫu, có nút mở Google Maps, TikTok, Facebook, YouTube.">
+<meta name="theme-color" content="#14284b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ăn gì Bến Tre">
+<meta name="claude:search" content="Web app tiếng Việt giúp chọn món ăn ở Bến Tre khi chưa biết ăn gì. Điền khảo sát ngân sách, chay hoặc mặn, khẩu vị, món kỵ, bữa ăn, số người và phong cách quán, dịp (sinh nhật, hẹn hò, họp mặt), rồi xem thẻ gợi ý hoặc quay vòng quay may mắn. Giao diện xanh navy, có chế độ sáng và tối. Dữ liệu mẫu, có nút mở Google Maps, TikTok, Facebook, YouTube.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eaf2ec;--sf:#fff;--ink:#10302a;--mute:#4f6b64;--pri:#0e6b5c;--onpri:#fff;--sun:#f4b63f;--line:#c9dcd2;--bad:#a33a1d;
+:root{--bg:#eef2fa;--sf:#fff;--ink:#0f1f3d;--mute:#4a5a7a;--pri:#14284b;--onpri:#fff;--sun:#f4b63f;--line:#c8d3ea;--bad:#a33a1d;
  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1f1b;--sf:#15302a;--ink:#e6f2ec;--mute:#9bb7ad;--pri:#5fd0b5;--onpri:#06201a;--sun:#f4b63f;--line:#2a4a42;--bad:#ff9a7a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d1f1b;--sf:#15302a;--ink:#e6f2ec;--mute:#9bb7ad;--pri:#5fd0b5;--onpri:#06201a;--sun:#f4b63f;--line:#2a4a42;--bad:#ff9a7a;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1428;--sf:#12213f;--ink:#e8eefc;--mute:#9fb0d3;--pri:#7aa2ff;--onpri:#071330;--sun:#f4b63f;--line:#263a63;--bad:#ff9a7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1428;--sf:#12213f;--ink:#e8eefc;--mute:#9fb0d3;--pri:#7aa2ff;--onpri:#071330;--sun:#f4b63f;--line:#263a63;--bad:#ff9a7a;color-scheme:dark}
 *{box-sizing:border-box}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -47,14 +51,23 @@ input[type=text]{width:100%;margin-top:10px;padding:12px;min-height:44px;border:
 #wheelBox{position:relative;width:min(86vw,340px);margin:16px auto}
 #wheel{width:100%;height:auto;display:block;border-radius:50%;transition:transform var(--dur,4.5s) cubic-bezier(.12,.7,.1,1)}
 #ptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border:12px solid transparent;border-top:26px solid var(--ink);border-bottom:0;z-index:2}
+.top{display:flex;justify-content:flex-end}
+.pic{height:110px;border-radius:12px;display:grid;place-items:center;font-size:3.6rem;margin-bottom:10px;background:linear-gradient(135deg,var(--pri),#2f5bb7)}
+details{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 20px}
+summary{cursor:pointer;font-weight:600;min-height:24px}
+details p{margin:8px 0 0;color:var(--mute)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){:root{--dur:.4s}}
 </style>
 </head>
 <body>
 <main>
+<div class="top"><button id="theme" class="btn alt" type="button">🌓 Sáng / Tối</button></div>
 <h1>Hôm nay ăn gì ở Bến Tre?</h1>
 <p class="lead">Chọn vài tiêu chí, app lọc món hợp ý rồi để bạn xem danh sách hoặc quay vòng quay cho đỡ phải nghĩ.</p>
+<details><summary>Cài về điện thoại</summary>
+<p><b>iPhone (Safari):</b> bấm nút Chia sẻ, chọn "Thêm vào Màn hình chính".</p>
+<p><b>Android (Chrome):</b> bấm menu ⋮, chọn "Thêm vào màn hình chính" hoặc "Cài đặt ứng dụng".</p></details>
 
 <form id="f">
 <fieldset><legend>Ngân sách mỗi người</legend><div class="chips" data-name="budget" data-type="radio"></div></fieldset>
@@ -65,6 +78,7 @@ input[type=text]{width:100%;margin-top:10px;padding:12px;min-height:44px;border:
 <fieldset><legend>Bữa ăn</legend><div class="chips" data-name="meal" data-type="radio"></div></fieldset>
 <fieldset><legend>Đi mấy người</legend><div class="chips" data-name="group" data-type="radio"></div></fieldset>
 <fieldset><legend>Phong cách quán</legend><div class="chips" data-name="vibe" data-type="radio"></div></fieldset>
+<fieldset><legend>Dịp ăn (có thể bỏ trống)</legend><div class="chips" data-name="occ" data-type="radio"></div></fieldset>
 <button class="btn big" type="submit">Tìm món cho tôi</button>
 </form>
 
@@ -135,6 +149,7 @@ const OPT={
  hate:[["haisan","Hải sản"],["bo","Thịt bò"],["noitang","Nội tạng"],["dauphong","Đậu phộng"],["trung","Trứng"],["vit","Thịt vịt"]],
  meal:[["any","Bữa nào cũng được"],["sang","Sáng"],["trua","Trưa"],["chieu","Chiều"],["toi","Tối"],["khuya","Ăn khuya"]],
  group:[["solo","1 mình"],["cap","Cặp đôi"],["ban","Nhóm bạn"],["gd","Gia đình"]],
+ occ:[["none","Không có dịp gì"],["sn","Sinh nhật"],["hen","Hẹn hò"],["gd","Họp mặt gia đình"],["lh","Liên hoan, tiệc nhóm"]],
  vibe:[["any","Sao cũng được"],["vihe","Vỉa hè bình dân"],["may","Máy lạnh"],["song","Chill view sông"]]};
 const VIBE={vihe:"Vỉa hè bình dân",may:"Quán máy lạnh",song:"Chill view sông"};
 const MEAL={sang:"sáng",trua:"trưa",chieu:"chiều",toi:"tối",khuya:"khuya"};
@@ -150,7 +165,7 @@ document.querySelector('[name=group][value=solo]').checked=true;
 
 function readForm(){
  const g=n=>[...document.querySelectorAll(`[name=${n}]:checked`)].map(e=>e.value);
- return {budget:g("budget")[0],type:g("type")[0],flags:g("flags"),hate:g("hate"),meal:g("meal")[0],group:g("group")[0],vibe:g("vibe")[0],
+ return {budget:g("budget")[0],type:g("type")[0],flags:g("flags"),hate:g("hate"),meal:g("meal")[0],group:g("group")[0],vibe:g("vibe")[0],occ:g("occ")[0],
   text:$("#hateText").value.split(",").map(norm).map(s=>s.trim()).filter(Boolean)};
 }
 
@@ -169,6 +184,8 @@ function match(f){
   if(f.meal!=="any"&&!it.mealTime.includes(f.meal))miss.push("bữa ăn");
   if(f.vibe!=="any"&&it.vibe!==f.vibe)miss.push("phong cách quán");
   if(f.group==="solo"&&it.tags.includes("nhom"))miss.push("số người");
+  const O=f.occ; // sinh nhật: món sang hoặc chia sẻ; hẹn hò: quán có không gian; họp mặt/liên hoan: món chia sẻ
+  if((O==="sn"&&!(it.priceRange>=70||it.tags.includes("nhom")))||(O==="hen"&&it.vibe==="vihe")||((O==="gd"||O==="lh")&&!it.tags.includes("nhom")))miss.push("dịp");
   if(f.flags.includes("rau")&&!it.tags.includes("rau"))miss.push("nhiều rau");
   if(f.flags.includes("itdau")&&!it.tags.includes("itdau"))miss.push("ít dầu mỡ");
   out.push({it,miss});
@@ -176,14 +193,17 @@ function match(f){
  return out.sort((a,b)=>a.miss.length-b.miss.length);
 }
 
+const EMO=[["phá lấu","🍲"],["lẩu","🍲"],["bún","🍜"],["hủ tiếu","🍜"],["bánh canh","🍜"],["cháo","🥣"],["ốc","🐚"],["nghêu","🐚"],["gỏi cuốn","🌯"],["xèo","🥞"],["cơm","🍚"],["bánh mì","🥖"],["chè","🍧"],["trái cây","🍉"],["bò","🥩"],["cá","🐟"],["nướng","🍖"],["bánh","🥮"]];
+const emo=n=>(EMO.find(([k])=>n.toLowerCase().includes(k))||[0,"🍽️"])[1];
 const q=s=>encodeURIComponent(s);
 function card({it,miss}){
  const k=`${it.name} ${it.address}`;
- return `<article class="card"><h3>${it.name}</h3>
+ return `<article class="card"><div class="pic" role="img" aria-label="${it.name}">${emo(it.name)}</div><h3>${it.name}</h3>
  <p class="meta">~${it.priceRange}.000đ/người · ${it.type==="chay"?"Chay":"Mặn"} · ${VIBE[it.vibe]} · ${it.mealTime.map(m=>MEAL[m]).join(", ")}</p>
  <p class="meta">📍 ${it.address}</p><p style="margin:0">${it.description}</p>
  ${miss.length?`<p class="miss">Chưa khớp: ${miss.join(", ")}</p>`:""}
- <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q(it.mapQuery)}">Chỉ đường trên Google Maps</a></div>
+ <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q(it.mapQuery)}">Chỉ đường trên Google Maps</a>
+ <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${q(it.name+" Bến Tre")}">Xem hình thật</a></div>
  <p class="lbl">Xem đánh giá &amp; video thực tế</p>
  <div class="row">
  <a class="btn alt" target="_blank" rel="noopener" href="https://www.tiktok.com/search?q=${q(k)}">TikTok</a>
@@ -218,7 +238,7 @@ function tab(n){
 $("#t1").onclick=()=>tab(1);$("#t2").onclick=()=>tab(2);
 
 // ---- Vòng quay: tối đa 10 món, canvas vẽ tĩnh rồi xoay bằng CSS transition
-const COL=["#0e6b5c","#f4b63f","#2f9e8a","#e58a3a","#16473f","#8fc9a9","#c9572e","#5b8c3a","#1d8a99","#d9a017"];
+const COL=["#14284b","#f4b63f","#2f5bb7","#c9572e","#0a1f5c","#9db8f0","#1d4e89","#3a7bd5","#0f3a73","#f0d27a"];
 let wheelItems=[];
 function drawWheel(){
  wheelItems=shown.slice(0,10).map(r=>r.it);
@@ -246,6 +266,13 @@ $("#spin").onclick=()=>{
   $("#pick").innerHTML=`<div class="note">Hôm nay ăn món này nhé!</div>`+card(r);};
  w.addEventListener("transitionend",done,{once:true});
 };
+
+// Sáng/tối: nhớ lựa chọn nếu trình duyệt cho phép lưu
+const root=document.documentElement;
+function setTheme(t){root.dataset.theme=t;try{localStorage.setItem("th",t)}catch(e){}
+ document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0a1428":"#14284b";}
+try{const s=localStorage.getItem("th");if(s)setTheme(s);}catch(e){}
+$("#theme").onclick=()=>setTheme((root.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))==="dark"?"light":"dark");
 </script>
 </body>
 </html>
