@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#e9effa;--bg2:#dce6f8;--sf:rgba(255,255,255,.82);--sf-solid:#fff;
+  --bg:#e9effa;--bg2:#dce6f8;--sf:rgba(255,255,255,.84);--sf-solid:#fff;
   --ink:#0f1f3d;--mute:#4d5f82;--pri:#14284b;--pri2:#2753a6;--onpri:#fff;
   --sun:#f4b63f;--line:rgba(20,40,75,.14);--bad:#a33a1d;--love:#e11d48;
   --shadow:0 14px 36px rgba(15,31,61,.1);
@@ -22,14 +22,14 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#071124;--bg2:#0e2042;--sf:rgba(18,33,63,.78);--sf-solid:#12213f;
+    --bg:#071124;--bg2:#0e2042;--sf:rgba(18,33,63,.8);--sf-solid:#12213f;
     --ink:#eaf0ff;--mute:#9eb0d6;--pri:#7aa2ff;--pri2:#4e7ef5;--onpri:#071330;
     --sun:#f4b63f;--line:rgba(158,176,214,.18);--bad:#ff9a7a;--love:#fb7185;
     --shadow:0 18px 44px rgba(0,0,0,.38);color-scheme:dark
   }
 }
 :root[data-theme="dark"]{
-  --bg:#071124;--bg2:#0e2042;--sf:rgba(18,33,63,.78);--sf-solid:#12213f;
+  --bg:#071124;--bg2:#0e2042;--sf:rgba(18,33,63,.8);--sf-solid:#12213f;
   --ink:#eaf0ff;--mute:#9eb0d6;--pri:#7aa2ff;--pri2:#4e7ef5;--onpri:#071330;
   --sun:#f4b63f;--line:rgba(158,176,214,.18);--bad:#ff9a7a;--love:#fb7185;
   --shadow:0 18px 44px rgba(0,0,0,.38);color-scheme:dark
@@ -46,8 +46,6 @@ body{
   background-attachment:fixed
 }
 main{max-width:760px;margin:0 auto;padding:18px 16px 64px}
-
-/* Top bar & Theme Switch */
 .topbar{
   position:sticky;top:10px;z-index:20;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -64,125 +62,78 @@ main{max-width:760px;margin:0 auto;padding:18px 16px 64px}
   border:0;background:transparent;color:var(--mute);cursor:pointer;
   padding:6px 11px;border-radius:999px;font:600 .84rem/1 inherit;transition:.15s ease
 }
-.theme-switch button[aria-pressed="true"]{
-  background:var(--pri);color:var(--onpri);box-shadow:0 2px 10px rgba(0,0,0,.15)
-}
-
-/* Hero Glass Card */
-.hero{
+.theme-switch button[aria-pressed="true"]{background:var(--pri);color:var(--onpri)}
+.hero,.glass-form,.card{
   background:var(--sf);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px
+  border:1px solid var(--line);box-shadow:var(--shadow)
 }
+.hero{border-radius:24px;padding:20px;margin-bottom:18px}
 .brand{display:flex;align-items:center;gap:16px}
 .app-avatar{
-  position:relative;width:72px;height:72px;border-radius:22px;flex-shrink:0;
-  background:linear-gradient(135deg,#14284b,#2f5bb7);
-  border:2px solid var(--sun);display:grid;place-items:center;font-size:2.2rem;overflow:hidden;
+  width:72px;height:72px;border-radius:22px;flex-shrink:0;
+  background:linear-gradient(135deg,#14284b,#2f5bb7);border:2px solid var(--sun);
+  display:grid;place-items:center;font-size:2.2rem;overflow:hidden;
   box-shadow:0 0 0 5px color-mix(in srgb,var(--sun) 18%,transparent)
 }
 .app-avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;
-  letter-spacing:.02em;padding:4px 10px;border-radius:999px;
-  background:color-mix(in srgb,var(--sun) 20%,transparent);color:var(--ink);margin-bottom:6px}
+  padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--sun) 20%,transparent);margin-bottom:6px}
 h1{font-size:clamp(1.5rem,4vw,2.05rem);line-height:1.15;margin:0;font-weight:800}
 .lead{color:var(--mute);margin:10px 0 14px}
 .stats{display:flex;flex-wrap:wrap;gap:8px}
 .stat{background:var(--sf-solid);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.86rem;color:var(--mute)}
 .stat b{color:var(--ink)}
-
 .quick-bar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   min-height:44px;padding:0 16px;border-radius:14px;border:0;
   font:600 .95rem/1.2 inherit;cursor:pointer;text-decoration:none;
-  background:var(--pri);color:var(--onpri);transition:transform .14s ease,box-shadow .15s ease
+  background:var(--pri);color:var(--onpri);transition:transform .14s ease
 }
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:scale(.97)}
-.btn.alt{background:var(--sf);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(10px)}
-.btn.big{width:100%;min-height:54px;font-size:1.06rem;background:var(--sun);color:#10302a;box-shadow:0 10px 24px color-mix(in srgb,var(--sun) 32%,transparent)}
-.btn:focus-visible,.tab:focus-visible,.theme-switch button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-
-/* Form */
-form.glass-form{
-  background:var(--sf);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow)
-}
+.btn.alt{background:var(--sf-solid);color:var(--ink);border:1px solid var(--line)}
+.btn.big{width:100%;min-height:54px;font-size:1.06rem;background:var(--sun);color:#10302a}
+.glass-form{border-radius:24px;padding:20px}
 fieldset{border:0;padding:0;margin:0 0 18px}
 legend{font-weight:700;margin-bottom:8px;padding:0;font-size:.98rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative}
 .chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.chip span{
-  display:block;padding:9px 14px;min-height:42px;border:1px solid var(--line);
-  border-radius:999px;background:var(--sf-solid);transition:.14s ease
-}
+.chip span{display:block;padding:9px 14px;min-height:42px;border:1px solid var(--line);border-radius:999px;background:var(--sf-solid)}
 .chip input:checked+span{background:var(--pri);color:var(--onpri);border-color:var(--pri);font-weight:600}
-.chip input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
-input[type=text]{
-  width:100%;margin-top:10px;padding:12px 14px;min-height:44px;
-  border:1px solid var(--line);border-radius:14px;background:var(--sf-solid);color:var(--ink);font:inherit
-}
-
-/* Results & Cards */
+input[type=text]{width:100%;margin-top:10px;padding:12px 14px;min-height:44px;border:1px solid var(--line);border-radius:14px;background:var(--sf-solid);color:var(--ink);font:inherit}
 #res{margin-top:26px}
 .tabs{display:flex;gap:8px;margin:12px 0}
-.tab{
-  flex:1;min-height:46px;border:1px solid var(--line);background:var(--sf);
-  color:var(--ink);border-radius:14px;font:700 .98rem/1.2 inherit;cursor:pointer;backdrop-filter:blur(10px)
-}
+.tab{flex:1;min-height:46px;border:1px solid var(--line);background:var(--sf-solid);color:var(--ink);border-radius:14px;font:700 .98rem/1.2 inherit;cursor:pointer}
 .tab[aria-selected="true"]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
-.note{padding:12px 16px;border-left:5px solid var(--sun);background:var(--sf);border-radius:12px;margin:12px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.card{
-  background:var(--sf);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border:1px solid var(--line);border-radius:22px;padding:16px;margin:14px 0;box-shadow:var(--shadow)
-}
-.media-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;margin-bottom:14px}
+.note{padding:12px 16px;border-left:5px solid var(--sun);background:var(--sf-solid);border-radius:12px;margin:12px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.card{border-radius:22px;padding:16px;margin:14px 0}
+.media-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:12px;margin-bottom:14px}
 @media (max-width:600px){.media-grid{grid-template-columns:1fr}}
-.pic{
-  position:relative;min-height:175px;border-radius:16px;overflow:hidden;
-  display:grid;place-items:center;background:linear-gradient(135deg,#14284b,#2f5bb7);border:1px solid var(--line)
-}
+.pic{position:relative;min-height:185px;border-radius:16px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#14284b,#2f5bb7);border:1px solid var(--line)}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
-.pic-emoji{font-size:3.2rem;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
-.pic-tag{
-  position:absolute;left:10px;bottom:10px;padding:4px 9px;border-radius:999px;
-  font-size:.76rem;font-weight:700;background:rgba(10,20,40,.72);color:#fff;backdrop-filter:blur(6px)
-}
-.video-box{
-  position:relative;min-height:175px;border-radius:16px;overflow:hidden;
-  background:#091326;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between
-}
-.video-box iframe{width:100%;height:100%;min-height:175px;border:0;display:block}
-.video-ph{
-  padding:14px;color:#eaf0ff;display:flex;flex-direction:column;justify-content:center;gap:8px;height:100%;
-  background:radial-gradient(circle at 80% 20%,rgba(244,182,63,.22),transparent 55%),linear-gradient(145deg,#102344,#081224)
-}
+.pic-emoji{font-size:3.2rem}
+.pic-tag{position:absolute;left:10px;bottom:10px;padding:4px 9px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(10,20,40,.75);color:#fff}
+.video-box{position:relative;min-height:185px;border-radius:16px;overflow:hidden;background:#091326;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
+.video-box iframe{width:100%;height:100%;min-height:185px;border:0;display:block}
+.video-ph{padding:14px;color:#eaf0ff;display:flex;flex-direction:column;justify-content:center;gap:8px;height:100%;background:radial-gradient(circle at 80% 20%,rgba(244,182,63,.22),transparent 55%),linear-gradient(145deg,#102344,#081224)}
 .video-ph small{color:#b6c6e8;font-size:.82rem}
 .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .card h3{margin:0 0 4px;font-size:1.18rem}
-.fav-btn{
-  min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);
-  background:var(--sf-solid);color:var(--ink);cursor:pointer;font-size:1.1rem;flex-shrink:0
-}
+.place{margin:0 0 6px;font-weight:700;color:var(--pri)}
+.fav-btn{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--sf-solid);color:var(--ink);cursor:pointer;font-size:1.1rem;flex-shrink:0}
 .fav-btn[aria-pressed="true"]{border-color:var(--love);color:var(--love)}
 .meta{color:var(--mute);font-size:.9rem;margin:0 0 8px}
 .miss{color:var(--bad);font-size:.9rem;margin:6px 0}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .row .btn{min-height:42px;font-size:.9rem;flex:1 1 auto}
 .lbl{font-size:.86rem;color:var(--mute);margin:14px 0 0}
-
-/* Wheel */
 #wheelBox{position:relative;width:min(86vw,340px);margin:16px auto}
 #wheel{width:100%;height:auto;display:block;border-radius:50%;transition:transform var(--dur,4.5s) cubic-bezier(.12,.7,.1,1);box-shadow:var(--shadow)}
 #ptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border:12px solid transparent;border-top:26px solid var(--ink);border-bottom:0;z-index:2}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:99}
-
-/* Install Modal */
-dialog.install-modal{
-  width:min(92vw,440px);border:1px solid var(--line);border-radius:22px;padding:20px;
-  background:var(--sf-solid);color:var(--ink);box-shadow:var(--shadow)
-}
+dialog.install-modal{width:min(92vw,440px);border:1px solid var(--line);border-radius:22px;padding:20px;background:var(--sf-solid);color:var(--ink);box-shadow:var(--shadow)}
 dialog.install-modal::backdrop{background:rgba(4,10,24,.55);backdrop-filter:blur(6px)}
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .modal-head h2{margin:0;font-size:1.15rem}
@@ -218,9 +169,9 @@ dialog.install-modal::backdrop{background:rgba(4,10,24,.55);backdrop-filter:blur
         <h1>Hôm nay ăn gì ở Bến Tre?</h1>
       </div>
     </div>
-    <p class="lead">Lọc món theo khẩu vị, ngân sách &amp; món kỵ — xem ảnh kèm video review thực tế hoặc quay vòng quay cho đỡ phải nghĩ.</p>
-    <div class="stats" aria-label="Thống kê dữ liệu">
-      <div class="stat"><b id="statTotal">0</b> món đặc trưng</div>
+    <p class="lead">Gợi ý món kèm tên quán, địa chỉ cụ thể, ảnh món và lối mở video review thực tế trên TikTok, Facebook, YouTube.</p>
+    <div class="stats">
+      <div class="stat"><b id="statTotal">0</b> món &amp; quán</div>
       <div class="stat"><b id="statArea">0</b> khu vực</div>
       <div class="stat">Đã lưu: <b id="statFav">0</b> món</div>
     </div>
@@ -264,52 +215,56 @@ dialog.install-modal::backdrop{background:rgba(4,10,24,.55);backdrop-filter:blur
       <button id="closeInstall" class="icon-x" type="button" aria-label="Đóng">✕</button>
     </div>
     <p id="pwaPromptWrap" hidden><button id="pwaInstallBtn" class="btn big" type="button">Cài đặt ngay trên thiết bị này</button></p>
-    <p><b>iPhone (Safari):</b> bấm nút <b>Chia sẻ</b> → chọn <b>Thêm vào Màn hình chính</b>.</p>
-    <p><b>Android (Chrome):</b> bấm menu <b>⋮</b> → chọn <b>Thêm vào màn hình chính</b> hoặc <b>Cài đặt ứng dụng</b>.</p>
+    <p><b>iPhone (Safari):</b> bấm <b>Chia sẻ</b> → <b>Thêm vào Màn hình chính</b>.</p>
+    <p><b>Android (Chrome):</b> bấm menu <b>⋮</b> → <b>Thêm vào màn hình chính</b> hoặc <b>Cài đặt ứng dụng</b>.</p>
   </dialog>
 </main>
 
 <script>
-// ---- Dữ liệu mẫu: món ăn đặc trưng theo khu vực. Có thể gắn thêm img & yt (YouTube video ID) cho từng món.
 const AREA={
- "TP. Bến Tre (P. An Hội)":[10.2415,106.3757],"TP. Bến Tre (khu chợ)":[10.2436,106.3768],"Ven sông Bến Tre":[10.2395,106.3835],
- "Châu Thành":[10.3010,106.2750],"Chợ Lách":[10.2300,106.1370],"Mỏ Cày":[10.1330,106.3330],"Giồng Trôm":[10.1700,106.4930],
- "Ba Tri":[10.0390,106.5990],"Bình Đại":[10.1850,106.6900],"Thạnh Phú":[9.9500,106.5300]};
+ "Phú Khương":[10.2460,106.3720],"Hùng Vương":[10.2420,106.3770],"Phường 6":[10.2360,106.3760],
+ "Phú Hưng":[10.2300,106.3650],"Phường 1":[10.2440,106.3750],"Phường 8":[10.2400,106.3680],
+ "Phường 5":[10.2480,106.3790],"Mỹ Thạnh An":[10.2150,106.3820],"Sơn Đông":[10.2250,106.4050],
+ "Tân Thạch":[10.2890,106.3300],"An Khánh":[10.2680,106.3420]
+};
 const M={s:"sang",tr:"trua",c:"chieu",t:"toi",k:"khuya"};
 let _id=0;
-const d=(name,type,priceRange,tags,hate,meal,vibe,area,description,img="",yt="")=>({
- id:++_id,name,type,priceRange,tags,hateIngredients:hate,
- mealTime:meal.split(" ").map(x=>M[x]),vibe,address:area+", Bến Tre",lat:AREA[area][0],lng:AREA[area][1],
- description,img,yt,mapQuery:`${name} ${area} Bến Tre`
+const d=(name,shop,address,area,type,priceRange,tags,hate,meal,vibe,description,img="",yt="")=>({
+ id:++_id,name,shop,address,area,type,priceRange,tags,hateIngredients:hate,
+ mealTime:meal.split(" ").map(x=>M[x]),vibe,
+ lat:(AREA[area]||[10.2415,106.3757])[0],lng:(AREA[area]||[10.2415,106.3757])[1],
+ description,img,yt,mapQuery:`${shop} ${address}`
 });
+
 const DATA=[
- d("Bún nước lèo","man",35,["rau"],["haisan"],"s tr","vihe","TP. Bến Tre (khu chợ)","Nước lèo nấu mắm bò hóc đậm vị Khmer, ăn kèm thịt heo quay, tôm và rau sống."),
- d("Hủ tiếu gõ","man",20,["hanh"],[],"t k","vihe","TP. Bến Tre (P. An Hội)","Tô hủ tiếu nóng bình dân bán xe đẩy về đêm, nước trong ngọt xương."),
- d("Bánh xèo miền Tây","man",50,["rau"],["haisan"],"tr c t","vihe","TP. Bến Tre (P. An Hội)","Vỏ giòn vàng nhân tôm thịt giá, cuốn cải xanh và rau rừng chấm nước mắm chua ngọt."),
- d("Cháo vịt","man",40,["hanh"],["vit"],"tr t","vihe","TP. Bến Tre (P. An Hội)","Cháo nóng với thịt vịt xé, ăn kèm gỏi vịt bắp chuối."),
- d("Ốc nướng muối ớt","man",80,["cay","nhom"],["haisan"],"c t k","vihe","Ven sông Bến Tre","Ốc nướng, ốc len xào dừa, ngồi ghế nhựa nhâm nhi buổi tối."),
- d("Gỏi cuốn tôm thịt","man",30,["rau","itdau"],["haisan","dauphong"],"tr c","vihe","TP. Bến Tre (khu chợ)","Cuốn tươi nhiều rau thơm, chấm tương đậu phộng."),
- d("Lẩu mắm","man",120,["nhom","rau"],["haisan"],"t","may","TP. Bến Tre (P. An Hội)","Nồi lẩu mắm sệt thơm, nhúng đủ loại rau đồng và cá."),
- d("Lẩu cua đồng rau muống","man",100,["nhom","rau"],["haisan"],"tr t","may","Mỏ Cày","Riêu cua béo ngọt, ăn với bún và rau muống non."),
- d("Lẩu cá kèo lá giang","man",160,["nhom","rau","cay"],["haisan"],"c t","song","Ven sông Bến Tre","Nước lẩu chua nhẹ lá giang, cá kèo ngọt thịt, hợp ngồi cả nhóm bên sông."),
- d("Bánh canh cua","man",55,["hanh"],["haisan"],"s tr","vihe","Bình Đại","Sợi bánh canh dai, nước sánh cua, thêm chả cua."),
- d("Cơm tấm sườn bì chả","man",40,["hanh"],["trung"],"s tr t","may","TP. Bến Tre (khu chợ)","Sườn nướng thơm, bì, chả trứng, mỡ hành và nước mắm chua ngọt."),
- d("Bánh mì ốp la","man",20,[],["trung"],"s","vihe","TP. Bến Tre (khu chợ)","Bữa sáng nhanh: ổ bánh mì nóng giòn, trứng ốp la, chả và đồ chua."),
- d("Bún thịt nướng","man",40,["rau","itdau"],["dauphong"],"s tr c","vihe","TP. Bến Tre (P. An Hội)","Thịt nướng than, bún tươi, rau sống, đậu phộng rắc trên."),
- d("Phá lấu bánh mì","man",35,["hanh"],["noitang"],"t k","vihe","TP. Bến Tre (khu chợ)","Lòng heo hầm nước dừa thơm ngũ vị, chấm mắm me."),
- d("Cháo lòng","man",30,["hanh"],["noitang"],"s k","vihe","Giồng Trôm","Cháo nóng với lòng, huyết, gan, rắc hành ngò."),
- d("Bò nướng lá lốt","man",70,["cay","nhom"],["bo"],"c t","vihe","Châu Thành","Bò cuốn lá lốt nướng thơm, cuốn bánh tráng rau sống."),
- d("Cá lóc nướng trui","man",130,["nhom","rau"],[],"tr t","song","Ba Tri","Cá lóc nướng rơm, cuốn bánh tráng với rau và chuối chát."),
- d("Nghêu hấp sả","man",90,["cay","nhom"],["haisan"],"c t","vihe","Bình Đại","Nghêu hấp sả ớt, chấm muối tiêu chanh."),
- d("Nướng ngói bên sông","man",180,["nhom"],["bo","haisan"],"t","song","Ven sông Bến Tre","Thịt, hải sản nướng trên ngói, ngồi gió sông mát."),
- d("Bánh tằm bì","man",25,["rau","itdau"],[],"s c","vihe","Châu Thành","Sợi bánh tằm dẻo, bì, nước cốt dừa béo và rau thơm."),
- d("Cơm chay rau củ","chay",25,["rau","itdau"],[],"tr","vihe","TP. Bến Tre (khu chợ)","Cơm phần chay với đậu hũ, rau luộc, canh nấm."),
- d("Bún riêu chay","chay",30,["rau","itdau"],[],"s tr","may","TP. Bến Tre (P. An Hội)","Nước dùng cà chua đậu hũ chiên, nấm, rau sống."),
- d("Gỏi cuốn chay","chay",25,["rau","itdau"],["dauphong"],"tr c","vihe","TP. Bến Tre (khu chợ)","Cuốn rau củ, đậu hũ, chấm tương đậu phộng."),
- d("Lẩu nấm chay","chay",110,["nhom","rau","itdau"],[],"t","may","TP. Bến Tre (P. An Hội)","Nồi lẩu nấm thanh nhẹ, nhúng rau và đậu hũ."),
- d("Chè bưởi nước cốt dừa","chay",20,[],[],"c t","vihe","TP. Bến Tre (khu chợ)","Chè ngọt mát tráng miệng, dừa Bến Tre béo thơm."),
- d("Trái cây tô Chợ Lách","chay",35,["rau","itdau"],[],"c","song","Chợ Lách","Tô trái cây vườn theo mùa: chôm chôm, sầu riêng, bưởi, ăn bên mé vườn."),
- d("Bánh phồng Sơn Đốc","chay",25,["itdau"],[],"s c","vihe","Giồng Trôm","Bánh nếp nướng than, ăn vặt kèm trà."),
+ d("Bún mắm","Bún mắm Cô Thắm","593B Nguyễn Thị Định, Phú Khương, Bến Tre","Phú Khương","man",45,["rau"],["haisan"],"s tr","vihe","Nước lèo đậm vị mắm cá linh, ăn kèm bún tươi và rau sống.",
+   "https://cdn.tgdd.vn/2020/06/CookProduct/Untitled-9-1200x676-2.jpg",""),
+ d("Bún mắm chả cá","Bún Mắm Út Nghi","248D1 Hùng Vương (cầu Kiến Vàng), Bến Tre","Hùng Vương","man",40,["rau"],["haisan"],"s tr c","vihe","Nước dùng ngọt thanh, có chả cá thát lát, tôm và thịt ba chỉ.",
+   "https://cdn.tgdd.vn/2020/06/CookProduct/Untitled-9-1200x676-2.jpg",""),
+ d("Lẩu mắm miền Tây","Lẩu mắm 130","22A1 Tổ 1 Trương Định, Phường 6, Bến Tre","Phường 6","man",120,["nhom","rau"],["haisan"],"c t","may","Nồi lẩu mắm sánh thơm, hợp nhóm từ 3 người trở lên.",
+   "https://monngonmoingay.com/wp-content/uploads/2015/08/3.laucakeolagiang_IMG_9999_4.png",""),
+ d("Lẩu mắm Trúc Giang","Lẩu mắm Trúc Giang","293D Nguyễn Thị Định, Phú Hưng, Bến Tre","Phú Hưng","man",130,["nhom","rau"],["haisan"],"c t","may","Lẩu mắm đầy ắp topping ăn kèm rau đồng.",
+   "https://monngonmoingay.com/wp-content/uploads/2015/08/3.laucakeolagiang_IMG_9999_4.png",""),
+ d("Bánh xèo Bến Tre","Bánh xèo 93","443 Nguyễn Huệ, Phú Khương, Bến Tre","Phú Khương","man",55,["rau"],["haisan"],"tr c t","vihe","Vỏ bánh vàng giòn, nhân đầy đặn, chấm nước mắm chua ngọt.",
+   "https://i-giadinh.vnecdn.net/2023/09/19/Buoc-10-Thanh-pham-1-1-5225-1695107554.jpg",""),
+ d("Bánh xèo xứ Dừa","Bánh xèo Nguyễn Huệ","266B Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",55,["rau"],["haisan"],"tr c t","vihe","Bánh xèo nóng hổi ăn kèm rau sống đặc trưng miền Tây.",
+   "https://i-giadinh.vnecdn.net/2023/09/19/Buoc-10-Thanh-pham-1-1-5225-1695107554.jpg",""),
+ d("Bánh xèo lâu đời","Quán Hòa","6C Nguyễn Đình Chiểu, Phường 8, Bến Tre","Phường 8","man",50,["rau"],["haisan"],"tr c t","vihe","Quán bánh xèo lâu năm tại khu vực nội ô Bến Tre.",
+   "https://i-giadinh.vnecdn.net/2023/09/19/Buoc-10-Thanh-pham-1-1-5225-1695107554.jpg",""),
+ d("Bún riêu","Bún riêu Tú Điền","10F Nguyễn Huệ, Phú Khương, Bến Tre","Phú Khương","man",35,["rau","hanh"],["trung"],"c t","vihe","Tô bún riêu đầy đủ riêu, thịt, giò; thường đông khách chiều tối.",
+   "https://cdn.tgdd.vn/2020/06/CookProduct/Untitled-9-1200x676-2.jpg",""),
+ d("Cơm dừa tép rang & đặc sản","Nhà hàng Nổi TTC","66D1 Hùng Vương, Phường 5, Bến Tre","Phường 5","man",150,["nhom","rau"],["haisan"],"tr t","song","Đặc sản miền Tây trên mặt sông, phù hợp gia đình và khách du lịch.",
+   "https://www.huongnghiepaau.com/wp-content/uploads/2017/08/com-tam-suon-bi-cha-chay.jpg",""),
+ d("Cá lóc nướng trui & món vườn","Vườn ẩm thực Mai An Tiêm","108E Thuận An B, Mỹ Thạnh An, Bến Tre","Mỹ Thạnh An","man",140,["nhom","rau"],[],"tr t","song","Không gian sân vườn thoáng mát, phục vụ món đồng quê và tiệc nhóm.",
+   "https://monngonmoingay.com/wp-content/uploads/2015/08/3.laucakeolagiang_IMG_9999_4.png",""),
+ d("Hải sản & lẩu nướng nhóm","Nhà hàng Làng Chài","17A10 Đồng Văn Cống, Bình Khởi, Phường 6, Bến Tre","Phường 6","man",170,["nhom","cay"],["haisan"],"c t","may","Hải sản tươi sống, combo lẩu nướng cho nhóm bạn hoặc gia đình.",
+   "https://www.huongnghiepaau.com/wp-content/uploads/2017/08/com-tam-suon-bi-cha-chay.jpg",""),
+ d("Lẩu ếch","Lẩu ếch Cù Lao","206 Hùng Vương, Phường 3, Bến Tre","Hùng Vương","man",130,["nhom","cay"],[],"c t","vihe","Quán lẩu quen thuộc cho nhóm bạn buổi tối.",
+   "https://monngonmoingay.com/wp-content/uploads/2015/08/3.laucakeolagiang_IMG_9999_4.png",""),
+ d("Cháo lòng đêm/sáng","Cháo lòng Phú Hưng","Nguyễn Thị Định, Phú Hưng, Bến Tre","Phú Hưng","man",35,["hanh"],["noitang"],"s k","vihe","Cháo lòng nóng hổi phục vụ từ tối khuya đến sáng sớm.",
+   "https://cdn.tgdd.vn/2020/06/CookProduct/Untitled-9-1200x676-2.jpg",""),
+ d("Chè dừa tráng miệng","Chè Dừa Ngọt","16 Đường Trường Chinh, Phường 4, Bến Tre","Phường 1","chay",25,["itdau"],[],"tr c t","vihe","Món tráng miệng ngọt mát vị dừa sau bữa chính.",
+   "https://www.huongnghiepaau.com/wp-content/uploads/2017/08/com-tam-suon-bi-cha-chay.jpg","")
 ];
 
 const OPT={
@@ -327,7 +282,6 @@ const $=s=>document.querySelector(s);
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
 const q=s=>encodeURIComponent(s);
 
-// Favorites
 let favIds=[];
 try{favIds=JSON.parse(localStorage.getItem("bt_favs")||"[]");}catch(e){favIds=[];}
 function saveFavs(){
@@ -344,7 +298,6 @@ function toggleFav(id){
 }
 $("#statTotal").textContent=DATA.length;$("#statArea").textContent=Object.keys(AREA).length;saveFavs();
 
-// Custom video review links saved per dish (optional)
 let customYt={};
 try{customYt=JSON.parse(localStorage.getItem("bt_yt")||"{}");}catch(e){customYt={};}
 function extractYtId(url){
@@ -352,7 +305,7 @@ function extractYtId(url){
  return m?m[1]:"";
 }
 function setDishVideo(id){
- const raw=prompt("Dán link YouTube review món này (để trống để xoá):",customYt[id]||"");
+ const raw=prompt("Dán link YouTube review quán này (để trống để xoá):",customYt[id]||"");
  if(raw===null)return;
  const vid=extractYtId(raw.trim());
  if(raw.trim()&&!vid){alert("Link YouTube chưa hợp lệ.");return;}
@@ -361,7 +314,6 @@ function setDishVideo(id){
  $("#list").innerHTML=shown.map(card).join("");
 }
 
-// Form chips
 document.querySelectorAll(".chips").forEach(box=>{
  const {name,type}=box.dataset;
  box.innerHTML=OPT[name].map(([v,l],i)=>`<label class="chip"><input type="${type}" name="${name}" value="${v}" ${type==="radio"&&i===0&&name!=="group"?"checked":""}><span>${l}</span></label>`).join("");
@@ -381,7 +333,7 @@ function match(f){
   if(f.flags.includes("nohanh")&&it.tags.includes("hanh"))continue;
   if(it.tags.includes("cay")&&!f.flags.includes("cay"))continue;
   if(f.hate.some(h=>it.hateIngredients.includes(h)))continue;
-  const hay=norm(it.name+" "+it.description);
+  const hay=norm(it.name+" "+it.shop+" "+it.description);
   if(f.text.some(t=>hay.includes(t)))continue;
   const miss=[];
   if(f.budget!=="any"){const [a,b]=f.budget.split("-").map(Number);if(it.priceRange<a||it.priceRange>=b)miss.push("ngân sách");}
@@ -397,19 +349,19 @@ function match(f){
  return out.sort((a,b)=>a.miss.length-b.miss.length);
 }
 
-const EMO=[["phá lấu","🍲"],["lẩu","🍲"],["bún","🍜"],["hủ tiếu","🍜"],["bánh canh","🍜"],["cháo","🥣"],["ốc","🐚"],["nghêu","🐚"],["gỏi cuốn","🌯"],["xèo","🥞"],["cơm","🍚"],["bánh mì","🥖"],["chè","🍧"],["trái cây","🍉"],["bò","🥩"],["cá","🐟"],["nướng","🍖"],["bánh","🥮"]];
+const EMO=[["lẩu","🍲"],["bún","🍜"],["xèo","🥞"],["cơm","🍚"],["chè","🍧"],["hải sản","🦐"],["cháo","🥣"]];
 const emo=n=>(EMO.find(([k])=>n.toLowerCase().includes(k))||[0,"🍽️"])[1];
 
 function card({it,miss}){
- const k=`${it.name} ${it.address}`,isFav=favIds.includes(it.id),vid=customYt[it.id]||it.yt;
+ const k=`${it.shop} ${it.address}`,isFav=favIds.includes(it.id),vid=customYt[it.id]||it.yt;
  const picHtml=it.img
-  ? `<img src="${it.img}" alt="${it.name}" loading="lazy" onerror="this.remove()">`
+  ? `<img src="${it.img}" alt="${it.name} tại ${it.shop}" loading="lazy" onerror="this.remove()">`
   : `<span class="pic-emoji" role="img" aria-label="${it.name}">${emo(it.name)}</span>`;
  const videoHtml=vid
-  ? `<iframe src="https://www.youtube-nocookie.com/embed/${vid}" title="Video review ${it.name}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+  ? `<iframe src="https://www.youtube-nocookie.com/embed/${vid}" title="Video review ${it.shop}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
   : `<div class="video-ph">
-       <strong>🎬 Video review cộng đồng</strong>
-       <small>Xem người khác ăn &amp; đánh giá ${it.name} tại Bến Tre.</small>
+       <strong>🎬 Review ${it.shop}</strong>
+       <small>Mở video thực tế từ cộng đồng hoặc dán link YouTube riêng cho quán này.</small>
        <div class="row" style="margin-top:4px">
          <a class="btn alt" target="_blank" rel="noopener" href="https://www.tiktok.com/search?q=${q(k)}">TikTok</a>
          <a class="btn alt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q(k+" review")}">YouTube</a>
@@ -421,7 +373,10 @@ function card({it,miss}){
     <div class="video-box">${videoHtml}</div>
   </div>
   <div class="card-head">
-    <h3>${it.name}</h3>
+    <div>
+      <p class="place">🏪 ${it.shop}</p>
+      <h3>${it.name}</h3>
+    </div>
     <button type="button" class="fav-btn" data-id="${it.id}" aria-pressed="${isFav}" aria-label="Lưu món yêu thích" onclick="toggleFav(${it.id})">${isFav?"❤️":"🤍"}</button>
   </div>
   <p class="meta">~${it.priceRange}.000đ/người · ${it.type==="chay"?"Chay":"Mặn"} · ${VIBE[it.vibe]} · ${it.mealTime.map(m=>MEAL[m]).join(", ")}</p>
@@ -430,10 +385,10 @@ function card({it,miss}){
   ${miss.length?`<p class="miss">Chưa khớp: ${miss.join(", ")}</p>`:""}
   <div class="row">
     <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q(it.mapQuery)}">Google Maps</a>
-    <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${q(it.name+" Bến Tre")}">Ảnh thực tế</a>
+    <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${q(k)}">Ảnh thực tế</a>
     <button type="button" class="btn alt" onclick="setDishVideo(${it.id})">${vid?"✏️ Đổi video":"➕ Gắn video"}</button>
   </div>
-  <p class="lbl">Xem thêm trên mạng xã hội</p>
+  <p class="lbl">Xem đánh giá &amp; video thực tế</p>
   <div class="row">
     <a class="btn alt" target="_blank" rel="noopener" href="https://www.tiktok.com/search?q=${q(k)}">TikTok</a>
     <a class="btn alt" target="_blank" rel="noopener" href="https://www.facebook.com/search/top?q=${q(k)}">Facebook</a>
@@ -452,11 +407,11 @@ $("#f").addEventListener("submit",e=>{
   $("#list").innerHTML="";$("#t2").disabled=true;$("#res").scrollIntoView({behavior:"smooth"});return;
  }
  $("#t2").disabled=false;
- if(exact.length){shown=exact;$("#note").innerHTML=`<div class="note">Có <b>${exact.length}</b> món khớp hoàn toàn.</div>`;}
+ if(exact.length){shown=exact;$("#note").innerHTML=`<div class="note">Có <b>${exact.length}</b> món &amp; quán khớp hoàn toàn.</div>`;}
  else{
   shown=all.slice(0,8);
   const relaxed=[...new Set(shown.flatMap(r=>r.miss))];
-  $("#note").innerHTML=`<div class="note"><b>Chưa có món nào khớp hoàn toàn.</b> Đã nới: ${relaxed.join(", ")}.</div>`;
+  $("#note").innerHTML=`<div class="note"><b>Chưa có món khớp hoàn toàn.</b> Đã nới: ${relaxed.join(", ")}.</div>`;
  }
  $("#list").innerHTML=shown.map(card).join("");
  drawWheel();tab(1);$("#res").scrollIntoView({behavior:"smooth"});
@@ -465,7 +420,7 @@ $("#f").addEventListener("submit",e=>{
 $("#randBtn").onclick=()=>{
  const it=DATA[Math.floor(Math.random()*DATA.length)];
  shown=[{it,miss:[]}];$("#res").hidden=false;$("#t2").disabled=false;
- $("#note").innerHTML=`<div class="note">🎲 <b>Chọn đại cho nhanh:</b> triển ngay món này nhé!</div>`;
+ $("#note").innerHTML=`<div class="note">🎲 <b>Chọn đại cho bạn:</b> ${it.shop} — ${it.address}.</div>`;
  $("#list").innerHTML=card({it,miss:[]});drawWheel();tab(1);$("#res").scrollIntoView({behavior:"smooth"});
 };
 
@@ -473,7 +428,7 @@ $("#showFav").onclick=()=>{
  const saved=DATA.filter(it=>favIds.includes(it.id)).map(it=>({it,miss:[]}));
  $("#res").hidden=false;
  if(!saved.length){
-  shown=[];$("#note").innerHTML=`<div class="note"><b>Chưa có món nào được lưu.</b> Bấm 🤍 trên thẻ món ăn để lưu.</div>`;
+  shown=[];$("#note").innerHTML=`<div class="note"><b>Chưa có món nào được lưu.</b></div>`;
   $("#list").innerHTML="";$("#t2").disabled=true;
  }else{
   shown=saved;$("#t2").disabled=false;
@@ -526,8 +481,9 @@ function drawWheel(){
   x.beginPath();x.moveTo(R,R);x.arc(R,R,R-4,a,a+seg);x.closePath();
   x.fillStyle=COL[i%COL.length];x.fill();x.strokeStyle="#fff";x.lineWidth=3;x.stroke();
   x.save();x.translate(R,R);x.rotate(a+seg/2);x.textAlign="right";x.fillStyle=(i%COL.length===1||i%COL.length===5||i%COL.length===9)?"#10302a":"#fff";
-  x.font="600 30px 'Be Vietnam Pro',system-ui,sans-serif";
-  x.fillText(it.name.length>16?it.name.slice(0,15)+"…":it.name,R-24,10);x.restore();
+  x.font="600 28px 'Be Vietnam Pro',system-ui,sans-serif";
+  const lbl=it.shop.length>16?it.shop.slice(0,15)+"…":it.shop;
+  x.fillText(lbl,R-24,10);x.restore();
  });
  $("#pick").innerHTML="";
 }
@@ -541,34 +497,26 @@ $("#spin").onclick=()=>{
  w.addEventListener("transitionend",()=>{
   spinning=false;fireConfetti();
   const r=shown.find(r=>r.it===wheelItems[i]);
-  $("#pick").innerHTML=`<div class="note">🎉 Hôm nay ăn <b>${r.it.name}</b> nhé!</div>`+card(r);
+  $("#pick").innerHTML=`<div class="note">🎉 Ghé <b>${r.it.shop}</b> ăn <b>${r.it.name}</b> nhé!</div>`+card(r);
  },{once:true});
 };
 
-// Theme switcher (light / auto / dark)
 const root=document.documentElement;
 function applyTheme(mode){
  try{localStorage.setItem("th_mode",mode);}catch(e){}
  if(mode==="auto"){delete root.dataset.theme;}else{root.dataset.theme=mode;}
  const isDark=mode==="dark"||(mode==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches);
  document.querySelector('meta[name=theme-color]').content=isDark?"#071124":"#14284b";
- document.querySelectorAll("[data-theme-mode]").forEach(btn=>{
-  btn.setAttribute("aria-pressed",btn.dataset.themeMode===mode);
- });
+ document.querySelectorAll("[data-theme-mode]").forEach(btn=>btn.setAttribute("aria-pressed",btn.dataset.themeMode===mode));
 }
 let savedMode="auto";
 try{savedMode=localStorage.getItem("th_mode")||"auto";}catch(e){}
 applyTheme(savedMode);
-document.querySelectorAll("[data-theme-mode]").forEach(btn=>{
- btn.onclick=()=>applyTheme(btn.dataset.themeMode);
-});
+document.querySelectorAll("[data-theme-mode]").forEach(btn=>btn.onclick=()=>applyTheme(btn.dataset.themeMode));
 
-// Install dialog + PWA prompt
 const dlg=$("#installDialog");
 let deferredPrompt=null;
-window.addEventListener("beforeinstallprompt",e=>{
- e.preventDefault();deferredPrompt=e;$("#pwaPromptWrap").hidden=false;
-});
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("#pwaPromptWrap").hidden=false;});
 $("#openInstall").onclick=()=>dlg.showModal();
 $("#closeInstall").onclick=()=>dlg.close();
 $("#pwaInstallBtn").onclick=async()=>{
