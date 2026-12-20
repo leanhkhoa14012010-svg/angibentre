@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ăn gì Bến Tre?</title>
+<meta name="description" content="Gợi ý quán ăn, đặc sản và món ăn vặt tại Bến Tre với bộ lọc thông minh, tìm theo giờ, sắp xếp gần bạn và vòng quay chọn món.">
 <meta name="theme-color" content="#14284b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,150 +12,230 @@
 <link rel="icon" type="image/png" href="images/avatar.png">
 <link rel="apple-touch-icon" href="images/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#e9effa;--bg2:#dce6f8;--sf:rgba(255,255,255,.84);--sf-solid:#fff;
-  --ink:#0f1f3d;--mute:#4d5f82;--pri:#14284b;--pri2:#2753a6;--onpri:#fff;
-  --sun:#f4b63f;--line:rgba(20,40,75,.14);--bad:#a33a1d;--love:#e11d48;
-  --shadow:0 14px 36px rgba(15,31,61,.1);
+  --bg:#e9effa;--bg2:#d9e5f8;--sf:rgba(255,255,255,.86);--sf-solid:#fff;
+  --ink:#0f1f3d;--mute:#4b5e82;--pri:#14284b;--pri2:#2753a6;--onpri:#fff;
+  --sun:#f4b63f;--line:rgba(20,40,75,.14);--bad:#a33a1d;--love:#e11d48;--snack:#0f766e;--ok:#15803d;
+  --shadow:0 16px 40px rgba(15,31,61,.11);--dur:4.4s;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#071124;--bg2:#0e2042;--sf:rgba(18,33,63,.8);--sf-solid:#12213f;
-    --ink:#eaf0ff;--mute:#9eb0d6;--pri:#7aa2ff;--pri2:#4e7ef5;--onpri:#071330;
-    --sun:#f4b63f;--line:rgba(158,176,214,.18);--bad:#ff9a7a;--love:#fb7185;
-    --shadow:0 18px 44px rgba(0,0,0,.38);color-scheme:dark
+    --bg:#061022;--bg2:#0d2042;--sf:rgba(16,31,60,.84);--sf-solid:#11203d;
+    --ink:#edf2ff;--mute:#9fb2d9;--pri:#7aa2ff;--pri2:#4e7ef5;--onpri:#071330;
+    --sun:#f4b63f;--line:rgba(158,176,214,.18);--bad:#ff9a7a;--love:#fb7185;--snack:#2dd4bf;--ok:#4ade80;
+    --shadow:0 20px 48px rgba(0,0,0,.42);color-scheme:dark
   }
 }
 :root[data-theme="dark"]{
-  --bg:#071124;--bg2:#0e2042;--sf:rgba(18,33,63,.8);--sf-solid:#12213f;
-  --ink:#eaf0ff;--mute:#9eb0d6;--pri:#7aa2ff;--pri2:#4e7ef5;--onpri:#071330;
-  --sun:#f4b63f;--line:rgba(158,176,214,.18);--bad:#ff9a7a;--love:#fb7185;
-  --shadow:0 18px 44px rgba(0,0,0,.38);color-scheme:dark
+  --bg:#061022;--bg2:#0d2042;--sf:rgba(16,31,60,.84);--sf-solid:#11203d;
+  --ink:#edf2ff;--mute:#9fb2d9;--pri:#7aa2ff;--pri2:#4e7ef5;--onpri:#071330;
+  --sun:#f4b63f;--line:rgba(158,176,214,.18);--bad:#ff9a7a;--love:#fb7185;--snack:#2dd4bf;--ok:#4ade80;
+  --shadow:0 20px 48px rgba(0,0,0,.42);color-scheme:dark
 }
 *{box-sizing:border-box}
-html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+html{height:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 74px);scroll-behavior:smooth}
 body{
   margin:0;min-height:100%;color:var(--ink);
   font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   background:
-    radial-gradient(900px 460px at 10% -5%, color-mix(in srgb,var(--pri2) 22%,transparent), transparent 65%),
-    radial-gradient(760px 420px at 95% 0%, color-mix(in srgb,var(--sun) 18%,transparent), transparent 60%),
+    radial-gradient(960px 480px at 8% -6%, color-mix(in srgb,var(--pri2) 24%,transparent), transparent 65%),
+    radial-gradient(820px 440px at 96% 2%, color-mix(in srgb,var(--sun) 20%,transparent), transparent 60%),
     linear-gradient(180deg,var(--bg),var(--bg2));
   background-attachment:fixed
 }
-main{max-width:760px;margin:0 auto;padding:18px 16px 64px}
+:focus-visible{outline:2.5px solid var(--pri2);outline-offset:2px}
+main{max-width:820px;margin:0 auto;padding:14px 14px 88px}
 .topbar{
   position:sticky;top:10px;z-index:20;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:8px 10px;border-radius:999px;
-  background:var(--sf);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:18px
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 10px;border-radius:20px;
+  background:var(--sf);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:16px
 }
-.topbar-left,.topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.topbar-left{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.topbar-left::-webkit-scrollbar{display:none}
+.topbar-left .btn{white-space:nowrap;min-height:38px;padding:0 11px;font-size:.86rem;border-radius:12px}
+.topbar-right{display:flex;align-items:center;flex-shrink:0}
 .theme-switch{
   display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;
   background:color-mix(in srgb,var(--ink) 7%,transparent);border:1px solid var(--line)
 }
 .theme-switch button{
   border:0;background:transparent;color:var(--mute);cursor:pointer;
-  padding:6px 11px;border-radius:999px;font:600 .84rem/1 inherit;transition:.15s ease
+  padding:6px 9px;border-radius:999px;font:600 .8rem/1 inherit;transition:.15s ease;white-space:nowrap
 }
 .theme-switch button[aria-pressed="true"]{background:var(--pri);color:var(--onpri)}
-.hero,.glass-form,.card{
-  background:var(--sf);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+.hero,.glass-form,.card,.toolbar-res,.empty-box{
+  background:var(--sf);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   border:1px solid var(--line);box-shadow:var(--shadow)
 }
-.hero{border-radius:24px;padding:20px;margin-bottom:18px}
-.brand{display:flex;align-items:center;gap:16px}
+.hero{border-radius:26px;padding:20px;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:14px}
 .app-avatar{
-  width:72px;height:72px;border-radius:22px;flex-shrink:0;
+  width:68px;height:68px;border-radius:22px;flex-shrink:0;
   background:linear-gradient(135deg,#14284b,#2f5bb7);border:2px solid var(--sun);
-  display:grid;place-items:center;font-size:2.2rem;overflow:hidden;
-  box-shadow:0 0 0 5px color-mix(in srgb,var(--sun) 18%,transparent)
+  display:grid;place-items:center;font-size:2.1rem;overflow:hidden;
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--sun) 20%,transparent)
 }
 .app-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;
-  padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--sun) 20%,transparent);margin-bottom:6px}
-h1{font-size:clamp(1.5rem,4vw,2.05rem);line-height:1.15;margin:0;font-weight:800}
-.lead{color:var(--mute);margin:10px 0 14px}
-.stats{display:flex;flex-wrap:wrap;gap:8px}
-.stat{background:var(--sf-solid);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.86rem;color:var(--mute)}
-.stat b{color:var(--ink)}
-.quick-bar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  min-height:44px;padding:0 16px;border-radius:14px;border:0;
-  font:600 .95rem/1.2 inherit;cursor:pointer;text-decoration:none;
-  background:var(--pri);color:var(--onpri);transition:transform .14s ease
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;
+  padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--sun) 22%,transparent);margin-bottom:5px}
+h1{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.15;margin:0;font-weight:800;letter-spacing:-.02em}
+.lead{color:var(--mute);margin:10px 0 14px;font-size:.95rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:8px}
+.stat{background:var(--sf-solid);border:1px solid var(--line);border-radius:14px;padding:8px 11px;font-size:.83rem;color:var(--mute)}
+.stat b{color:var(--ink);font-size:1rem}
+.quick-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.preset-bar{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+.preset-btn{
+  border:1px solid var(--line);background:var(--sf-solid);color:var(--ink);
+  border-radius:999px;padding:7px 13px;font:600 .85rem/1.2 inherit;cursor:pointer;transition:.15s ease
 }
-.btn:hover{transform:translateY(-1px)}
+.preset-btn:hover{border-color:var(--pri2);transform:translateY(-1px)}
+.preset-btn[aria-pressed="true"]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:0 14px;border-radius:14px;border:0;
+  font:600 .92rem/1.2 inherit;cursor:pointer;text-decoration:none;
+  background:var(--pri);color:var(--onpri);transition:transform .14s ease,box-shadow .14s ease
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(20,40,75,.16)}
 .btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
 .btn.alt{background:var(--sf-solid);color:var(--ink);border:1px solid var(--line)}
-.btn.big{width:100%;min-height:54px;font-size:1.06rem;background:var(--sun);color:#10302a}
-.glass-form{border-radius:24px;padding:20px}
-fieldset{border:0;padding:0;margin:0 0 18px}
-legend{font-weight:700;margin-bottom:8px;padding:0;font-size:.98rem}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+.btn.alt[aria-pressed="true"]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.btn.big{width:100%;min-height:54px;font-size:1.05rem;background:linear-gradient(135deg,var(--sun),#ffd166);color:#10302a;font-weight:700}
+.glass-form{border-radius:26px;padding:20px}
+.search-row{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-bottom:16px}
+@media (max-width:600px){.search-row{grid-template-columns:1fr}}
+label.field-lbl{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px}
+input[type=text],input[type=search],input[type=number],select,textarea{
+  width:100%;padding:10px 13px;min-height:44px;
+  border:1px solid var(--line);border-radius:14px;background:var(--sf-solid);color:var(--ink);font:inherit
+}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend{font-weight:700;margin-bottom:7px;padding:0;font-size:.94rem}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{position:relative}
 .chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.chip span{display:block;padding:9px 14px;min-height:42px;border:1px solid var(--line);border-radius:999px;background:var(--sf-solid)}
+.chip span{display:inline-flex;align-items:center;padding:8px 13px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--sf-solid);font-size:.91rem;transition:.14s ease}
+.chip input:focus-visible+span{outline:2.5px solid var(--pri2);outline-offset:2px}
 .chip input:checked+span{background:var(--pri);color:var(--onpri);border-color:var(--pri);font-weight:600}
-input[type=text]{width:100%;margin-top:10px;padding:12px 14px;min-height:44px;border:1px solid var(--line);border-radius:14px;background:var(--sf-solid);color:var(--ink);font:inherit}
-#res{margin-top:26px}
+details.adv-filters{
+  margin:4px 0 16px;padding:12px 14px;border-radius:18px;
+  border:1px solid var(--line);background:color-mix(in srgb,var(--sf-solid) 65%,transparent)
+}
+details.adv-filters>summary{
+  cursor:pointer;font-weight:700;font-size:.95rem;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;user-select:none
+}
+details.adv-filters>summary::-webkit-details-marker{display:none}
+details.adv-filters>summary::after{content:"▾";font-size:1rem;color:var(--mute);transition:transform .2s ease}
+details.adv-filters[open]>summary::after{transform:rotate(180deg)}
+details.adv-filters[open]>summary{margin-bottom:14px}
+.filter-badge{
+  display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;
+  background:var(--pri);color:var(--onpri);font-size:.76rem;font-weight:700;margin-left:6px
+}
+#res{margin-top:24px}
+.toolbar-res{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:16px;margin:10px 0}
+.toolbar-res select{width:auto;min-height:38px;padding:6px 11px;border-radius:10px;font-size:.88rem}
 .tabs{display:flex;gap:8px;margin:12px 0}
-.tab{flex:1;min-height:46px;border:1px solid var(--line);background:var(--sf-solid);color:var(--ink);border-radius:14px;font:700 .98rem/1.2 inherit;cursor:pointer}
+.tab{flex:1;min-height:46px;border:1px solid var(--line);background:var(--sf-solid);color:var(--ink);border-radius:14px;font:700 .96rem/1.2 inherit;cursor:pointer;transition:.14s ease}
 .tab[aria-selected="true"]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
-.note{padding:12px 16px;border-left:5px solid var(--sun);background:var(--sf-solid);border-radius:12px;margin:12px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.card{border-radius:22px;padding:16px;margin:14px 0}
+.note{padding:12px 15px;border-left:5px solid var(--sun);background:var(--sf-solid);border-radius:12px;margin:12px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.94rem}
+.empty-box{border-radius:22px;padding:26px 20px;text-align:center;margin:14px 0}
+.empty-box .emoji{font-size:2.4rem;margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;padding:10px 16px;border-radius:999px;background:var(--pri);color:var(--onpri);font-weight:600;font-size:.88rem;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.card{border-radius:24px;padding:16px;margin:14px 0;transition:transform .16s ease}
+.card:hover{transform:translateY(-2px)}
 .media-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;margin-bottom:14px}
 @media (max-width:600px){.media-grid{grid-template-columns:1fr}}
-.pic{position:relative;min-height:190px;border-radius:16px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#14284b,#2f5bb7);border:1px solid var(--line)}
-.pic img{width:100%;height:190px;object-fit:cover;display:block}
-.pic-emoji{font-size:3.2rem}
-.pic-tag{position:absolute;left:10px;bottom:10px;padding:4px 9px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(10,20,40,.75);color:#fff}
-.video-box{position:relative;min-height:190px;border-radius:16px;overflow:hidden;background:#091326;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
-.video-box iframe{width:100%;height:100%;min-height:190px;border:0;display:block}
+.pic{position:relative;min-height:186px;border-radius:18px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#14284b,#2f5bb7);border:1px solid var(--line)}
+.pic img{width:100%;height:186px;object-fit:cover;display:block}
+.pic-emoji{font-size:3.4rem;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+.pic-tag{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:700;background:rgba(10,20,40,.78);color:#fff}
+.pic-dist{position:absolute;right:10px;top:10px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:700;background:rgba(15,118,110,.92);color:#fff}
+.video-box{position:relative;min-height:186px;border-radius:18px;overflow:hidden;background:#091326;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
+.video-box iframe{width:100%;height:100%;min-height:186px;border:0;display:block}
 .video-ph{padding:14px;color:#eaf0ff;display:flex;flex-direction:column;justify-content:center;gap:8px;height:100%;background:radial-gradient(circle at 80% 20%,rgba(244,182,63,.22),transparent 55%),linear-gradient(145deg,#102344,#081224)}
 .video-ph small{color:#b6c6e8;font-size:.82rem}
 .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.card h3{margin:0 0 4px;font-size:1.18rem}
-.place{margin:0 0 6px;font-weight:700;color:var(--pri)}
+.card h3{margin:0 0 6px;font-size:1.18rem}
+.place{margin:0 0 4px;font-weight:700;color:var(--pri);font-size:.94rem}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.pill{font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--sf-solid)}
+.pill.snack{color:var(--snack);border-color:color-mix(in srgb,var(--snack) 45%,transparent)}
+.pill.price{color:var(--pri2)}
+.pill.dist{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.pill.custom{color:var(--sun);border-color:color-mix(in srgb,var(--sun) 50%,transparent)}
 .fav-btn{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--sf-solid);color:var(--ink);cursor:pointer;font-size:1.1rem;flex-shrink:0}
 .fav-btn[aria-pressed="true"]{border-color:var(--love);color:var(--love)}
-.meta{color:var(--mute);font-size:.9rem;margin:0 0 8px}
-.miss{color:var(--bad);font-size:.9rem;margin:6px 0}
+.meta{color:var(--mute);font-size:.89rem;margin:0 0 8px}
+.miss{color:var(--bad);font-size:.88rem;margin:7px 0 0}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.row .btn{min-height:42px;font-size:.9rem;flex:1 1 auto}
-.lbl{font-size:.86rem;color:var(--mute);margin:14px 0 0}
-#wheelBox{position:relative;width:min(86vw,340px);margin:16px auto}
-#wheel{width:100%;height:auto;display:block;border-radius:50%;transition:transform var(--dur,4.5s) cubic-bezier(.12,.7,.1,1);box-shadow:var(--shadow)}
-#ptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border:12px solid transparent;border-top:26px solid var(--ink);border-bottom:0;z-index:2}
+.row .btn{min-height:41px;font-size:.88rem;flex:1 1 auto}
+.lbl{font-size:.83rem;color:var(--mute);margin:13px 0 0}
+.wheel-pool{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:8px 0 4px}
+.wheel-pool .btn{min-height:38px;font-size:.86rem;padding:0 12px}
+.wheel-meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+#wheelBox{position:relative;width:min(86vw,350px);margin:14px auto}
+#wheel{width:100%;height:auto;display:block;border-radius:50%;transition:transform var(--dur) cubic-bezier(.12,.7,.1,1);box-shadow:var(--shadow)}
+#ptr{position:absolute;left:50%;top:-7px;transform:translateX(-50%);transform-origin:50% 0;width:0;height:0;border:12px solid transparent;border-top:26px solid var(--ink);border-bottom:0;z-index:3;transition:transform .08s ease}
+#ptr.kick{transform:translateX(-50%) rotate(-14deg)}
+#wheelHub{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+  width:68px;height:68px;border-radius:50%;border:3px solid #fff;cursor:pointer;
+  background:linear-gradient(135deg,var(--sun),#ffd166);color:#10302a;
+  font:800 .86rem/1 inherit;box-shadow:0 6px 20px rgba(0,0,0,.28);transition:transform .14s ease
+}
+#wheelHub:hover{transform:translate(-50%,-50%) scale(1.06)}
+#wheelHub:disabled{opacity:.7;cursor:not-allowed}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:99}
-dialog.install-modal{width:min(92vw,440px);border:1px solid var(--line);border-radius:22px;padding:20px;background:var(--sf-solid);color:var(--ink);box-shadow:var(--shadow)}
-dialog.install-modal::backdrop{background:rgba(4,10,24,.55);backdrop-filter:blur(6px)}
-.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+#toTop{
+  position:fixed;right:16px;bottom:20px;z-index:40;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:var(--sf-solid);color:var(--ink);
+  box-shadow:var(--shadow);cursor:pointer;font-size:1.15rem;display:grid;place-items:center
+}
+dialog.modal{width:min(93vw,480px);max-height:90vh;overflow-y:auto;border:1px solid var(--line);border-radius:22px;padding:20px;background:var(--sf-solid);color:var(--ink);box-shadow:var(--shadow)}
+dialog.modal::backdrop{background:rgba(4,10,24,.55);backdrop-filter:blur(6px)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .modal-head h2{margin:0;font-size:1.15rem}
-.icon-x{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:1rem}
+.icon-x{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:1rem;flex-shrink:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.form-grid{grid-template-columns:1fr}}
+.modal-field{margin-bottom:10px}
+.check-line{display:flex;align-items:center;gap:8px;font-size:.92rem;cursor:pointer;margin:6px 0}
+.check-line input{width:18px;height:18px;accent-color:var(--pri)}
+textarea.backup-ta{width:100%;min-height:130px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font:12.5px/1.45 ui-monospace,monospace}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){:root{--dur:.4s}.btn:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){:root{--dur:.4s}html{scroll-behavior:auto}.btn:hover,.card:hover,.preset-btn:hover{transform:none}}
 </style>
 </head>
 <body>
 <canvas id="confetti" hidden></canvas>
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+<button id="toTop" type="button" hidden aria-label="Lên đầu trang">↑</button>
+
 <main>
   <header class="topbar">
     <div class="topbar-left">
       <button id="showFav" class="btn alt" type="button">❤️ Đã lưu (<span id="favCount">0</span>)</button>
+      <button id="openAdd" class="btn alt" type="button">➕ Thêm quán</button>
+      <button id="openBackup" class="btn alt" type="button">💾 Sao lưu</button>
       <button id="openInstall" class="btn alt" type="button">📲 Cài app</button>
     </div>
     <div class="topbar-right">
       <div class="theme-switch" role="group" aria-label="Chế độ giao diện">
-        <button type="button" data-theme-mode="light" aria-pressed="false">☀️</button>
-        <button type="button" data-theme-mode="auto" aria-pressed="true">Tự động</button>
-        <button type="button" data-theme-mode="dark" aria-pressed="false">🌙</button>
+        <button type="button" data-theme-mode="light" aria-pressed="false" aria-label="Giao diện sáng">☀️</button>
+        <button type="button" data-theme-mode="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-mode="dark" aria-pressed="false" aria-label="Giao diện tối">🌙</button>
       </div>
     </div>
   </header>
@@ -169,47 +250,171 @@ dialog.install-modal::backdrop{background:rgba(4,10,24,.55);backdrop-filter:blur
         <h1>Hôm nay ăn gì ở Bến Tre?</h1>
       </div>
     </div>
-    <p class="lead">100 món &amp; quán tại Bến Tre kèm ảnh món, địa chỉ cụ thể và lối mở video review thực tế trên TikTok, Facebook, YouTube.</p>
+    <p class="lead">Gợi ý nhanh món &amp; quán tại Bến Tre theo giờ ăn, ngân sách, khoảng cách gần bạn, kèm tự thêm quán yêu thích và vòng quay chọn món.</p>
     <div class="stats">
       <div class="stat"><b id="statTotal">0</b> món &amp; quán</div>
+      <div class="stat"><b id="statSnack">0</b> món ăn vặt</div>
       <div class="stat"><b id="statArea">0</b> khu vực</div>
-      <div class="stat">Đã lưu: <b id="statFav">0</b> món</div>
+      <div class="stat">Video gắn tay: <b id="statYt">0</b></div>
+      <div class="stat">Đã lưu: <b id="statFav">0</b></div>
     </div>
   </section>
 
   <div class="quick-bar">
-    <button id="randBtn" class="btn" type="button">🎲 Chọn đại cho nhanh!</button>
-    <button id="resetBtn" class="btn alt" type="button">↺ Đặt lại bộ lọc</button>
+    <button id="randBtn" class="btn" type="button">🎲 Chọn đại</button>
+    <button id="nearBtn" class="btn alt" type="button">📍 Gần tôi</button>
+    <button id="allBtn" class="btn alt" type="button">📋 Xem tất cả</button>
+    <button id="resetBtn" class="btn alt" type="button">↺ Đặt lại</button>
+  </div>
+
+  <div class="preset-bar" aria-label="Lọc nhanh">
+    <button type="button" class="preset-btn" data-preset="now" aria-pressed="false">🕐 Hợp giờ này</button>
+    <button type="button" class="preset-btn" data-preset="snack" aria-pressed="false">🍢 Ăn vặt</button>
+    <button type="button" class="preset-btn" data-preset="cheap" aria-pressed="false">💸 Dưới 30k</button>
+    <button type="button" class="preset-btn" data-preset="chay" aria-pressed="false">🌿 Chay &amp; ngọt</button>
+    <button type="button" class="preset-btn" data-preset="video" aria-pressed="false">🎬 Có video</button>
+    <button type="button" class="preset-btn" data-preset="custom" aria-pressed="false">⭐ Quán tự thêm</button>
   </div>
 
   <form id="f" class="glass-form">
+    <div class="search-row">
+      <div>
+        <label class="field-lbl" for="qText">Tìm nhanh tên món / quán / đường</label>
+        <input type="search" id="qText" placeholder="VD: bánh cam, trà sữa, bánh xèo, ăn vặt...">
+      </div>
+      <div>
+        <label class="field-lbl" for="areaSel">Khu vực</label>
+        <select id="areaSel"><option value="all">Tất cả khu vực</option></select>
+      </div>
+    </div>
     <fieldset><legend>Ngân sách mỗi người</legend><div class="chips" data-name="budget" data-type="radio"></div></fieldset>
     <fieldset><legend>Loại món</legend><div class="chips" data-name="type" data-type="radio"></div></fieldset>
-    <fieldset><legend>Khẩu vị</legend><div class="chips" data-name="flags" data-type="checkbox"></div></fieldset>
-    <fieldset><legend>Kỵ ăn gì</legend><div class="chips" data-name="hate" data-type="checkbox"></div>
-      <input type="text" id="hateText" aria-label="Món hoặc nguyên liệu kỵ khác" placeholder="Kỵ gì khác? Ví dụ: cua, bún, nước dừa (cách nhau dấu phẩy)"></fieldset>
-    <fieldset><legend>Bữa ăn</legend><div class="chips" data-name="meal" data-type="radio"></div></fieldset>
-    <fieldset><legend>Đi mấy người</legend><div class="chips" data-name="group" data-type="radio"></div></fieldset>
-    <fieldset><legend>Phong cách quán</legend><div class="chips" data-name="vibe" data-type="radio"></div></fieldset>
-    <fieldset><legend>Dịp ăn (có thể bỏ trống)</legend><div class="chips" data-name="occ" data-type="radio"></div></fieldset>
-    <button class="btn big" type="submit">Tìm món cho tôi</button>
+
+    <details class="adv-filters" id="advDetails">
+      <summary><span>Bộ lọc nâng cao (khẩu vị, kỵ món, bữa ăn, dịp)<span id="advBadge" class="filter-badge" hidden>0</span></span></summary>
+      <fieldset><legend>Khẩu vị</legend><div class="chips" data-name="flags" data-type="checkbox"></div></fieldset>
+      <fieldset><legend>Kỵ ăn gì</legend><div class="chips" data-name="hate" data-type="checkbox"></div>
+        <input type="text" id="hateText" style="margin-top:8px" aria-label="Món hoặc nguyên liệu kỵ khác" placeholder="Kỵ gì khác? Ví dụ: cua, bún, nước dừa (cách nhau dấu phẩy)"></fieldset>
+      <fieldset><legend>Bữa ăn</legend><div class="chips" data-name="meal" data-type="radio"></div></fieldset>
+      <fieldset><legend>Đi mấy người</legend><div class="chips" data-name="group" data-type="radio"></div></fieldset>
+      <fieldset><legend>Phong cách quán</legend><div class="chips" data-name="vibe" data-type="radio"></div></fieldset>
+      <fieldset style="margin-bottom:0"><legend>Dịp ăn (có thể bỏ trống)</legend><div class="chips" data-name="occ" data-type="radio"></div></fieldset>
+    </details>
+
+    <button class="btn big" id="submitBtn" type="submit">Tìm món cho tôi</button>
   </form>
 
   <section id="res" hidden aria-live="polite">
     <div id="note"></div>
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="t1" aria-selected="true">Danh sách</button>
-      <button class="tab" role="tab" id="t2" aria-selected="false">Vòng quay</button>
+      <button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="list">Danh sách</button>
+      <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="wheelPane">Vòng quay</button>
+    </div>
+    <div class="toolbar-res" id="listToolbar">
+      <span id="countLbl" class="meta" style="margin:0"></span>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button id="copyListBtn" class="btn alt" type="button" style="min-height:38px;font-size:.86rem">📋 Sao chép</button>
+        <select id="sortSel" aria-label="Sắp xếp kết quả">
+          <option value="match">Khớp nhất</option>
+          <option value="dist" disabled>Gần tôi nhất</option>
+          <option value="price-asc">Giá thấp → cao</option>
+          <option value="price-desc">Giá cao → thấp</option>
+        </select>
+      </div>
     </div>
     <div id="list"></div>
+    <div class="row" id="moreWrap" hidden><button id="moreBtn" class="btn alt" type="button">Xem thêm món</button></div>
     <div id="wheelPane" hidden>
-      <div id="wheelBox"><div id="ptr"></div><canvas id="wheel" width="680" height="680" aria-label="Vòng quay chọn món"></canvas></div>
-      <button class="btn big" id="spin" type="button">Quay!</button>
+      <div class="wheel-pool" role="group" aria-label="Nguồn vòng quay">
+        <button type="button" class="btn alt" data-pool="shown" aria-pressed="true">Kết quả hiện tại</button>
+        <button type="button" class="btn alt" data-pool="fav" aria-pressed="false">Món đã lưu</button>
+        <button type="button" class="btn alt" data-pool="all" aria-pressed="false">Ngẫu nhiên (tất cả)</button>
+      </div>
+      <div class="wheel-meta">
+        <button id="shuffleWheelBtn" class="btn alt" type="button" style="min-height:36px;font-size:.84rem">🔀 Đổi 10 món khác</button>
+        <button id="soundBtn" class="btn alt" type="button" aria-pressed="true" style="min-height:36px;font-size:.84rem">🔊 Âm thanh: Bật</button>
+      </div>
+      <div id="wheelNotice" class="meta" style="text-align:center"></div>
+      <div id="wheelBox">
+        <div id="ptr" aria-hidden="true"></div>
+        <canvas id="wheel" width="680" height="680" aria-label="Vòng quay chọn món"></canvas>
+        <button id="wheelHub" type="button" aria-label="Bắt đầu quay">QUAY</button>
+      </div>
+      <button class="btn big" id="spin" type="button">Quay chọn món!</button>
       <div id="pick"></div>
     </div>
   </section>
 
-  <dialog id="installDialog" class="install-modal">
+  <dialog id="addDialog" class="modal">
+    <div class="modal-head">
+      <h2>➕ Thêm quán / món của bạn</h2>
+      <button id="closeAdd" class="icon-x" type="button" aria-label="Đóng">✕</button>
+    </div>
+    <form id="addForm">
+      <div class="form-grid">
+        <div class="modal-field">
+          <label class="field-lbl" for="cName">Tên món *</label>
+          <input type="text" id="cName" required placeholder="VD: Bánh canh ghẹ">
+        </div>
+        <div class="modal-field">
+          <label class="field-lbl" for="cShop">Tên quán *</label>
+          <input type="text" id="cShop" required placeholder="VD: Quán Cô Tư">
+        </div>
+      </div>
+      <div class="modal-field">
+        <label class="field-lbl" for="cAddr">Địa chỉ *</label>
+        <input type="text" id="cAddr" required placeholder="Số nhà, đường, phường...">
+      </div>
+      <div class="form-grid">
+        <div class="modal-field">
+          <label class="field-lbl" for="cArea">Khu vực</label>
+          <select id="cArea"></select>
+        </div>
+        <div class="modal-field">
+          <label class="field-lbl" for="cPrice">Giá ước tính (nghìn đ) *</label>
+          <input type="number" id="cPrice" min="1" max="5000" required value="35">
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="modal-field">
+          <label class="field-lbl" for="cType">Loại món</label>
+          <select id="cType"><option value="man">Món mặn</option><option value="chay">Món chay</option></select>
+        </div>
+        <div class="modal-field">
+          <label class="field-lbl" for="cVibe">Phong cách quán</label>
+          <select id="cVibe"><option value="vihe">Vỉa hè bình dân</option><option value="may">Máy lạnh</option><option value="song">Chill view sông</option></select>
+        </div>
+      </div>
+      <label class="check-line"><input type="checkbox" id="cSnack"> Đây là món ăn vặt</label>
+      <div class="modal-field">
+        <label class="field-lbl" for="cDesc">Mô tả ngắn</label>
+        <input type="text" id="cDesc" placeholder="Điểm ngon, lưu ý gửi xe, giờ đông...">
+      </div>
+      <div class="modal-field">
+        <label class="field-lbl" for="cYt">Link YouTube review (tuỳ chọn)</label>
+        <input type="text" id="cYt" placeholder="https://youtu.be/...">
+      </div>
+      <div class="row">
+        <button type="submit" class="btn">Lưu quán vào danh sách</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="backupDialog" class="modal">
+    <div class="modal-head">
+      <h2>💾 Sao lưu / Khôi phục</h2>
+      <button id="closeBackup" class="icon-x" type="button" aria-label="Đóng">✕</button>
+    </div>
+    <p class="meta">Bao gồm món đã lưu, link video gắn tay và quán bạn tự thêm.</p>
+    <textarea id="backupBox" class="backup-ta" aria-label="Dữ liệu sao lưu JSON"></textarea>
+    <div class="row">
+      <button id="exportBtn" class="btn alt" type="button">Sao chép JSON</button>
+      <button id="downloadBtn" class="btn alt" type="button">Tải file .json</button>
+      <button id="importBtn" class="btn" type="button">Nhập JSON</button>
+    </div>
+  </dialog>
+
+  <dialog id="installDialog" class="modal">
     <div class="modal-head">
       <h2>📲 Cài app về điện thoại</h2>
       <button id="closeInstall" class="icon-x" type="button" aria-label="Đóng">✕</button>
@@ -222,12 +427,12 @@ dialog.install-modal::backdrop{background:rgba(4,10,24,.55);backdrop-filter:blur
 
 <script>
 const AREA={
- "Phú Khương":[10.2460,106.3720],"Hùng Vương":[10.2420,106.3770],"Phường 6":[10.2360,106.3760],
- "Phú Hưng":[10.2300,106.3650],"Phường 1":[10.2440,106.3750],"Phường 8":[10.2400,106.3680],
- "Phường 5":[10.2480,106.3790],"Mỹ Thạnh An":[10.2150,106.3820],"Sơn Đông":[10.2250,106.4050],
- "Bình Đại":[10.1850,106.6900],"Ba Tri":[10.0390,106.5990],"Châu Thành":[10.3010,106.2750],
- "Giồng Trôm":[10.1700,106.4930],"Mỏ Cày":[10.1330,106.3330],"Chợ Lách":[10.2300,106.1370],
- "Thạnh Phú":[9.9500,106.5300]
+ "Phú Khương":[10.2460,106.3720],"Hùng Vương":[10.2420,106.3770],"Phường 1":[10.2440,106.3750],
+ "Phường 3":[10.2405,106.3710],"Phường 4":[10.2465,106.3780],"Phường 5":[10.2480,106.3790],
+ "Phường 6":[10.2360,106.3760],"Phường 8":[10.2400,106.3680],"Phú Hưng":[10.2300,106.3650],
+ "Mỹ Thạnh An":[10.2150,106.3820],"Sơn Đông":[10.2250,106.4050],"Bình Đại":[10.1850,106.6900],
+ "Ba Tri":[10.0390,106.5990],"Châu Thành":[10.3010,106.2750],"Giồng Trôm":[10.1700,106.4930],
+ "Mỏ Cày":[10.1330,106.3330],"Chợ Lách":[10.2300,106.1370],"Thạnh Phú":[9.9500,106.5300]
 };
 const IMG={
  bun:"https://cdn.tgdd.vn/2020/06/CookProduct/Untitled-9-1200x676-2.jpg",
@@ -241,15 +446,14 @@ const IMG={
 };
 const M={s:"sang",tr:"trua",c:"chieu",t:"toi",k:"khuya"};
 let _id=0;
-const d=(name,shop,address,area,type,priceRange,tags,hate,meal,vibe,description,img="",yt="")=>({
+const d=(name,shop,address,area,type,priceRange,tags,hate,meal,vibe,description,img="",yt="",snack=false)=>({
  id:++_id,name,shop,address,area,type,priceRange,tags,hateIngredients:hate,
- mealTime:meal.split(" ").map(x=>M[x]),vibe,
+ mealTime:meal.split(" ").map(x=>M[x]),vibe,snack:Boolean(snack),
  lat:(AREA[area]||[10.2415,106.3757])[0],lng:(AREA[area]||[10.2415,106.3757])[1],
- description,img,yt,mapQuery:`${shop} ${address}`
+ description,img,yt:typeof yt==="string"?yt:"",mapQuery:`${shop} ${address}`
 });
 
 const DATA=[
- // 1–20
  d("Bún mắm","Bún mắm Cô Thắm","593B Nguyễn Thị Định, Phú Khương, Bến Tre","Phú Khương","man",45,["rau"],["haisan"],"s tr","vihe","Nước lèo đậm vị mắm cá linh, ăn kèm bún tươi và rau sống.",IMG.bun),
  d("Bún mắm chả cá","Bún Mắm Út Nghi","248D1 Hùng Vương (cầu Kiến Vàng), Bến Tre","Hùng Vương","man",40,["rau"],["haisan"],"s tr c","vihe","Nước dùng ngọt thanh, có chả cá thát lát, tôm và thịt ba chỉ.",IMG.bun),
  d("Lẩu mắm miền Tây","Lẩu mắm 130","22A1 Tổ 1 Trương Định, Phường 6, Bến Tre","Phường 6","man",120,["nhom","rau"],["haisan"],"c t","may","Nồi lẩu mắm sánh thơm, hợp nhóm từ 3 người trở lên.",IMG.lau),
@@ -261,16 +465,15 @@ const DATA=[
  d("Cơm dừa tép rang","Nhà hàng Nổi TTC","66D1 Hùng Vương, Phường 5, Bến Tre","Phường 5","man",150,["nhom","rau"],["haisan"],"tr t","song","Đặc sản miền Tây trên mặt sông, phù hợp gia đình.",IMG.com),
  d("Cá lóc nướng trui","Vườn ẩm thực Mai An Tiêm","108E Thuận An B, Mỹ Thạnh An, Bến Tre","Mỹ Thạnh An","man",140,["nhom","rau"],[],"tr t","song","Không gian sân vườn thoáng mát, phục vụ món đồng quê.",IMG.ca),
  d("Hải sản & lẩu nướng","Nhà hàng Làng Chài","17A10 Đồng Văn Cống, Phường 6, Bến Tre","Phường 6","man",170,["nhom","cay"],["haisan"],"c t","may","Hải sản tươi sống, combo lẩu nướng cho nhóm bạn.",IMG.lau),
- d("Lẩu ếch","Lẩu ếch Cù Lao","206 Hùng Vương, Phường 3, Bến Tre","Hùng Vương","man",130,["nhom","cay"],[],"c t","vihe","Quán lẩu quen thuộc cho nhóm bạn buổi tối.",IMG.lau),
+ d("Lẩu ếch","Lẩu ếch Cù Lao","206 Hùng Vương, Phường 3, Bến Tre","Phường 3","man",130,["nhom","cay"],[],"c t","vihe","Quán lẩu quen thuộc cho nhóm bạn buổi tối.",IMG.lau),
  d("Cháo lòng đêm","Cháo lòng Phú Hưng","Nguyễn Thị Định, Phú Hưng, Bến Tre","Phú Hưng","man",35,["hanh"],["noitang"],"s k","vihe","Cháo lòng nóng hổi phục vụ tối khuya đến sáng sớm.",IMG.bun),
- d("Chè dừa tráng miệng","Chè Dừa Ngọt","16 Đường Trường Chinh, Phường 4, Bến Tre","Phường 1","chay",25,["itdau"],[],"tr c t","vihe","Món tráng miệng ngọt mát vị dừa.",IMG.che),
+ d("Chè dừa tráng miệng","Chè Dừa Ngọt","16 Đường Trường Chinh, Phường 4, Bến Tre","Phường 4","chay",25,["itdau"],[],"tr c t","vihe","Món tráng miệng ngọt mát vị dừa.",IMG.che,"",true),
  d("Lẩu cá kèo lá giang","Quán Ven Sông Bến Tre","Đường Bến Tre, Phường 6, Bến Tre","Phường 6","man",150,["nhom","rau","cay"],["haisan"],"c t","song","Nước lẩu chua thanh lá giang, cá kèo ngọt thịt.",IMG.lau),
  d("Cơm tấm sườn bì chả","Cơm tấm Nội Ô","Đại lộ Đồng Khởi, Phường 1, Bến Tre","Phường 1","man",42,["hanh"],["trung"],"s tr t","vihe","Sườn nướng thơm, bì, chả trứng, mỡ hành và đồ chua.",IMG.com),
  d("Bánh mì ốp la","Bánh mì Sáng An Hội","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",25,[],["trung"],"s","vihe","Ổ bánh mì giòn nóng với trứng ốp la và đồ chua.",IMG.mi),
- d("Gỏi cuốn tôm thịt","Gỏi cuốn Chợ Bến Tre","Khu chợ trung tâm, Phường 1, Bến Tre","Phường 1","man",30,["rau","itdau"],["haisan","dauphong"],"tr c","vihe","Cuốn tươi tôm thịt rau thơm, chấm tương đậu phộng.",IMG.cuon),
- d("Gỏi cuốn chay","Chay Thanh Tịnh","Nguyễn Đình Chiểu, Phường 8, Bến Tre","Phường 8","chay",28,["rau","itdau"],["dauphong"],"tr c","may","Cuốn rau củ, đậu hũ thanh nhẹ, dễ ăn.",IMG.cuon),
+ d("Gỏi cuốn tôm thịt","Gỏi cuốn Chợ Bến Tre","Khu chợ trung tâm, Phường 1, Bến Tre","Phường 1","man",30,["rau","itdau"],["haisan","dauphong"],"tr c","vihe","Cuốn tươi tôm thịt rau thơm, chấm tương đậu phộng.",IMG.cuon,"",true),
+ d("Gỏi cuốn chay","Chay Thanh Tịnh","Nguyễn Đình Chiểu, Phường 8, Bến Tre","Phường 8","chay",28,["rau","itdau"],["dauphong"],"tr c","may","Cuốn rau củ, đậu hũ thanh nhẹ, dễ ăn.",IMG.cuon,"",true),
  d("Cơm chay thập cẩm","Cơm chay An Lạc","Hai Bà Trưng, Phường 1, Bến Tre","Phường 1","chay",30,["rau","itdau"],[],"tr","may","Cơm phần chay với đậu hũ, rau luộc, canh nấm.",IMG.com),
- // 21–40
  d("Bún riêu chay","Bún chay Sen Vàng","Hùng Vương, Phường 5, Bến Tre","Phường 5","chay",35,["rau","itdau"],[],"s tr","may","Nước dùng cà chua, nấm và đậu hũ chiên.",IMG.bun),
  d("Lẩu nấm chay","Lẩu chay Duyên Quê","Nguyễn Thị Định, Phú Hưng, Bến Tre","Phú Hưng","chay",115,["nhom","rau","itdau"],[],"t","may","Nồi lẩu nấm thanh mát cho nhóm đi ăn chay.",IMG.lau),
  d("Cá lóc nướng trui Ba Tri","Quán Đồng Quê Ba Tri","Thị trấn Ba Tri, Ba Tri, Bến Tre","Ba Tri","man",135,["nhom","rau"],[],"tr t","song","Cá lóc nướng rơm cuốn bánh tráng, rau sống.",IMG.ca),
@@ -279,10 +482,10 @@ const DATA=[
  d("Cháo vịt Giồng Trôm","Quán Vịt Giồng Trôm","Thị trấn Giồng Trôm, Giồng Trôm, Bến Tre","Giồng Trôm","man",45,["hanh"],["vit"],"tr t","vihe","Cháo nóng với thịt vịt xé và gỏi bắp chuối.",IMG.bun),
  d("Bánh canh cua","Bánh canh Cua Nội Ô","Nguyễn Đình Chiểu, Phường 1, Bến Tre","Phường 1","man",55,["hanh"],["haisan"],"s tr","vihe","Sợi bánh canh dai, nước dùng sánh nhẹ, chả cua.",IMG.bun),
  d("Hủ tiếu gõ","Xe Hủ Tiếu Đêm An Hội","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",25,["hanh"],[],"t k","vihe","Tô hủ tiếu nóng về đêm, nước trong ngọt xương.",IMG.bun),
- d("Phá lấu bánh mì","Phá Lấu Chợ Bến Tre","Khu chợ trung tâm, Phường 1, Bến Tre","Phường 1","man",35,["hanh"],["noitang"],"t k","vihe","Phá lấu hầm nước dừa thơm ngũ vị.",IMG.mi),
+ d("Phá lấu bánh mì","Phá Lấu Chợ Bến Tre","Khu chợ trung tâm, Phường 1, Bến Tre","Phường 1","man",35,["hanh"],["noitang"],"t k","vihe","Phá lấu hầm nước dừa thơm ngũ vị.",IMG.mi,"",true),
  d("Bánh tằm bì","Bánh Tằm Bì Châu Thành","Thị trấn Châu Thành, Châu Thành, Bến Tre","Châu Thành","man",30,["rau","itdau"],[],"s c","vihe","Sợi bánh tằm dẻo, bì, nước cốt dừa béo.",IMG.cuon),
- d("Bánh phồng Sơn Đốc","Lò Bánh Phồng Sơn Đốc","Xã Hưng Nhượng, Giồng Trôm, Bến Tre","Giồng Trôm","chay",28,["itdau"],[],"s c","vihe","Bánh nếp nướng than thơm lừng, ăn kèm trà nóng.",IMG.che),
- d("Trái cây tô Chợ Lách","Vườn Trái Cây Chợ Lách","Thị trấn Chợ Lách, Chợ Lách, Bến Tre","Chợ Lách","chay",40,["rau","itdau"],[],"c","song","Trái cây vườn theo mùa: chôm chôm, sầu riêng, bưởi.",IMG.che),
+ d("Bánh phồng Sơn Đốc","Lò Bánh Phồng Sơn Đốc","Xã Hưng Nhượng, Giồng Trôm, Bến Tre","Giồng Trôm","chay",28,["itdau"],[],"s c","vihe","Bánh nếp nướng than thơm lừng, ăn kèm trà nóng.",IMG.che,"",true),
+ d("Trái cây tô Chợ Lách","Vườn Trái Cây Chợ Lách","Thị trấn Chợ Lách, Chợ Lách, Bến Tre","Chợ Lách","chay",40,["rau","itdau"],[],"c","song","Trái cây vườn theo mùa: chôm chôm, sầu riêng, bưởi.",IMG.che,"",true),
  d("Ốc len xào dừa","Ốc Đêm Ven Sông","Hùng Vương, Phường 6, Bến Tre","Phường 6","man",85,["cay","nhom"],["haisan"],"c t k","vihe","Ốc len béo ngậy nước cốt dừa, cay nhẹ.",IMG.lau),
  d("Tôm càng xanh nướng","Quán Sông Nước Mỏ Cày","Thị trấn Mỏ Cày, Mỏ Cày, Bến Tre","Mỏ Cày","man",175,["nhom"],["haisan"],"tr c t","song","Tôm càng xanh nướng muối ớt hoặc bơ tỏi.",IMG.ca),
  d("Lẩu gà lá giang","Lẩu Gà Lá Giang Sơn Đông","Xã Sơn Đông, Bến Tre","Sơn Đông","man",140,["nhom","rau","cay"],["vit"],"c t","song","Nước lẩu chua dịu lá giang, thịt gà dai ngọt.",IMG.lau),
@@ -291,12 +494,11 @@ const DATA=[
  d("Phở bò nóng","Phở Bò Hùng Vương","Hùng Vương, Phường 5, Bến Tre","Phường 5","man",50,["hanh"],["bo"],"s tr","may","Nước dùng hầm xương trong, thịt bò tái nạm mềm.",IMG.bun),
  d("Bánh cuốn nóng","Bánh Cuốn Chợ Cũ","Phan Ngọc Tòng, Phường 1, Bến Tre","Phường 1","man",35,["itdau"],["trung"],"s","vihe","Bánh cuốn tráng mỏng nóng hổi, chả lụa.",IMG.cuon),
  d("Xôi mặn thập cẩm","Xôi Mặn Sáng Bến Tre","Nguyễn Đình Chiểu, Phường 1, Bến Tre","Phường 1","man",25,["hanh"],["trung"],"s","vihe","Xôi dẻo với chà bông, lạp xưởng, pate.",IMG.com),
- // 41–60
  d("Mì Quảng miền Tây","Mì Quảng Phú Khương","Nguyễn Thị Định, Phú Khương, Bến Tre","Phú Khương","man",45,["rau"],["dauphong"],"s tr c","vihe","Sợi mì vàng dai, nước dùng đậm đà.",IMG.bun),
- d("Hủ tiếu chay","Hủ Tiếu Chay Thanh Tâm","Cách Mạng Tháng 8, Phường 4, Bến Tre","Phường 1","chay",35,["rau","itdau"],[],"s tr","may","Nước dùng rau củ ngọt thanh, nấm và tàu hũ ky.",IMG.bun),
+ d("Hủ tiếu chay","Hủ Tiếu Chay Thanh Tâm","Cách Mạng Tháng 8, Phường 4, Bến Tre","Phường 4","chay",35,["rau","itdau"],[],"s tr","may","Nước dùng rau củ ngọt thanh, nấm và tàu hũ ky.",IMG.bun),
  d("Bánh xèo chay","Bánh Xèo Chay Bến Tre","Nguyễn Đình Chiểu, Phường 8, Bến Tre","Phường 8","chay",45,["rau"],["dauphong"],"tr c t","vihe","Bánh xèo nhân nấm, giá, đậu hũ cuốn rau sống.",IMG.xeo),
- d("Chè bưởi nước cốt dừa","Chè Bưởi Xứ Dừa","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","chay",25,["itdau"],[],"c t","vihe","Cùi bưởi giòn, đậu xanh bùi, nước cốt dừa béo.",IMG.che),
- d("Rau câu dừa Thạnh Phú","Quán Ngọt Thạnh Phú","Thị trấn Thạnh Phú, Thạnh Phú, Bến Tre","Thạnh Phú","chay",22,["itdau"],[],"tr c","vihe","Rau câu nước dừa tươi mát lạnh, giải nhiệt.",IMG.che),
+ d("Chè bưởi nước cốt dừa","Chè Bưởi Xứ Dừa","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","chay",25,["itdau"],[],"c t","vihe","Cùi bưởi giòn, đậu xanh bùi, nước cốt dừa béo.",IMG.che,"",true),
+ d("Rau câu dừa Thạnh Phú","Quán Ngọt Thạnh Phú","Thị trấn Thạnh Phú, Thạnh Phú, Bến Tre","Thạnh Phú","chay",22,["itdau"],[],"tr c","vihe","Rau câu nước dừa tươi mát lạnh, giải nhiệt.",IMG.che,"",true),
  d("Bún cá lóc","Bún Cá Miền Tây","Nguyễn Thị Định, Phú Khương, Bến Tre","Phú Khương","man",40,["rau","hanh"],[],"s tr","vihe","Bún cá lóc đồng ăn kèm rau đắng và bông điên điển.",IMG.bun),
  d("Cháo cá lóc rau đắng","Cháo Cá Đồng","Phường 6, Bến Tre","Phường 6","man",42,["rau","hanh"],[],"c t k","vihe","Cháo nóng với cá lóc đồng, rau đắng tươi.",IMG.bun),
  d("Bánh canh bột xắt","Bánh Canh Vịt Bột Xắt","Châu Thành, Bến Tre","Châu Thành","man",38,["hanh"],["vit"],"tr c t","vihe","Sợi bánh canh xắt tay dẻo, thịt vịt mềm.",IMG.bun),
@@ -312,7 +514,6 @@ const DATA=[
  d("Càng ghẹ rang muối","Ốc Biển Bình Đại","Bình Đại, Bến Tre","Bình Đại","man",120,["cay","nhom"],["haisan"],"c t","vihe","Càng ghẹ chắc thịt áo lớp muối ớt giòn.",IMG.ca),
  d("Cá tai tượng chiên xù","Ẩm Thực Sân Vườn","Mỹ Thạnh An, Bến Tre","Mỹ Thạnh An","man",165,["nhom","rau"],[],"tr t","song","Cá tai tượng chiên xù cuốn bánh tráng rau sống.",IMG.ca),
  d("Lẩu thái hải sản","Lẩu Thái 68","Hùng Vương, Phường 5, Bến Tre","Phường 5","man",140,["nhom","cay","rau"],["haisan"],"c t","may","Nước lẩu chua cay nồng, nhiều tôm mực nghêu.",IMG.lau),
- // 61–80
  d("Lẩu bò nhúng giấm","Quán Bò Tơ","Nguyễn Thị Định, Phú Hưng, Bến Tre","Phú Hưng","man",145,["nhom","rau"],["bo"],"c t","may","Thịt bò tươi nhúng giấm dừa thanh chua.",IMG.lau),
  d("Lẩu dê tiềm thuốc bắc","Lẩu Dê Đêm","Sơn Đông, Bến Tre","Sơn Đông","man",160,["nhom"],[],"t k","vihe","Nồi lẩu dê nóng hổi bồi bổ buổi tối.",IMG.lau),
  d("Nướng ngói bình dân","Nướng Ngói Ven Sông","Phường 6, Bến Tre","Phường 6","man",130,["nhom","cay"],["bo","haisan"],"c t","song","Thịt ướp đậm vị nướng trên viên ngói đỏ.",IMG.ca),
@@ -322,38 +523,57 @@ const DATA=[
  d("Gỏi củ hủ dừa tôm thịt","Nhà Hàng Sông Dừa","Mỹ Thạnh An, Bến Tre","Mỹ Thạnh An","man",95,["rau","itdau"],["haisan","dauphong"],"tr t","song","Gỏi củ hủ dừa trộn chua ngọt thanh mát.",IMG.cuon),
  d("Canh chua cá linh bông điên điển","Cơm Quê Bến Tre","Phường 8, Bến Tre","Phường 8","man",80,["nhom","rau"],[],"tr t","may","Hương vị mùa nước nổi đặc trưng miền Tây.",IMG.lau),
  d("Cá kho tộ","Cơm Gia Đình","Phường 1, Bến Tre","Phường 1","man",75,["nhom"],[],"tr t","may","Cá kèo/cá bống kho tộ đậm đà ăn cơm nóng.",IMG.com),
- d("Bánh bèo chén","Quán Ăn Vặt An Hội","Phường 1, Bến Tre","Phường 1","man",25,["hanh"],[],"c","vihe","Bánh bèo mềm, tôm chấy, mỡ hành và da heo chiên.",IMG.cuon),
- d("Bánh bột lọc","Ăn Vặt Chợ Đêm","Phường 1, Bến Tre","Phường 1","man",25,["cay"],["haisan"],"c t","vihe","Bánh bột lọc trong veo nhân tôm thịt chấm mắm ớt.",IMG.cuon),
- d("Bánh ít trần","Bánh Quê Chiều","Phú Khương, Bến Tre","Phú Khương","man",20,["hanh"],[],"c","vihe","Vỏ nếp dẻo nhân đậu xanh thịt bằm.",IMG.cuon),
- d("Bánh khọt miền Tây","Bánh Khọt Bến Tre","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",40,["rau"],["haisan"],"c t","vihe","Bánh khọt giòn rụm ăn kèm rau sống và đồ chua.",IMG.xeo),
- d("Bánh cống","Bánh Cống Chiều","Trương Định, Phường 6, Bến Tre","Phường 6","man",35,["rau"],["haisan"],"c","vihe","Bánh cống chiên giòn nhân đậu xanh tôm thịt.",IMG.xeo),
- d("Bì cuốn","Bì Cuốn Chợ Cũ","Phường 1, Bến Tre","Phường 1","man",28,["rau","itdau"],[],"tr c","vihe","Bì cuốn thính thơm chấm nước mắm chua ngọt.",IMG.cuon),
+ d("Bánh bèo chén","Quán Ăn Vặt An Hội","Phường 1, Bến Tre","Phường 1","man",25,["hanh"],[],"c","vihe","Bánh bèo mềm, tôm chấy, mỡ hành và da heo chiên.",IMG.cuon,"",true),
+ d("Bánh bột lọc","Ăn Vặt Chợ Đêm","Phường 1, Bến Tre","Phường 1","man",25,["cay"],["haisan"],"c t","vihe","Bánh bột lọc trong veo nhân tôm thịt chấm mắm ớt.",IMG.cuon,"",true),
+ d("Bánh ít trần","Bánh Quê Chiều","Phú Khương, Bến Tre","Phú Khương","man",20,["hanh"],[],"c","vihe","Vỏ nếp dẻo nhân đậu xanh thịt bằm.",IMG.cuon,"",true),
+ d("Bánh khọt miền Tây","Bánh Khọt Bến Tre","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",40,["rau"],["haisan"],"c t","vihe","Bánh khọt giòn rụm ăn kèm rau sống và đồ chua.",IMG.xeo,"",true),
+ d("Bánh cống","Bánh Cống Chiều","Trương Định, Phường 6, Bến Tre","Phường 6","man",35,["rau"],["haisan"],"c","vihe","Bánh cống chiên giòn nhân đậu xanh tôm thịt.",IMG.xeo,"",true),
+ d("Bì cuốn","Bì Cuốn Chợ Cũ","Phường 1, Bến Tre","Phường 1","man",28,["rau","itdau"],[],"tr c","vihe","Bì cuốn thính thơm chấm nước mắm chua ngọt.",IMG.cuon,"",true),
  d("Bún đậu mắm tôm","Bún Đậu Phố Dừa","Đại lộ Đồng Khởi, Phú Khương, Bến Tre","Phú Khương","man",60,["nhom","rau"],[],"tr c t","may","Mẹt bún đậu đầy đủ chả cốm, thịt luộc, nem chua.",IMG.com),
  d("Cơm chiên dương châu","Cơm Chiên Đêm","Hùng Vương, Phường 5, Bến Tre","Phường 5","man",40,["hanh"],["trung"],"t k","vihe","Cơm chiên tơi hạt với lạp xưởng, đậu hà lan, trứng.",IMG.com),
  d("Mì xào bò","Quán Xào Khuya","Nguyễn Thị Định, Phú Hưng, Bến Tre","Phú Hưng","man",45,["hanh"],["bo"],"t k","vihe","Mì xào rau cải và thịt bò mềm thơm.",IMG.bun),
  d("Nui xào bò","Ăn Khuya Bến Tre","Phường 1, Bến Tre","Phường 1","man",42,["hanh"],["bo"],"t k","vihe","Nui dai xào bò kèm trứng ốp la.",IMG.bun),
- d("Hột vịt lộn xào me","Ăn Vặt Bờ Kè","Phường 5, Bến Tre","Phường 5","man",30,["cay","rau"],["trung","vit"],"c t k","vihe","Trứng vịt lộn xào me chua cay béo bùi.",IMG.che),
- // 81–100
- d("Cút lộn xào me","Ăn Vặt Phố Đêm","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",28,["cay","dauphong"],["trung","dauphong"],"c t k","vihe","Cút lộn xào me rắc đậu phộng và rau răm.",IMG.che),
- d("Bắp xào bơ tép","Xe Ăn Vặt Công Viên","Phường 1, Bến Tre","Phường 1","man",20,["hanh"],["haisan"],"c t","vihe","Bắp Mỹ xào bơ thơm phức với tép khô.",IMG.com),
- d("Bánh tráng trộn","Ăn Vặt Trường Học","Phường 8, Bến Tre","Phường 8","man",20,["cay","dauphong"],["dauphong","trung"],"c t","vihe","Bánh tráng trộn khô bò, xoài xanh, trứng cút.",IMG.cuon),
- d("Bánh tráng nướng","Bánh Tráng Nướng Đêm","Phường 6, Bến Tre","Phường 6","man",22,["hanh"],["trung"],"c t k","vihe","Bánh tráng nướng giòn rụm kèm pate, trứng, hành.",IMG.xeo),
- d("Súp cua nóng","Súp Cua Nội Ô","Phường 1, Bến Tre","Phường 1","man",30,["hanh"],["haisan","trung"],"c t","vihe","Súp cua sánh đặc với trứng bắc thảo và nấm.",IMG.bun),
- d("Chè thái sầu riêng","Chè Thái Bến Tre","Nguyễn Đình Chiểu, Phường 1, Bến Tre","Phường 1","chay",35,["itdau"],[],"c t","may","Chè thái mát lạnh với nhiều trái cây và sầu riêng.",IMG.che),
- d("Chè bà ba nước cốt dừa","Chè Quê Xứ Dừa","Phú Khương, Bến Tre","Phú Khương","chay",22,["itdau"],[],"c t","vihe","Khoai lang, bột báng, đậu xanh trong nước dừa béo.",IMG.che),
- d("Chè đậu trắng","Chè Đậu Trắng Dừa","Phường 1, Bến Tre","Phường 1","chay",20,["itdau"],[],"c t","vihe","Đậu trắng nếp dẻo chan nước cốt dừa mặn ngọt.",IMG.che),
- d("Tàu hũ đá nước dừa","Tàu Hũ Đêm","Hùng Vương, Phường 5, Bến Tre","Phường 5","chay",20,["itdau"],[],"c t k","vihe","Tàu hũ mềm mịn với trân châu và nước cốt dừa.",IMG.che),
- d("Sữa chua mít","Ăn Vặt Mát Lạnh","Phường 8, Bến Tre","Phường 8","chay",25,["itdau"],[],"c t","may","Sữa chua dẻo mít tươi, thạch và trân châu.",IMG.che),
- d("Sinh tố bơ dừa","Quán Sinh Tố Ven Sông","Phường 5, Bến Tre","Phường 5","chay",30,["itdau"],[],"c t","song","Sinh tố bơ sáp xay cùng cơm dừa non béo ngậy.",IMG.che),
- d("Dừa dầm Hải Phòng vị Bến Tre","Dừa Dầm An Hội","Phường 1, Bến Tre","Phường 1","chay",30,["itdau"],[],"c t","may","Thạch dừa, cùi dừa non, trân châu trắng mát lạnh.",IMG.che),
- d("Kem dừa non","Kem Dừa Xứ Dừa","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","chay",35,["itdau"],[],"c t","may","Kem dừa béo mịn đựng trong trái dừa tươi.",IMG.che),
- d("Bánh flan cốt dừa","Flan Nhà Làm","Phú Hưng, Bến Tre","Phú Hưng","chay",20,["itdau"],["trung"],"c t","vihe","Bánh flan mềm mịn kèm đá bào cà phê cốt dừa.",IMG.che),
+ d("Hột vịt lộn xào me","Ăn Vặt Bờ Kè","Phường 5, Bến Tre","Phường 5","man",30,["cay","rau"],["trung","vit"],"c t k","vihe","Trứng vịt lộn xào me chua cay béo bùi.",IMG.che,"",true),
+ d("Cút lộn xào me","Ăn Vặt Phố Đêm","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",28,["cay","dauphong"],["trung","dauphong"],"c t k","vihe","Cút lộn xào me rắc đậu phộng và rau răm.",IMG.che,"",true),
+ d("Bắp xào bơ tép","Xe Ăn Vặt Công Viên","Phường 1, Bến Tre","Phường 1","man",20,["hanh"],["haisan"],"c t","vihe","Bắp Mỹ xào bơ thơm phức với tép khô.",IMG.com,"",true),
+ d("Bánh tráng trộn","Ăn Vặt Trường Học","Phường 8, Bến Tre","Phường 8","man",20,["cay","dauphong"],["dauphong","trung"],"c t","vihe","Bánh tráng trộn khô bò, xoài xanh, trứng cút.",IMG.cuon,"",true),
+ d("Bánh tráng nướng","Bánh Tráng Nướng Đêm","Phường 6, Bến Tre","Phường 6","man",22,["hanh"],["trung"],"c t k","vihe","Bánh tráng nướng giòn rụm kèm pate, trứng, hành.",IMG.xeo,"",true),
+ d("Súp cua nóng","Súp Cua Nội Ô","Phường 1, Bến Tre","Phường 1","man",30,["hanh"],["haisan","trung"],"c t","vihe","Súp cua sánh đặc với trứng bắc thảo và nấm.",IMG.bun,"",true),
+ d("Chè thái sầu riêng","Chè Thái Bến Tre","Nguyễn Đình Chiểu, Phường 1, Bến Tre","Phường 1","chay",35,["itdau"],[],"c t","may","Chè thái mát lạnh với nhiều trái cây và sầu riêng.",IMG.che,"",true),
+ d("Chè bà ba nước cốt dừa","Chè Quê Xứ Dừa","Phú Khương, Bến Tre","Phú Khương","chay",22,["itdau"],[],"c t","vihe","Khoai lang, bột báng, đậu xanh trong nước dừa béo.",IMG.che,"",true),
+ d("Chè đậu trắng","Chè Đậu Trắng Dừa","Phường 1, Bến Tre","Phường 1","chay",20,["itdau"],[],"c t","vihe","Đậu trắng nếp dẻo chan nước cốt dừa mặn ngọt.",IMG.che,"",true),
+ d("Tàu hũ đá nước dừa","Tàu Hũ Đêm","Hùng Vương, Phường 5, Bến Tre","Phường 5","chay",20,["itdau"],[],"c t k","vihe","Tàu hũ mềm mịn với trân châu và nước cốt dừa.",IMG.che,"",true),
+ d("Sữa chua mít","Ăn Vặt Mát Lạnh","Phường 8, Bến Tre","Phường 8","chay",25,["itdau"],[],"c t","may","Sữa chua dẻo mít tươi, thạch và trân châu.",IMG.che,"",true),
+ d("Sinh tố bơ dừa","Quán Sinh Tố Ven Sông","Phường 5, Bến Tre","Phường 5","chay",30,["itdau"],[],"c t","song","Sinh tố bơ sáp xay cùng cơm dừa non béo ngậy.",IMG.che,"",true),
+ d("Dừa dầm Hải Phòng vị Bến Tre","Dừa Dầm An Hội","Phường 1, Bến Tre","Phường 1","chay",30,["itdau"],[],"c t","may","Thạch dừa, cùi dừa non, trân châu trắng mát lạnh.",IMG.che,"",true),
+ d("Kem dừa non","Kem Dừa Xứ Dừa","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","chay",35,["itdau"],[],"c t","may","Kem dừa béo mịn đựng trong trái dừa tươi.",IMG.che,"",true),
+ d("Bánh flan cốt dừa","Flan Nhà Làm","Phú Hưng, Bến Tre","Phú Hưng","chay",20,["itdau"],["trung"],"c t","vihe","Bánh flan mềm mịn kèm đá bào cà phê cốt dừa.",IMG.che,"",true),
  d("Mì cay 7 cấp độ","Mì Cay Bến Tre","Đại lộ Đồng Khởi, Phú Khương, Bến Tre","Phú Khương","man",55,["cay"],["haisan"],"tr c t","may","Mì cay Hàn Quốc nhiều topping hải sản, bò.",IMG.bun),
- d("Cơm cuộn kimbap","Ăn Vặt Hàn Quốc","Phường 6, Bến Tre","Phường 6","man",40,["itdau"],["trung"],"tr c t","may","Cơm cuộn rong biển thanh đạm dễ ăn.",IMG.cuon),
+ d("Cơm cuộn kimbap","Ăn Vặt Hàn Quốc","Phường 6, Bến Tre","Phường 6","man",40,["itdau"],["trung"],"tr c t","may","Cơm cuộn rong biển thanh đạm dễ ăn.",IMG.cuon,"",true),
  d("Bún thái chay","Bún Thái Chay Thanh","Phường 1, Bến Tre","Phường 1","chay",35,["cay","rau","itdau"],[],"tr t","may","Nước dùng chua cay chay với nấm và đậu hũ.",IMG.bun),
  d("Cơm chiên chay trái dừa","Chay An Nhiên","Phường 8, Bến Tre","Phường 8","chay",55,["rau","itdau"],[],"tr t","may","Cơm chiên thập cẩm chay trình bày trong trái dừa.",IMG.com),
  d("Cháo nấm chay","Cháo Chay Đêm","Phường 1, Bến Tre","Phường 1","chay",25,["rau","itdau"],[],"s t k","vihe","Cháo nấm nóng hổi nhẹ bụng cho buổi sáng hoặc tối.",IMG.bun),
- d("Chuối nướng nước cốt dừa","Quán Ngọt Bến Tre","Nguyễn Thị Định, Phú Khương, Bến Tre","Phú Khương","chay",20,["itdau"],[],"c t","vihe","Chuối bọc nếp nướng than chan nước cốt dừa béo.",IMG.che)
+ d("Chuối nướng nước cốt dừa","Quán Ngọt Bến Tre","Nguyễn Thị Định, Phú Khương, Bến Tre","Phú Khương","chay",20,["itdau"],[],"c t","vihe","Chuối bọc nếp nướng than chan nước cốt dừa béo.",IMG.che,"",true),
+ d("Bánh cam nóng","Xe Bánh Cam An Hội","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","chay",15,["itdau"],[],"c t","vihe","Vỏ nếp áo mè giòn rụm, nhân đậu xanh ngọt dịu.",IMG.xeo,"",true),
+ d("Bánh tiêu","Bánh Tiêu Chiều Bến Tre","Phú Khương, Bến Tre","Phú Khương","chay",12,["itdau"],[],"c","vihe","Bánh rỗng ruột thơm mè, ăn nóng rất bắt vị.",IMG.xeo,"",true),
+ d("Chuối chiên giòn","Chuối Chiên Bờ Kè","Phường 5, Bến Tre","Phường 5","chay",15,[],[],"c t","vihe","Chuối ép mỏng chiên bột giòn rụm, nóng hổi.",IMG.xeo,"",true),
+ d("Khoai lang lắc phô mai","Ăn Vặt Học Sinh","Phường 8, Bến Tre","Phường 8","chay",25,[],[],"c t","vihe","Khoai lang chiên giòn lắc xí muội hoặc phô mai.",IMG.com,"",true),
+ d("Cá viên chiên mắm me","Xiên Que Phố Đêm","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",25,["cay"],["haisan"],"c t k","vihe","Cá viên, bò viên, tôm viên chiên chấm tương me.",IMG.cuon,"",true),
+ d("Há cảo chiên giòn","Tiệm Dimsum Vỉa Hè","Phường 6, Bến Tre","Phường 6","man",30,[],["haisan"],"c t","vihe","Há cảo chiên vàng giòn, ăn kèm tương ớt.",IMG.cuon,"",true),
+ d("Gỏi xoài khô mực","Quán Nhậu Nhẹ Bờ Kè","Phường 5, Bến Tre","Phường 5","man",65,["cay","nhom"],["haisan"],"c t","song","Xoài xanh bào sợi trộn khô mực xé và rau răm.",IMG.cuon,"",true),
+ d("Xoài lắc mắm ruốc","Xe Trái Cây Lắc","Phường 1, Bến Tre","Phường 1","man",20,["cay"],["haisan"],"c","vihe","Xoài keo giòn lắc mắm ruốc đường ớt chua cay.",IMG.che,"",true),
+ d("Cóc dầm chua ngọt","Ăn Vặt Công Viên","Phường 1, Bến Tre","Phường 1","chay",20,["cay","itdau"],[],"c","vihe","Cóc non dầm muối ớt đường, giải ngán nhanh.",IMG.che,"",true),
+ d("Trà sữa trân châu đường đen","Tiệm Trà Xứ Dừa","Đại lộ Đồng Khởi, Phú Khương, Bến Tre","Phú Khương","chay",32,["itdau"],[],"c t","may","Trà sữa béo nhẹ kèm trân châu dẻo nấu đường đen.",IMG.che,"",true),
+ d("Rau má đậu xanh cốt dừa","Rau Má Mix Bến Tre","Phường 1, Bến Tre","Phường 1","chay",22,["rau","itdau"],[],"tr c","vihe","Rau má xay tươi mát lạnh, giảm độ ngấy.",IMG.che,"",true),
+ d("Chè khúc bạch","Quán Ngọt Máy Lạnh","Nguyễn Đình Chiểu, Phường 1, Bến Tre","Phường 1","chay",32,["itdau"],[],"c t","may","Khúc bạch hạnh nhân mềm thơm, vải và nhãn.",IMG.che,"",true),
+ d("Bánh bò thốt nốt","Bánh Quê Chợ Bến Tre","Phường 1, Bến Tre","Phường 1","chay",20,["itdau"],[],"s c","vihe","Bánh bò rễ tre thơm đường thốt nốt, ăn kèm nước dừa.",IMG.che,"",true),
+ d("Bánh da lợn","Bánh Da Lợn Miền Tây","Phú Hưng, Bến Tre","Phú Hưng","chay",20,["itdau"],[],"s c","vihe","Lớp lá dứa và đậu xanh dẻo mịn, ít ngọt.",IMG.cuon,"",true),
+ d("Xôi mít cốt dừa","Xôi Chè Chiều","Phường 8, Bến Tre","Phường 8","chay",25,["itdau"],[],"c t","vihe","Xôi nếp dẻo nhồi trong múi mít thơm ngọt.",IMG.com,"",true),
+ d("Bánh pía mini","Đặc Sản Chiều","Phường 1, Bến Tre","Phường 1","chay",25,[],["trung"],"c","vihe","Bánh nướng nhiều lớp thơm sầu riêng, dùng kèm trà.",IMG.che,"",true),
+ d("Sâm bổ lượng","Sâm Bổ Lượng Đêm","Hùng Vương, Phường 5, Bến Tre","Phường 5","chay",24,["itdau"],[],"c t k","vihe","Nhãn nhục, phổ tai, hạt sen, bo bo thanh nhiệt.",IMG.che,"",true),
+ d("Hột gà nướng muối ớt","Quán Nướng Vỉa Hè","Phường 6, Bến Tre","Phường 6","man",18,["cay"],["trung"],"c t k","vihe","Trứng gà nướng thơm lừng, chấm muối tiêu chanh.",IMG.ca,"",true),
+ d("Nem nướng cuốn bánh tráng","Cuốn Ngon Bến Tre","Nguyễn Huệ, Phường 1, Bến Tre","Phường 1","man",45,["rau"],[],"tr c t","may","Nem nướng cuốn rau sống, đồ chua, nước chấm sệt.",IMG.cuon,"",true),
+ d("Chả giò rế","Ăn Vặt Đêm Bến Tre","Phường 5, Bến Tre","Phường 5","man",28,[],["haisan"],"c t k","vihe","Chả giò lưới giòn rụm, dễ chia sẻ cho nhóm.",IMG.cuon,"",true)
 ];
 
 const OPT={
@@ -367,57 +587,145 @@ const OPT={
  vibe:[["any","Sao cũng được"],["vihe","Vỉa hè bình dân"],["may","Máy lạnh"],["song","Chill view sông"]]};
 const VIBE={vihe:"Vỉa hè bình dân",may:"Quán máy lạnh",song:"Chill view sông"};
 const MEAL={sang:"sáng",trua:"trưa",chieu:"chiều",toi:"tối",khuya:"khuya"};
+const YT_ID_RE=/^[A-Za-z0-9_-]{11}$/;
 const $=s=>document.querySelector(s);
-const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
 const q=s=>encodeURIComponent(s);
+const safeRead=(k,fb)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb;}catch(e){return fb;}};
+const safeWrite=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 
-let favIds=[];
-try{favIds=JSON.parse(localStorage.getItem("bt_favs")||"[]");}catch(e){favIds=[];}
-function saveFavs(){
- try{localStorage.setItem("bt_favs",JSON.stringify(favIds));}catch(e){}
- $("#favCount").textContent=favIds.length;$("#statFav").textContent=favIds.length;
+let toastTimer=0;
+function toast(msg){
+ const el=$("#toast");el.textContent=msg;el.hidden=false;
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,2400);
+}
+
+let favIds=safeRead("bt_favs",[]);
+if(!Array.isArray(favIds))favIds=[];
+let customYt=safeRead("bt_yt",{});
+if(!customYt||typeof customYt!=="object")customYt={};
+let customDishes=safeRead("bt_custom",[]);
+if(!Array.isArray(customDishes))customDishes=[];
+let soundOn=safeRead("bt_sound",true)!==false;
+let userPos=null;
+
+function allDishes(){return [...DATA,...customDishes];}
+function currentMeal(){
+ const h=new Date().getHours();
+ if(h>=5&&h<10)return "sang";
+ if(h>=10&&h<14)return "trua";
+ if(h>=14&&h<17)return "chieu";
+ if(h>=17&&h<21)return "toi";
+ return "khuya";
+}
+function haversineKm(lat1,lng1,lat2,lng2){
+ const R=6371,rad=Math.PI/180;
+ const dLat=(lat2-lat1)*rad,dLng=(lng2-lng1)*rad;
+ const a=Math.sin(dLat/2)**2+Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(dLng/2)**2;
+ return 2*R*Math.asin(Math.sqrt(a));
+}
+function distOf(it){
+ if(!userPos)return null;
+ return haversineKm(userPos.lat,userPos.lng,it.lat,it.lng);
+}
+function extractYtId(url){
+ const s=(url||"").trim();
+ if(YT_ID_RE.test(s))return s;
+ const m=s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
+ return m?m[1]:"";
+}
+function sanitizeDish(raw){
+ if(!raw||typeof raw!=="object")return null;
+ const name=String(raw.name||"").trim(),shop=String(raw.shop||"").trim(),address=String(raw.address||"").trim();
+ if(!name||!shop||!address)return null;
+ const area=AREA[raw.area]?raw.area:"Phường 1";
+ const price=Math.max(1,Math.min(5000,Number(raw.priceRange)||35));
+ const type=raw.type==="chay"?"chay":"man";
+ const vibe=VIBE[raw.vibe]?raw.vibe:"vihe";
+ const yt=extractYtId(raw.yt||"");
+ const id=Number.isInteger(raw.id)&&raw.id>=100000?raw.id:Date.now()+Math.floor(Math.random()*1000);
+ return {
+  id,name,shop,address,area,type,priceRange:price,
+  tags:Array.isArray(raw.tags)?raw.tags:[],hateIngredients:[],
+  mealTime:Array.isArray(raw.mealTime)&&raw.mealTime.length?raw.mealTime:["sang","trua","chieu","toi","khuya"],
+  vibe,snack:Boolean(raw.snack),custom:true,
+  lat:AREA[area][0],lng:AREA[area][1],
+  description:String(raw.description||"Quán do bạn tự thêm.").trim(),
+  img:"",yt,mapQuery:`${shop} ${address}`
+ };
+}
+customDishes=customDishes.map(sanitizeDish).filter(Boolean);
+
+function updateStats(){
+ const all=allDishes();
+ $("#statTotal").textContent=all.length;
+ $("#statSnack").textContent=all.filter(x=>x.snack).length;
+ $("#statArea").textContent=Object.keys(AREA).length;
+ $("#favCount").textContent=favIds.length;
+ $("#statFav").textContent=favIds.length;
+ $("#statYt").textContent=Object.values(customYt).filter(v=>YT_ID_RE.test(v)).length+customDishes.filter(x=>x.yt).length;
 }
 function toggleFav(id){
  const i=favIds.indexOf(id);
  if(i>-1)favIds.splice(i,1);else favIds.push(id);
- saveFavs();
+ safeWrite("bt_favs",favIds);updateStats();
  document.querySelectorAll(`.fav-btn[data-id="${id}"]`).forEach(b=>{
   const on=favIds.includes(id);b.setAttribute("aria-pressed",on);b.textContent=on?"❤️":"🤍";
  });
 }
-$("#statTotal").textContent=DATA.length;$("#statArea").textContent=Object.keys(AREA).length;saveFavs();
-
-let customYt={};
-try{customYt=JSON.parse(localStorage.getItem("bt_yt")||"{}");}catch(e){customYt={};}
-function extractYtId(url){
- const m=(url||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
- return m?m[1]:"";
-}
 function setDishVideo(id){
- const raw=prompt("Dán link YouTube review quán này (để trống để xoá):",customYt[id]||"");
+ const cur=YT_ID_RE.test(customYt[id]||"")?customYt[id]:"";
+ const raw=prompt("Dán link YouTube review quán này (để trống để xoá):",cur);
  if(raw===null)return;
- const vid=extractYtId(raw.trim());
- if(raw.trim()&&!vid){alert("Link YouTube chưa hợp lệ.");return;}
+ const vid=extractYtId(raw);
+ if(raw.trim()&&!vid){toast("Link YouTube chưa hợp lệ.");return;}
  if(vid)customYt[id]=vid;else delete customYt[id];
- try{localStorage.setItem("bt_yt",JSON.stringify(customYt));}catch(e){}
- $("#list").innerHTML=shown.map(card).join("");
+ safeWrite("bt_yt",customYt);
+ updateStats();renderList(true);toast(vid?"Đã gắn video review.":"Đã xoá video.");
 }
+function deleteCustomDish(id){
+ if(!confirm("Xoá quán bạn đã tự thêm khỏi danh sách?"))return;
+ customDishes=customDishes.filter(x=>x.id!==id);
+ favIds=favIds.filter(x=>x!==id);
+ delete customYt[id];
+ safeWrite("bt_custom",customDishes);safeWrite("bt_favs",favIds);safeWrite("bt_yt",customYt);
+ shown=shown.filter(r=>r.it.id!==id);
+ updateStats();updateLiveCount();renderList(true);drawWheel();toast("Đã xoá quán tự thêm.");
+}
+
+const areaOptions=Object.keys(AREA).map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join("");
+$("#areaSel").innerHTML='<option value="all">Tất cả khu vực</option>'+areaOptions;
+$("#cArea").innerHTML=areaOptions;
 
 document.querySelectorAll(".chips").forEach(box=>{
  const {name,type}=box.dataset;
- box.innerHTML=OPT[name].map(([v,l],i)=>`<label class="chip"><input type="${type}" name="${name}" value="${v}" ${type==="radio"&&i===0&&name!=="group"?"checked":""}><span>${l}</span></label>`).join("");
+ box.innerHTML=OPT[name].map(([v,l],i)=>`<label class="chip"><input type="${type}" name="${name}" value="${esc(v)}" ${type==="radio"&&i===0&&name!=="group"?"checked":""}><span>${esc(l)}</span></label>`).join("");
 });
 document.querySelector('[name=group][value=solo]').checked=true;
 
 function readForm(){
  const g=n=>[...document.querySelectorAll(`[name=${n}]:checked`)].map(e=>e.value);
- return {budget:g("budget")[0],type:g("type")[0],flags:g("flags"),hate:g("hate"),meal:g("meal")[0],group:g("group")[0],vibe:g("vibe")[0],occ:g("occ")[0],
-  text:$("#hateText").value.split(",").map(norm).map(s=>s.trim()).filter(Boolean)};
+ return {
+  qText:norm($("#qText").value.trim()),
+  area:$("#areaSel").value,
+  budget:g("budget")[0]||"any",type:g("type")[0]||"both",flags:g("flags"),hate:g("hate"),
+  meal:g("meal")[0]||"any",group:g("group")[0]||"solo",vibe:g("vibe")[0]||"any",occ:g("occ")[0]||"none",
+  text:$("#hateText").value.split(",").map(norm).map(s=>s.trim()).filter(Boolean)
+ };
 }
 
 function match(f){
  const out=[];
- for(const it of DATA){
+ for(const it of allDishes()){
+  if(f.area!=="all"&&it.area!==f.area)continue;
+  let scoreBoost=0;
+  if(f.qText){
+   const nameN=norm(it.name);
+   const blob=norm(`${it.name} ${it.shop} ${it.address} ${it.description} ${it.snack?"an vat":""}`);
+   if(!blob.includes(f.qText))continue;
+   if(nameN.includes(f.qText))scoreBoost=-0.5;
+  }
   if(f.type!=="both"&&it.type!==f.type)continue;
   if(f.flags.includes("nohanh")&&it.tags.includes("hanh"))continue;
   if(it.tags.includes("cay")&&!f.flags.includes("cay"))continue;
@@ -433,23 +741,50 @@ function match(f){
   if((O==="sn"&&!(it.priceRange>=70||it.tags.includes("nhom")))||(O==="hen"&&it.vibe==="vihe")||((O==="gd"||O==="lh")&&!it.tags.includes("nhom")))miss.push("dịp");
   if(f.flags.includes("rau")&&!it.tags.includes("rau"))miss.push("nhiều rau");
   if(f.flags.includes("itdau")&&!it.tags.includes("itdau"))miss.push("ít dầu mỡ");
-  out.push({it,miss});
+  if((f.group==="ban"||f.group==="gd")&&it.tags.includes("nhom"))scoreBoost-=0.25;
+  out.push({it,miss,_score:miss.length+scoreBoost});
  }
- return out.sort((a,b)=>a.miss.length-b.miss.length);
+ return out.sort((a,b)=>a._score-b._score||a.it.priceRange-b.it.priceRange);
 }
 
-const EMO=[["lẩu","🍲"],["bún","🍜"],["xèo","🥞"],["cơm","🍚"],["chè","🍧"],["hải sản","🦐"],["cháo","🥣"],["cuốn","🌯"],["mì","🥖"],["cá","🐟"],["nghêu","🐚"],["bò","🥩"],["ốc","🐚"],["tôm","🦐"],["phở","🍜"],["xôi","🍙"],["rau câu","🍮"],["trái cây","🍉"],["flan","🍮"],["chuối","🍌"],["kem","🍨"],["sinh tố","🥤"]];
+function updateLiveCount(){
+ const f=readForm();
+ const advCount=f.flags.length+f.hate.length+f.text.length+(f.meal!=="any"?1:0)+(f.group!=="solo"?1:0)+(f.vibe!=="any"?1:0)+(f.occ!=="none"?1:0);
+ const badge=$("#advBadge");
+ badge.textContent=advCount;badge.hidden=!advCount;
+ const all=match(f),exact=all.filter(r=>!r.miss.length);
+ const btn=$("#submitBtn");
+ if(exact.length)btn.textContent=`Tìm ${exact.length} món khớp`;
+ else if(all.length)btn.textContent=`Xem ${Math.min(all.length,24)} gợi ý gần khớp`;
+ else btn.textContent="Không có món khớp (thử bớt bộ lọc)";
+}
+$("#f").addEventListener("input",updateLiveCount);
+$("#f").addEventListener("change",updateLiveCount);
+
+const EMO=[["lẩu","🍲"],["bún","🍜"],["xèo","🥞"],["cơm","🍚"],["chè","🍧"],["hải sản","🦐"],["cháo","🥣"],["cuốn","🌯"],["mì","🥖"],["cá","🐟"],["nghêu","🐚"],["bò","🥩"],["ốc","🐚"],["tôm","🦐"],["phở","🍜"],["xôi","🍙"],["rau câu","🍮"],["trái cây","🍉"],["flan","🍮"],["chuối","🍌"],["kem","🍨"],["sinh tố","🥤"],["trà sữa","🧋"],["bánh cam","🟠"],["khoai","🍟"],["viên","🍢"],["cóc","🍏"],["xoài","🥭"],["rau má","🥤"]];
 const emo=n=>(EMO.find(([k])=>n.toLowerCase().includes(k))||[0,"🍽️"])[1];
+function onImgErr(img,emoji){
+ const sp=document.createElement("span");sp.className="pic-emoji";sp.textContent=emoji;img.replaceWith(sp);
+}
+async function shareDish(id){
+ const it=allDishes().find(x=>x.id===id);if(!it)return;
+ const txt=`Gợi ý quán Bến Tre: ${it.name} — ${it.shop} (~${it.priceRange}k)\n📍 ${it.address}\nhttps://www.google.com/maps/search/?api=1&query=${q(it.mapQuery)}`;
+ if(navigator.share){try{await navigator.share({title:it.shop,text:txt});return;}catch(e){}}
+ try{await navigator.clipboard.writeText(txt);toast("Đã sao chép thông tin quán.");}catch(e){toast("Trình duyệt chặn sao chép.");}
+}
 
 function card({it,miss}){
- const k=`${it.shop} ${it.address}`,isFav=favIds.includes(it.id),vid=customYt[it.id]||it.yt;
+ const k=`${it.shop} ${it.address}`,isFav=favIds.includes(it.id);
+ const rawVid=customYt[it.id]||it.yt,vid=YT_ID_RE.test(rawVid)?rawVid:"";
+ const em=emo(it.name),km=distOf(it);
+ const distTxt=km!==null?`~${km<10?km.toFixed(1):Math.round(km)} km`:"";
  const picHtml=it.img
-  ? `<img src="${it.img}" alt="${it.name} tại ${it.shop}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'pic-emoji',textContent:'${emo(it.name)}'}))">`
-  : `<span class="pic-emoji" role="img" aria-label="${it.name}">${emo(it.name)}</span>`;
+  ? `<img src="${esc(it.img)}" alt="${esc(it.name)} tại ${esc(it.shop)}" loading="lazy" referrerpolicy="no-referrer" onerror="onImgErr(this,'${em}')">`
+  : `<span class="pic-emoji" role="img" aria-label="${esc(it.name)}">${em}</span>`;
  const videoHtml=vid
-  ? `<iframe src="https://www.youtube-nocookie.com/embed/${vid}" title="Video review ${it.shop}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+  ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(vid)}" title="Video review ${esc(it.shop)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
   : `<div class="video-ph">
-       <strong>🎬 Review ${it.shop}</strong>
+       <strong>🎬 Review ${esc(it.shop)}</strong>
        <small>Mở video thực tế từ cộng đồng hoặc dán link YouTube riêng cho quán này.</small>
        <div class="row" style="margin-top:4px">
          <a class="btn alt" target="_blank" rel="noopener" href="https://www.tiktok.com/search?q=${q(k)}">TikTok</a>
@@ -458,24 +793,33 @@ function card({it,miss}){
      </div>`;
  return `<article class="card">
   <div class="media-grid">
-    <div class="pic">${picHtml}<span class="pic-tag">📸 Hình món</span></div>
+    <div class="pic">${picHtml}<span class="pic-tag">📸 Hình món</span>${distTxt?`<span class="pic-dist" title="Ước tính từ tâm khu vực">${distTxt}</span>`:""}</div>
     <div class="video-box">${videoHtml}</div>
   </div>
   <div class="card-head">
     <div>
-      <p class="place">🏪 ${it.shop}</p>
-      <h3>${it.name}</h3>
+      <p class="place">🏪 ${esc(it.shop)}</p>
+      <h3>${esc(it.name)}</h3>
     </div>
     <button type="button" class="fav-btn" data-id="${it.id}" aria-pressed="${isFav}" aria-label="Lưu món yêu thích" onclick="toggleFav(${it.id})">${isFav?"❤️":"🤍"}</button>
   </div>
-  <p class="meta">~${it.priceRange}.000đ/người · ${it.type==="chay"?"Chay":"Mặn"} · ${VIBE[it.vibe]} · ${it.mealTime.map(m=>MEAL[m]).join(", ")}</p>
-  <p class="meta">📍 ${it.address}</p>
-  <p style="margin:0">${it.description}</p>
-  ${miss.length?`<p class="miss">Chưa khớp: ${miss.join(", ")}</p>`:""}
+  <div class="pill-row">
+    ${it.custom?'<span class="pill custom">⭐ Tự thêm</span>':""}
+    ${it.snack?'<span class="pill snack">🍢 Ăn vặt</span>':""}
+    <span class="pill price">~${it.priceRange}.000đ/người</span>
+    <span class="pill">${it.type==="chay"?"Chay":"Mặn"}</span>
+    <span class="pill">${VIBE[it.vibe]}</span>
+    ${distTxt?`<span class="pill dist" title="Ước tính từ tâm khu vực">📍 ${distTxt}</span>`:""}
+  </div>
+  <p class="meta">Bữa: ${it.mealTime.map(m=>MEAL[m]).join(", ")} · 📍 ${esc(it.address)}</p>
+  <p style="margin:0">${esc(it.description)}</p>
+  ${miss.length?`<p class="miss">Chưa khớp: ${esc(miss.join(", "))}</p>`:""}
   <div class="row">
     <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q(it.mapQuery)}">Google Maps</a>
     <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${q(k)}">Ảnh thực tế</a>
     <button type="button" class="btn alt" onclick="setDishVideo(${it.id})">${vid?"✏️ Đổi video":"➕ Gắn video"}</button>
+    <button type="button" class="btn alt" onclick="shareDish(${it.id})">📤 Chia sẻ</button>
+    ${it.custom?`<button type="button" class="btn alt danger" onclick="deleteCustomDish(${it.id})">🗑️ Xoá</button>`:""}
   </div>
   <p class="lbl">Xem đánh giá &amp; video thực tế</p>
   <div class="row">
@@ -486,49 +830,129 @@ function card({it,miss}){
  </article>`;
 }
 
-let shown=[],rot=0,spinning=false;
+let shown=[],pageSize=12,rot=0,spinning=false,wheelPool="shown",wheelItems=[],activePreset="";
+function setPresetUI(p){
+ activePreset=p;
+ document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.preset===p));
+}
+function sortedShown(){
+ const m=$("#sortSel").value,arr=[...shown];
+ if(m==="dist"&&userPos)return arr.sort((a,b)=>(distOf(a.it)??999)-(distOf(b.it)??999));
+ if(m==="price-asc")return arr.sort((a,b)=>a.it.priceRange-b.it.priceRange);
+ if(m==="price-desc")return arr.sort((a,b)=>b.it.priceRange-a.it.priceRange);
+ return arr;
+}
+function renderList(keepPage=false){
+ if(!keepPage)pageSize=12;
+ const arr=sortedShown();
+ $("#countLbl").textContent=arr.length?`Hiển thị ${Math.min(pageSize,arr.length)} / ${arr.length} món`:"0 kết quả";
+ if(!arr.length){
+  $("#list").innerHTML=`<div class="empty-box"><div class="emoji">🍽️</div><p style="margin:0 0 12px"><b>Chưa có món phù hợp.</b><br>Thử nới ngân sách, bỏ bớt mục kỵ hoặc xem toàn bộ danh sách.</p><div class="row" style="justify-content:center"><button type="button" class="btn alt" onclick="$('#resetBtn').click()">↺ Đặt lại bộ lọc</button><button type="button" class="btn" onclick="$('#allBtn').click()">📋 Xem tất cả</button></div></div>`;
+  $("#moreWrap").hidden=true;return;
+ }
+ $("#list").innerHTML=arr.slice(0,pageSize).map(card).join("");
+ $("#moreWrap").hidden=arr.length<=pageSize;
+}
+$("#sortSel").onchange=()=>renderList(true);
+$("#moreBtn").onclick=()=>{pageSize+=12;renderList(true);};
+
+function showResults(items,noteHtml,keepPreset=false){
+ if(!keepPreset)setPresetUI("");
+ shown=items;$("#res").hidden=false;$("#t2").disabled=!allDishes().length;
+ $("#note").innerHTML=noteHtml||"";
+ renderList();drawWheel();tab(1);$("#res").scrollIntoView({behavior:"smooth"});
+}
+
+document.querySelectorAll("[data-preset]").forEach(btn=>{
+ btn.onclick=()=>{
+  const p=btn.dataset.preset,all=allDishes();
+  let items=[],msg="";
+  if(p==="now"){
+   const m=currentMeal();
+   items=all.filter(x=>x.mealTime.includes(m)).map(it=>({it,miss:[]}));
+   msg=`🕐 Hợp bữa <b>${MEAL[m]}</b> hiện tại: tìm thấy <b>${items.length}</b> món.`;
+  }else if(p==="snack"){
+   items=all.filter(x=>x.snack).map(it=>({it,miss:[]}));
+   msg=`🍢 Ăn vặt Bến Tre: tìm thấy <b>${items.length}</b> món.`;
+  }else if(p==="cheap"){
+   items=all.filter(x=>x.priceRange<30).map(it=>({it,miss:[]}));
+   msg=`💸 Ngon bổ rẻ dưới 30k: tìm thấy <b>${items.length}</b> món.`;
+  }else if(p==="chay"){
+   items=all.filter(x=>x.type==="chay").map(it=>({it,miss:[]}));
+   msg=`🌿 Món chay &amp; đồ ngọt: tìm thấy <b>${items.length}</b> món.`;
+  }else if(p==="video"){
+   items=all.filter(x=>YT_ID_RE.test(customYt[x.id]||x.yt)).map(it=>({it,miss:[]}));
+   msg=`🎬 Có video gắn tay: <b>${items.length}</b> món.`;
+  }else if(p==="custom"){
+   items=customDishes.map(it=>({it,miss:[]}));
+   msg=`⭐ Quán bạn tự thêm: <b>${items.length}</b> món.`;
+  }
+  if(!items.length){
+   toast(p==="video"?"Chưa có quán nào gắn video. Bấm '➕ Gắn video' trên thẻ món nhé.":p==="custom"?"Bạn chưa thêm quán nào. Bấm '➕ Thêm quán' ở trên nhé.":"Chưa có món nào khớp lọc nhanh này.");
+   return;
+  }
+  setPresetUI(p);
+  showResults(items,`<div class="note">${msg}</div>`,true);
+ };
+});
+
+$("#nearBtn").onclick=()=>{
+ if(!navigator.geolocation){toast("Thiết bị không hỗ trợ định vị.");return;}
+ const btn=$("#nearBtn");btn.disabled=true;btn.textContent="⏳ Đang tìm...";
+ navigator.geolocation.getCurrentPosition(pos=>{
+  userPos={lat:pos.coords.latitude,lng:pos.coords.longitude};
+  const distOpt=$('#sortSel option[value="dist"]');distOpt.disabled=false;
+  $("#sortSel").value="dist";
+  btn.disabled=false;btn.textContent="📍 Đã bật vị trí";btn.setAttribute("aria-pressed","true");
+  const base=shown.length?shown:allDishes().map(it=>({it,miss:[]}));
+  showResults(base,`<div class="note">📍 Đã sắp xếp gần bạn nhất (ước tính khoảng cách từ tâm khu vực).</div>`);
+ },()=>{
+  btn.disabled=false;btn.textContent="📍 Gần tôi";
+  toast("Chưa cấp quyền vị trí hoặc không xác định được.");
+ },{enableHighAccuracy:false,timeout:8000,maximumAge:300000});
+};
+
+$("#copyListBtn").onclick=async()=>{
+ const txt=sortedShown().slice(0,10).map((r,i)=>{
+  const km=distOf(r.it);
+  return `${i+1}. ${r.it.name} — ${r.it.shop} (~${r.it.priceRange}k${km!==null?`, ~${km.toFixed(1)}km`:""}, ${r.it.address})`;
+ }).join("\n");
+ if(!txt){toast("Không có món để sao chép.");return;}
+ try{await navigator.clipboard.writeText(txt);toast("Đã sao chép top gợi ý.");}catch(e){toast("Trình duyệt chặn sao chép.");}
+};
+
 $("#f").addEventListener("submit",e=>{
  e.preventDefault();
  const all=match(readForm()),exact=all.filter(r=>!r.miss.length);
- $("#res").hidden=false;
  if(!all.length){
-  shown=[];$("#note").innerHTML=`<div class="note"><b>Không còn món nào.</b> Thử bớt một mục kỵ hoặc chọn "Cả hai".</div>`;
-  $("#list").innerHTML="";$("#t2").disabled=true;$("#res").scrollIntoView({behavior:"smooth"});return;
+  showResults([],`<div class="note"><b>Không còn món nào.</b> Thử xoá từ khoá, đổi khu vực hoặc bớt mục kỵ.</div>`);
+  return;
  }
- $("#t2").disabled=false;
- if(exact.length){shown=exact;$("#note").innerHTML=`<div class="note">Có <b>${exact.length}</b> món &amp; quán khớp hoàn toàn.</div>`;}
+ if(exact.length)showResults(exact,`<div class="note">Có <b>${exact.length}</b> món &amp; quán khớp hoàn toàn.</div>`);
  else{
-  shown=all.slice(0,15);
-  const relaxed=[...new Set(shown.flatMap(r=>r.miss))];
-  $("#note").innerHTML=`<div class="note"><b>Chưa có món nào khớp hoàn toàn.</b> Đã nới: ${relaxed.join(", ")}.</div>`;
+  const sub=all.slice(0,24);
+  const relaxed=[...new Set(sub.flatMap(r=>r.miss))];
+  showResults(sub,`<div class="note"><b>Chưa có món khớp hoàn toàn.</b> Đã nới: ${esc(relaxed.join(", ")||"bộ lọc")}.</div>`);
  }
- $("#list").innerHTML=shown.map(card).join("");
- drawWheel();tab(1);$("#res").scrollIntoView({behavior:"smooth"});
 });
 
-$("#randBtn").onclick=()=>{
- const it=DATA[Math.floor(Math.random()*DATA.length)];
- shown=[{it,miss:[]}];$("#res").hidden=false;$("#t2").disabled=false;
- $("#note").innerHTML=`<div class="note">🎲 <b>Chọn đại cho bạn:</b> ${it.shop} — ${it.address}.</div>`;
- $("#list").innerHTML=card({it,miss:[]});drawWheel();tab(1);$("#res").scrollIntoView({behavior:"smooth"});
+$("#allBtn").onclick=()=>{
+ const all=allDishes();
+ showResults(all.map(it=>({it,miss:[]})),`<div class="note">📋 Toàn bộ <b>${all.length}</b> món &amp; quán tại Bến Tre.</div>`);
 };
-
+$("#randBtn").onclick=()=>{
+ const pool=allDishes(),it=pool[Math.floor(Math.random()*pool.length)];
+ showResults([{it,miss:[]}],`<div class="note">🎲 <b>Chọn đại cho bạn:</b> ${esc(it.shop)} — ${esc(it.address)}.</div>`);
+};
 $("#showFav").onclick=()=>{
- const saved=DATA.filter(it=>favIds.includes(it.id)).map(it=>({it,miss:[]}));
- $("#res").hidden=false;
- if(!saved.length){
-  shown=[];$("#note").innerHTML=`<div class="note"><b>Chưa có món nào được lưu.</b></div>`;
-  $("#list").innerHTML="";$("#t2").disabled=true;
- }else{
-  shown=saved;$("#t2").disabled=false;
-  $("#note").innerHTML=`<div class="note">❤️ Danh sách <b>${saved.length}</b> món bạn đã lưu.</div>`;
-  $("#list").innerHTML=saved.map(card).join("");drawWheel();
- }
- tab(1);$("#res").scrollIntoView({behavior:"smooth"});
+ const saved=allDishes().filter(it=>favIds.includes(it.id)).map(it=>({it,miss:[]}));
+ if(!saved.length){showResults([],`<div class="note"><b>Chưa có món nào được lưu.</b> Bấm biểu tượng 🤍 trên thẻ món để lưu nhé.</div>`);return;}
+ wheelPool="fav";syncPoolBtns();
+ showResults(saved,`<div class="note">❤️ Danh sách <b>${saved.length}</b> món bạn đã lưu.</div>`);
 };
 
 $("#resetBtn").onclick=()=>{
- $("#f").reset();$("#hateText").value="";
+ $("#f").reset();$("#qText").value="";$("#hateText").value="";$("#areaSel").value="all";
  document.querySelectorAll(".chips").forEach(box=>{
   const {name,type}=box.dataset;
   if(type==="radio"){
@@ -537,81 +961,209 @@ $("#resetBtn").onclick=()=>{
    if(el)el.checked=true;
   }
  });
+ setPresetUI("");updateLiveCount();toast("Đã đặt lại bộ lọc.");
 };
 
 function tab(n){
  $("#t1").setAttribute("aria-selected",n===1);$("#t2").setAttribute("aria-selected",n===2);
- $("#list").hidden=n!==1;$("#wheelPane").hidden=n!==2;
+ $("#list").hidden=n!==1;$("#listToolbar").hidden=n!==1;$("#moreWrap").hidden=n!==1||sortedShown().length<=pageSize;
+ $("#wheelPane").hidden=n!==2;
 }
 $("#t1").onclick=()=>tab(1);$("#t2").onclick=()=>tab(2);
+
+let audioCtx=null;
+function ensureAudio(){
+ if(audioCtx)return audioCtx;
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(AC)audioCtx=new AC();
+ return audioCtx;
+}
+function playTick(freq=760){
+ if(!soundOn||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ try{
+  const ctx=ensureAudio();if(!ctx)return;
+  if(ctx.state==="suspended")ctx.resume();
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.type="triangle";o.frequency.value=freq;g.gain.setValueAtTime(0.05,ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.04);
+  o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.042);
+ }catch(e){}
+}
+function syncSoundBtn(){
+ $("#soundBtn").setAttribute("aria-pressed",soundOn);
+ $("#soundBtn").textContent=soundOn?"🔊 Âm thanh: Bật":"🔇 Âm thanh: Tắt";
+}
+syncSoundBtn();
+$("#soundBtn").onclick=()=>{soundOn=!soundOn;safeWrite("bt_sound",soundOn);syncSoundBtn();if(soundOn)playTick(880);};
 
 function fireConfetti(){
  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
  const c=$("#confetti"),x=c.getContext("2d");
  c.width=innerWidth;c.height=innerHeight;c.hidden=false;
  const colors=["#f4b63f","#7aa2ff","#e11d48","#22c55e","#fff"];
- const parts=Array.from({length:60},()=>({x:c.width/2,y:c.height*0.4,vx:(Math.random()-.5)*12,vy:Math.random()*-10-4,r:Math.random()*6+3,col:colors[Math.floor(Math.random()*colors.length)],a:1}));
+ const parts=Array.from({length:76},()=>({x:c.width/2,y:c.height*0.4,vx:(Math.random()-.5)*13,vy:Math.random()*-11-4,r:Math.random()*6+3,col:colors[Math.floor(Math.random()*colors.length)],a:1}));
  let t=0;
  (function tick(){
   x.clearRect(0,0,c.width,c.height);
-  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a-=.015;x.globalAlpha=Math.max(0,p.a);x.fillStyle=p.col;x.fillRect(p.x,p.y,p.r,p.r);});
-  if(++t<70)requestAnimationFrame(tick);else c.hidden=true;
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.36;p.a-=.014;x.globalAlpha=Math.max(0,p.a);x.fillStyle=p.col;x.fillRect(p.x,p.y,p.r,p.r);});
+  if(++t<76)requestAnimationFrame(tick);else c.hidden=true;
  })();
 }
 
 const COL=["#14284b","#f4b63f","#2f5bb7","#c9572e","#0a1f5c","#9db8f0","#1d4e89","#3a7bd5","#0f3a73","#f0d27a"];
-let wheelItems=[];
-function drawWheel(){
- wheelItems=shown.slice(0,10).map(r=>r.it);
+function syncPoolBtns(){document.querySelectorAll("[data-pool]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pool===wheelPool));}
+function shuffle(arr){
+ const a=[...arr];
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+ return a;
+}
+function drawWheel(reshuffle=false){
+ let pool=[],notice="";
+ if(wheelPool==="fav"){
+  pool=allDishes().filter(it=>favIds.includes(it.id));
+  if(!pool.length){
+   notice="Chưa có món đã lưu — tạm quay từ danh sách chung.";
+   pool=shuffle(allDishes());
+  }else if(reshuffle)pool=shuffle(pool);
+ }else if(wheelPool==="all"){
+  pool=shuffle(allDishes());
+ }else{
+  pool=shown.map(r=>r.it);
+  if(!pool.length){notice="Chưa có kết quả lọc — tạm quay từ danh sách chung.";pool=shuffle(allDishes());}
+  else if(reshuffle)pool=shuffle(pool);
+ }
+ wheelItems=pool.slice(0,10);
+ $("#wheelNotice").textContent=notice||(pool.length>10?`Đang quay 10 / ${pool.length} món (bấm Đổi 10 món khác để xáo).`:`Đang quay ${wheelItems.length} món.`);
+ $("#shuffleWheelBtn").disabled=pool.length<=1;
  const c=$("#wheel"),x=c.getContext("2d"),R=c.width/2,n=wheelItems.length,seg=2*Math.PI/n;
  x.clearRect(0,0,c.width,c.height);
  wheelItems.forEach((it,i)=>{
   const a=-Math.PI/2+i*seg;
   x.beginPath();x.moveTo(R,R);x.arc(R,R,R-4,a,a+seg);x.closePath();
   x.fillStyle=COL[i%COL.length];x.fill();x.strokeStyle="#fff";x.lineWidth=3;x.stroke();
-  x.save();x.translate(R,R);x.rotate(a+seg/2);x.textAlign="right";x.fillStyle=(i%COL.length===1||i%COL.length===5||i%COL.length===9)?"#10302a":"#fff";
-  x.font="600 28px 'Be Vietnam Pro',system-ui,sans-serif";
+  x.save();x.translate(R,R);x.rotate(a+seg/2);x.textAlign="right";
+  x.fillStyle=(i%COL.length===1||i%COL.length===5||i%COL.length===9)?"#10302a":"#fff";
+  x.font="600 26px 'Be Vietnam Pro',system-ui,sans-serif";
   const lbl=it.shop.length>16?it.shop.slice(0,15)+"…":it.shop;
-  x.fillText(lbl,R-24,10);x.restore();
+  x.fillText(lbl,R-24,9);x.restore();
  });
  $("#pick").innerHTML="";
 }
-$("#spin").onclick=()=>{
+document.querySelectorAll("[data-pool]").forEach(b=>{b.onclick=()=>{wheelPool=b.dataset.pool;syncPoolBtns();drawWheel(true);};});
+$("#shuffleWheelBtn").onclick=()=>{if(!spinning)drawWheel(true);};
+
+function startSpin(){
  if(spinning||!wheelItems.length)return;
- spinning=true;$("#pick").innerHTML="";
+ spinning=true;$("#spin").disabled=true;$("#wheelHub").disabled=true;$("#pick").innerHTML="";
  const n=wheelItems.length,i=Math.floor(Math.random()*n),seg=360/n;
  const target=(360-(i+.5)*seg)%360;
  rot+=360*5+((target-rot%360)+360)%360;
- const w=$("#wheel");w.style.transform=`rotate(${rot}deg)`;
- w.addEventListener("transitionend",()=>{
-  spinning=false;fireConfetti();
-  const r=shown.find(r=>r.it===wheelItems[i]);
-  $("#pick").innerHTML=`<div class="note">🎉 Ghé <b>${r.it.shop}</b> ăn <b>${r.it.name}</b> nhé!</div>`+card(r);
- },{once:true});
-};
+ const w=$("#wheel"),ptr=$("#ptr");
+ const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ w.style.transform=`rotate(${rot}deg)`;
+ let tickTimers=[];
+ if(!reduced){
+  let t=0,gap=65;
+  while(t<3900){
+   const tt=t;
+   tickTimers.push(setTimeout(()=>{
+    playTick(720);ptr.classList.add("kick");setTimeout(()=>ptr.classList.remove("kick"),60);
+   },tt));
+   t+=gap;gap=Math.min(430,gap*1.12);
+  }
+ }
+ const finish=()=>{
+  tickTimers.forEach(clearTimeout);
+  spinning=false;$("#spin").disabled=false;$("#wheelHub").disabled=false;
+  fireConfetti();playTick(980);
+  const it=wheelItems[i];
+  const r=shown.find(x=>x.it.id===it.id)||{it,miss:[]};
+  $("#pick").innerHTML=`<div class="note">🎉 Ghé <b>${esc(it.shop)}</b> ăn <b>${esc(it.name)}</b> nhé!</div>`+card(r);
+ };
+ w.addEventListener("transitionend",finish,{once:true});
+}
+$("#spin").onclick=startSpin;
+$("#wheelHub").onclick=startSpin;
 
 const root=document.documentElement;
+let savedMode="auto";
+try{const m=localStorage.getItem("th_mode");if(m)savedMode=m.replace(/^"|"$/g,"");}catch(e){}
+if(!["light","auto","dark"].includes(savedMode))savedMode="auto";
 function applyTheme(mode){
- try{localStorage.setItem("th_mode",mode);}catch(e){}
- if(mode==="auto"){delete root.dataset.theme;}else{root.dataset.theme=mode;}
+ savedMode=mode;try{localStorage.setItem("th_mode",mode);}catch(e){}
+ if(mode==="auto")delete root.dataset.theme;else root.dataset.theme=mode;
  const isDark=mode==="dark"||(mode==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches);
  document.querySelector('meta[name=theme-color]').content=isDark?"#071124":"#14284b";
  document.querySelectorAll("[data-theme-mode]").forEach(btn=>btn.setAttribute("aria-pressed",btn.dataset.themeMode===mode));
 }
-let savedMode="auto";
-try{savedMode=localStorage.getItem("th_mode")||"auto";}catch(e){}
 applyTheme(savedMode);
 document.querySelectorAll("[data-theme-mode]").forEach(btn=>btn.onclick=()=>applyTheme(btn.dataset.themeMode));
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{if(savedMode==="auto")applyTheme("auto");});
 
-const dlg=$("#installDialog");
+function wireDialog(dlg,closeBtn){
+ closeBtn.onclick=()=>dlg.close();
+ dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+}
+
+const aDlg=$("#addDialog");
+wireDialog(aDlg,$("#closeAdd"));
+$("#openAdd").onclick=()=>aDlg.showModal();
+$("#addForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const ytRaw=$("#cYt").value.trim();
+ if(ytRaw&&!extractYtId(ytRaw)){toast("Link YouTube chưa hợp lệ.");return;}
+ const dish=sanitizeDish({
+  id:Date.now(),name:$("#cName").value,shop:$("#cShop").value,address:$("#cAddr").value,
+  area:$("#cArea").value,priceRange:$("#cPrice").value,type:$("#cType").value,
+  vibe:$("#cVibe").value,snack:$("#cSnack").checked,description:$("#cDesc").value,yt:ytRaw
+ });
+ if(!dish){toast("Vui lòng nhập đầy đủ tên món, quán và địa chỉ.");return;}
+ customDishes.unshift(dish);safeWrite("bt_custom",customDishes);
+ updateStats();updateLiveCount();$("#addForm").reset();aDlg.close();
+ showResults([{it:dish,miss:[]}],`<div class="note">✅ Đã thêm <b>${esc(dish.shop)}</b> — <b>${esc(dish.name)}</b>.</div>`);
+});
+
+const bDlg=$("#backupDialog");
+wireDialog(bDlg,$("#closeBackup"));
+$("#openBackup").onclick=()=>{$("#backupBox").value=JSON.stringify({favIds,customYt,customDishes},null,2);bDlg.showModal();};
+$("#exportBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("#backupBox").value);toast("Đã sao chép JSON.");}catch(e){toast("Hãy copy thủ công trong ô.");}};
+$("#downloadBtn").onclick=()=>{
+ const blob=new Blob([$("#backupBox").value],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="an-gi-ben-tre-backup.json";a.click();URL.revokeObjectURL(a.href);
+ toast("Đã tải file sao lưu.");
+};
+$("#importBtn").onclick=()=>{
+ try{
+  const parsed=JSON.parse($("#backupBox").value);
+  if(Array.isArray(parsed.favIds))favIds=[...new Set(parsed.favIds.filter(Number.isInteger))];
+  if(parsed.customYt&&typeof parsed.customYt==="object"){
+   const clean={};
+   for(const [k,v] of Object.entries(parsed.customYt)){if(typeof v==="string"&&YT_ID_RE.test(v))clean[k]=v;}
+   customYt=clean;
+  }
+  if(Array.isArray(parsed.customDishes))customDishes=parsed.customDishes.map(sanitizeDish).filter(Boolean);
+  safeWrite("bt_favs",favIds);safeWrite("bt_yt",customYt);safeWrite("bt_custom",customDishes);
+  updateStats();updateLiveCount();renderList(true);drawWheel();bDlg.close();toast("Đã khôi phục dữ liệu.");
+ }catch(e){toast("JSON không hợp lệ.");}
+};
+
+const iDlg=$("#installDialog");
+wireDialog(iDlg,$("#closeInstall"));
 let deferredPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("#pwaPromptWrap").hidden=false;});
-$("#openInstall").onclick=()=>dlg.showModal();
-$("#closeInstall").onclick=()=>dlg.close();
+$("#openInstall").onclick=()=>iDlg.showModal();
 $("#pwaInstallBtn").onclick=async()=>{
  if(!deferredPrompt)return;
- deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("#pwaPromptWrap").hidden=true;dlg.close();
+ deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("#pwaPromptWrap").hidden=true;iDlg.close();
 };
+
+const toTop=$("#toTop");
+window.addEventListener("scroll",()=>{toTop.hidden=window.scrollY<520;},{passive:true});
+toTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+
+updateStats();
+updateLiveCount();
 </script>
 </body>
 </html>
